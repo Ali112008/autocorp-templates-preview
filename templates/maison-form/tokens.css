@@ -1,0 +1,38 @@
+/* MAISON FORM - type and colour tokens, from the panel read on the canvas (08).
+   Display: Bodoni Moda Regular at 104% line height and -5% tracking. Text: DM Sans Regular and SemiBold. */
+:root{
+  /* frame page height at 1440 wide.
+     RETARGET IN ONE LINE: set --frame-h-n to the frame's real height (px, unitless) and every section
+     height scales with it. --vs is the ratio against the 1540 these values were measured at. */
+  --frame-h-n:1540;
+  --page-height:calc(var(--frame-h-n) * 1px);
+  --vs:calc(var(--frame-h-n) / 1540);
+
+  /* palette (panel read) */
+  --paper:#F0EDE7; --ink:#24211F; --ink-2:#5C5650; --foot:#24211F; --rule:#CDC5BA;
+
+  /* families */
+  --family-serif:'Bodoni Moda',Georgia,'Times New Roman',serif;
+  --family-ui:'DM Sans',system-ui,-apple-system,sans-serif;
+  --serif:var(--family-serif); --ui:var(--family-ui);
+
+  /* masthead */
+  --mast-h:calc(85px * var(--vs));
+  --mark-size:37px; --mark-lh:38px; --mark-track:-.05em;
+  --nav-size:15px; --nav-lh:15px;
+  /* hero */
+  --eyebrow-size:13px; --eyebrow-lh:13px; --eyebrow-track:.2em;
+  --h1-size:91px; --h1-lh:94.6px; --h1-track:-.05em;
+  --lead-size:20px; --lead-lh:26px; --lead-measure:420px;
+  --btn-size:15px; --btn-lh:15px;
+  --cap-size:12px; --cap-lh:12px; --cap-track:.16em;
+  /* collection */
+  --h2-size:52px; --h2-lh:54.1px;
+  --sub-size:16px; --sub-lh:16px;
+  --card-title-size:26px; --card-title-lh:27px;
+  --card-price-size:14px; --card-price-lh:14px;
+  /* footer */
+  --foot-mark-size:31px; --foot-mark-lh:32px;
+  --foot-tag-size:14px; --foot-tag-lh:21px;
+  --foot-link-size:14px; --foot-link-lh:14px;
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison Form — A quieter kind of form</title>
+<meta name="description" content="Precise tailoring, natural textures and enough room to move. An autumn collection built around the pieces you'll wear most.">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .page{max-width:1440px;margin:0 auto;overflow:hidden;padding:0 55px}
+
+  /* masthead */
+  .mast{height:var(--mast-h);display:flex;align-items:center;justify-content:space-between;gap:32px;
+    border-bottom:1px solid var(--rule);position:relative;z-index:3}
+  .mark{font-family:var(--serif);font-weight:400;font-size:var(--mark-size);line-height:var(--mark-lh);
+    letter-spacing:var(--mark-track);text-transform:uppercase}
+  .nav{display:flex;align-items:center;gap:36px;font-size:var(--nav-size);line-height:var(--nav-lh);font-weight:600}
+  .nav .book{font-weight:600}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:calc(624px * var(--vs)) 1fr;gap:0;position:relative}
+  .hero-copy{padding:calc(48px * var(--vs)) 0 0 0}
+  .eyebrow{margin:0;font-size:var(--eyebrow-size);line-height:var(--eyebrow-lh);
+    letter-spacing:var(--eyebrow-track);text-transform:uppercase}
+  .hero h1{margin:calc(116px * var(--vs)) 0 0;font-family:var(--serif);font-weight:400;
+    font-size:var(--h1-size);line-height:var(--h1-lh);letter-spacing:var(--h1-track)}
+  .hero .lead{margin:calc(121px * var(--vs)) 0 0;font-size:var(--lead-size);line-height:var(--lead-lh);
+    color:var(--ink-2);max-width:none}
+  .hero .btn{display:inline-flex;align-items:center;gap:10px;margin-top:calc(47px * var(--vs));
+    height:calc(54px * var(--vs));padding:0 24px;background:var(--ink);color:var(--paper);
+    font-size:var(--btn-size);line-height:var(--btn-lh);font-weight:600}
+  /* hero photo: frame X 624 Y 0, 704 x 706, cover, drawn behind the header */
+  .shot{width:calc(704px * var(--vs));height:calc(706px * var(--vs));margin-top:calc(-85px * var(--vs));
+    overflow:hidden;position:relative;z-index:1}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .caption{display:flex;align-items:center;justify-content:space-between;gap:24px;
+    margin-top:calc(22px * var(--vs));font-size:var(--cap-size);line-height:var(--cap-lh);
+    letter-spacing:var(--cap-track);text-transform:uppercase}
+
+  /* collection */
+  .collection{margin-top:calc(146px * var(--vs));border-top:1px solid var(--rule);
+    padding-top:calc(27px * var(--vs))}
+  .collection h2{margin:0;font-family:var(--serif);font-weight:400;font-size:var(--h2-size);
+    line-height:var(--h2-lh);letter-spacing:0}
+  .collection .sub{margin:calc(18px * var(--vs)) 0 0;font-size:var(--sub-size);line-height:var(--sub-lh);
+    color:var(--ink-2)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:calc(18px * var(--vs))}
+  .card .frame{height:calc(253px * var(--vs));overflow:hidden}
+  .card img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .card h3{margin:calc(6px * var(--vs)) 0 0;font-family:var(--serif);font-weight:400;
+    font-size:var(--card-title-size);line-height:var(--card-title-lh)}
+  .card .price{margin:calc(20px * var(--vs)) 0 0;font-size:var(--card-price-size);
+    line-height:var(--card-price-lh);color:var(--ink-2)}
+
+  /* footer */
+  .foot{background:var(--foot);color:var(--paper);margin-top:calc(51px * var(--vs));
+    height:calc(139px * var(--vs));padding:0 55px;display:flex;align-items:center;
+    justify-content:space-between;gap:32px}
+  .foot .left{display:flex;flex-direction:column;gap:calc(6px * var(--vs))}
+  .foot .mark{font-size:var(--foot-mark-size);line-height:var(--foot-mark-lh)}
+  .foot .tag{margin:0;font-size:var(--foot-tag-size);line-height:var(--foot-tag-lh);color:#CDC5BA}
+  .foot .links{display:flex;align-items:center;gap:calc(130px * var(--vs));font-size:var(--foot-link-size);
+    line-height:var(--foot-link-lh);font-weight:600}
+
+  @media (max-width:1100px){
+    .page{padding:0 20px}
+    .hero{grid-template-columns:1fr}
+    .hero-copy{padding:32px 0 0}
+    .hero h1{font-size:54px;line-height:56px;margin-top:28px}
+    .hero .lead{margin-top:24px}
+    .shot{margin-top:24px;height:380px}
+    .collection h2{font-size:36px;line-height:38px}
+    .grid{grid-template-columns:1fr}
+    .card .frame{height:320px}
+    .foot{height:auto;padding:24px 20px;flex-direction:column;align-items:flex-start;gap:12px;margin-top:32px}
+    .foot .links{gap:24px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="mast">
+    <a class="mark" href="#top">Maison Form</a>
+    <nav class="nav">
+      <a href="#collection">Collection</a>
+      <a href="#line-coat">The Line Coat</a>
+      <a href="#contact">About &amp; contact</a>
+      <a class="book" href="#contact">Book a fitting <span aria-hidden="true">&#8599;</span></a>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">The autumn / winter issue</p>
+      <h1>A quieter<br>kind of form.</h1>
+      <p class="lead">Precise tailoring, natural textures and<br>enough room to move. An autumn collection<br>built around the pieces you&rsquo;ll wear most.</p>
+      <a class="btn" href="#collection">Explore the collection <span aria-hidden="true">&#8599;</span></a>
+    </div>
+    <div>
+      <div class="shot">
+        <img src="img/maison-form-woman-coat-concrete-862e1883.jpg" alt="A woman in a long charcoal coat and pleated trousers against a concrete colonnade">
+      </div>
+      <div class="caption"><span>01 / The Line Coat</span><span>Autumn / Winter 2026</span></div>
+    </div>
+  </section>
+
+  <section class="collection" id="collection">
+    <h2>In the collection</h2>
+    <p class="sub">Three pieces, one wardrobe.</p>
+    <div class="grid">
+      <article class="card" id="line-coat">
+        <div class="frame"><img src="img/maison-form-woman-coat-concrete-862e1883.jpg" alt="The Line Coat in charcoal wool, worn against concrete"></div>
+        <h3>The Line Coat</h3>
+        <p class="price">Charcoal wool / $480</p>
+      </article>
+      <article class="card">
+        <div class="frame"><img src="img/maison-form-trousers-detail-35488821.jpg" alt="The Column Trouser in black twill, detail of the leg and shoe"></div>
+        <h3>The Column Trouser</h3>
+        <p class="price">Black twill / $230</p>
+      </article>
+      <article class="card">
+        <div class="frame"><img src="img/maison-form-woman-white-shirt-f143f732.jpg" alt="The Fold Shirt in bone poplin, sleeves folded"></div>
+        <h3>The Fold Shirt</h3>
+        <p class="price">Bone poplin / $185</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot" id="contact">
+    <div class="left">
+      <a class="mark" href="#top">Maison Form</a>
+      <p class="tag">Clothes with room to move.</p>
+    </div>
+    <div class="links">
+      <a href="#collection">Collection <span aria-hidden="true">&#8599;</span></a>
+      <a href="#contact">Contact <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

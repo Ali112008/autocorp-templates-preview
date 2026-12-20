@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canvas Ed — Learn it. Put it to work.</title>
+<meta name="description" content="Build a useful skill with short, project-based courses taught by people who do the work.">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .page{max-width:1440px;margin:0 auto;overflow:hidden}
+
+  /* masthead */
+  .mast{height:var(--mast-h);border-bottom:2px solid var(--rule);padding:0 79px 0 80px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand svg{width:26px;height:26px;flex:none;color:var(--indigo)}
+  .brand .name{font-family:var(--serif);font-weight:400;font-size:var(--mark-size);
+    line-height:var(--mark-lh);letter-spacing:.01em}
+  .nav{display:flex;align-items:center;gap:40px;font-size:var(--nav-size);line-height:var(--nav-lh)}
+  .nav a{color:var(--ink);font-weight:400}
+  .nav a.on{color:var(--indigo);font-weight:700}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:45px;padding:0 22px;
+    border-radius:23px;background:var(--indigo);color:#FFFDF7;font-size:var(--pill-size);
+    line-height:var(--pill-lh);font-weight:700;white-space:nowrap}
+  .pill.ghost{background:transparent;color:var(--indigo);border:1px solid #C9C1E0}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:741px 620px;gap:0;height:calc(562px * var(--vs))}
+  .hero-copy{padding:113px 0 0 80px}
+  .eyebrow{margin:0;font-size:var(--eyebrow-size);line-height:var(--eyebrow-lh);
+    letter-spacing:var(--eyebrow-track);text-transform:uppercase;font-weight:700;color:var(--indigo)}
+  .hero h1{margin:19px 0 0;font-family:var(--serif);font-weight:400;font-size:var(--h1-size);
+    line-height:var(--h1-lh);letter-spacing:0;color:var(--ink)}
+  .hero .lead{margin:35px 0 0;font-size:var(--lead-size);line-height:var(--lead-lh);color:var(--body);
+    max-width:var(--lead-measure)}
+  .hero .acts{display:flex;align-items:center;gap:17px;margin-top:21px}
+  .shot{position:relative;margin:11px 0 0 0;height:calc(513px * var(--vs));border-radius:14px;overflow:hidden}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .chip{position:absolute;left:31px;bottom:32px;width:232px;padding:12px 16px;border-radius:10px;
+    background:#FFFDF7}
+  .chip .k{margin:0;font-size:var(--chip-size);line-height:var(--chip-lh);letter-spacing:var(--chip-track);
+    text-transform:uppercase;font-weight:700;color:var(--indigo)}
+  .chip .v{margin:4px 0 0;font-size:var(--chip-line-size);line-height:var(--chip-line-lh);color:var(--ink)}
+
+  /* proof band */
+  .proof{height:calc(122px * var(--vs));background:var(--lilac);padding:0 79px 0 80px;
+    display:flex;align-items:center;justify-content:space-between;gap:40px}
+  .proof .item{display:flex;align-items:baseline;gap:26px}
+  .proof .n{margin:0;font-family:var(--serif);font-weight:400;font-size:var(--num-size);
+    line-height:var(--num-lh);color:var(--indigo)}
+  .proof .t{margin:0;font-size:var(--num-label-size);line-height:var(--num-label-lh);font-weight:600}
+
+  /* library */
+  .library{padding:45px 79px 0 80px;height:calc(494px * var(--vs))}
+  .library .head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+  .library h2{margin:16px 0 0;font-family:var(--serif);font-weight:400;font-size:var(--h2-size);
+    line-height:var(--h2-lh);letter-spacing:-.01em}
+  .library .head .pill{margin-bottom:7px;height:40px;border-radius:20px;font-size:13px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .card{background:var(--card);border:1px solid #EFEAE0;border-radius:12px;padding:0 18px 20px;height:calc(262px * var(--vs));
+    box-shadow:0 1px 2px rgba(46,34,99,.04)}
+  .card .top{display:flex;padding-top:0;margin-top:-17px;align-items:baseline;justify-content:space-between;gap:12px}
+  .card .k{margin:0;font-size:var(--card-eyebrow-size);line-height:var(--card-eyebrow-lh);
+    letter-spacing:var(--card-eyebrow-track);text-transform:uppercase;font-weight:700;color:var(--indigo)}
+  .card .n{margin:0;font-family:var(--serif);font-weight:400;font-size:var(--card-num-size);
+    line-height:var(--card-num-lh);color:var(--indigo)}
+  .card .rule{height:1px;background:var(--rule);margin:13px 0 0}
+  .card h3{margin:15px 0 0;max-width:340px;font-family:var(--serif);font-weight:400;font-size:var(--card-title-size);
+    line-height:var(--card-title-lh);letter-spacing:-.005em}
+  .card .body{margin:13px 0 0;font-size:var(--card-body-size);line-height:var(--card-body-lh);color:var(--body)}
+  .card .meta{margin:15px 0 0;font-size:var(--card-meta-size);line-height:var(--card-meta-lh);font-weight:700;color:var(--indigo)}
+  .card .go{margin:6px 0 0;font-size:var(--card-meta-size);line-height:var(--card-meta-lh);font-weight:700;color:var(--indigo)}
+
+  /* quote band */
+  .quote{height:calc(129px * var(--vs));background:var(--lilac);padding:0 79px 0 80px;
+    display:flex;align-items:center;justify-content:space-between;gap:40px}
+  .quote blockquote{margin:0;font-family:var(--serif);font-style:italic;font-weight:400;
+    font-size:var(--quote-size);line-height:var(--quote-lh);max-width:860px;color:var(--ink)}
+  .quote .by{margin:0;font-size:var(--quote-attr-size);line-height:var(--quote-attr-lh);font-weight:700;color:var(--indigo);
+    white-space:nowrap}
+
+  /* footer */
+  .foot{height:calc(94px * var(--vs));background:var(--indigo-deep);color:#FFFDF7;padding:0 79px 0 80px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .foot .brand svg{color:#FFFDF7}
+  .foot .name{font-family:var(--serif);font-size:var(--foot-mark-size);line-height:var(--foot-mark-lh);color:#FCF9F1}
+  .foot .tag{margin:0;font-size:var(--foot-tag-size);line-height:var(--foot-tag-lh);color:#E7DEF8}
+  .foot .go{margin:0;font-size:var(--foot-tag-size);line-height:var(--foot-tag-lh);font-weight:600}
+
+  @media (max-width:1100px){
+    .mast{padding:0 20px;gap:16px}
+    .nav{display:none}
+    .hero{grid-template-columns:1fr;height:auto;padding-bottom:28px}
+    .hero-copy{padding:40px 20px 0}
+    .hero h1{font-size:46px;line-height:48px}
+    .shot{margin:24px 20px 0;height:320px}
+    .proof{height:auto;padding:24px 20px;flex-direction:column;align-items:flex-start;gap:16px}
+    .library{height:auto;padding:36px 20px}
+    .library h2{font-size:38px;line-height:42px}
+    .library .head .pill{margin-top:0}
+    .cards{grid-template-columns:1fr}
+    .quote{height:auto;padding:28px 20px;flex-direction:column;align-items:flex-start;gap:14px}
+    .quote blockquote{font-size:19px;line-height:26px}
+    .foot{height:auto;padding:20px;flex-direction:column;align-items:flex-start;gap:8px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="mast">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.6C10.4 3.2 8.3 2.6 5.2 2.6H2.4v15.1h3.2c2.6 0 4.6.5 6.4 1.9 1.8-1.4 3.8-1.9 6.4-1.9h3.2V2.6h-2.8c-3.1 0-5.2.6-6.8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 4.6v15" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span class="name">Canvas Ed</span>
+    </a>
+    <nav class="nav">
+      <a class="on" href="#top">Home</a>
+      <a href="#library">Courses</a>
+      <a href="#approach">Our approach</a>
+    </nav>
+    <a class="pill" href="#library">Browse courses <span aria-hidden="true">&#8599;</span></a>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">Practical short courses</p>
+      <h1>Learn it.<br>Put it to work.</h1>
+      <p class="lead">Build a useful skill with short, project-based courses taught by people who do the work.</p>
+      <div class="acts">
+        <a class="pill" href="#library">Explore courses <span aria-hidden="true">&#8599;</span></a>
+        <a class="pill ghost" href="#approach">How it works <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+    <figure class="shot">
+      <img src="img/canvas-ed-workshop-table-bc667c36.jpg" alt="A workshop table with six people working through printed material, one standing and presenting">
+      <figcaption class="chip">
+        <p class="k">In practice</p>
+        <p class="v">Research workshop &middot; Week 02</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="proof">
+    <div class="item"><p class="n">01</p><p class="t">Work on a real brief</p></div>
+    <div class="item"><p class="n">02</p><p class="t">Get feedback as you go</p></div>
+    <div class="item"><p class="n">03</p><p class="t">Finish with a project</p></div>
+  </section>
+
+  <section class="library" id="library">
+    <div class="head">
+      <div>
+        <p class="eyebrow">The course library</p>
+        <h2>Find your next skill.</h2>
+      </div>
+      <a class="pill ghost" href="#library">See all courses <span aria-hidden="true">&#8599;</span></a>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="top"><p class="k">Design &amp; Research</p><p class="n">01</p></div>
+        <div class="rule"></div>
+        <h3>User Research Foundations</h3>
+        <p class="body">Learn to interview, synthesize evidence, and make a clear case for your next design decision.</p>
+        <p class="meta">4 weeks &middot; Beginner</p>
+        <p class="go">View syllabus <span aria-hidden="true">&#8599;</span></p>
+      </article>
+      <article class="card">
+        <div class="top"><p class="k">Data &amp; Analysis</p><p class="n">02</p></div>
+        <div class="rule"></div>
+        <h3>Data Stories That Work</h3>
+        <p class="body">Turn a messy dataset into a chart and a story your audience can follow.</p>
+        <p class="meta">3 weeks &middot; Intermediate</p>
+      </article>
+      <article class="card">
+        <div class="top"><p class="k">Writing &amp; Content</p><p class="n">03</p></div>
+        <div class="rule"></div>
+        <h3>Writing for Digital Products</h3>
+        <p class="body">Bring clarity to onboarding, forms, and moments when users need to make a decision.</p>
+        <p class="meta">3 weeks &middot; Beginner</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="quote" id="approach">
+    <blockquote>&ldquo;You leave with something you made, not just something you watched.&rdquo;</blockquote>
+    <p class="by">The Canvas Ed teaching team</p>
+  </section>
+
+  <footer class="foot">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.6C10.4 3.2 8.3 2.6 5.2 2.6H2.4v15.1h3.2c2.6 0 4.6.5 6.4 1.9 1.8-1.4 3.8-1.9 6.4-1.9h3.2V2.6h-2.8c-3.1 0-5.2.6-6.8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 4.6v15" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span class="name">Canvas Ed</span>
+    </a>
+    <p class="tag">Small cohorts. Practical projects. Better work.</p>
+    <p class="go">Get in touch <span aria-hidden="true">&#8599;</span></p>
+  </footer>
+
+</div>
+</body>
+</html>

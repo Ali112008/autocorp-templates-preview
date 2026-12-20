@@ -1,0 +1,45 @@
+/* VECTORFLOW - type and colour tokens, from the panel read on the canvas (09).
+   Display Manrope ExtraBold at -4.8% tracking; body IBM Plex Sans Regular; labels, nav, buttons and
+   captions IBM Plex Mono Medium. No photography: the workflow canvas is drawn in HTML and CSS. */
+:root{
+  /* frame page height at 1440 wide.
+     RETARGET IN ONE LINE: set --frame-h-n to the frame's real height (px, unitless). */
+  --frame-h-n:1540;
+  --page-height:calc(var(--frame-h-n) * 1px);
+  --vs:calc(var(--frame-h-n) / 1540);
+
+  /* palette (panel read) */
+  --bg:#0D1020; --chrome:#0D1020; --panel:#101528; --chip:#25204A; --chip-line:#433775;
+  --lilac:#BAA7FF; --ink:#F1F1FC; --muted:#ADB8DB; --btn-ink:#1B1039;
+  --rule:#242B48; --card:#101528; --card-line:#25204A;
+
+  /* families */
+  --family-display:'Manrope',system-ui,-apple-system,sans-serif;
+  --family-ui:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --family-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --display:var(--family-display); --ui:var(--family-ui); --mono:var(--family-mono);
+
+  /* masthead */
+  --mast-h:calc(79px * var(--vs));
+  --brand-size:27px; --brand-lh:27px; --brand-track:-.048em;
+  --nav-size:15px; --nav-lh:15px;
+  --btn-size:14px; --btn-lh:14px;
+  /* hero */
+  --eyebrow-size:11px; --eyebrow-lh:11px; --eyebrow-track:.04em;
+  --h1-size:73px; --h1-lh:76px; --h1-track:-.048em;
+  --lead-size:20px; --lead-lh:28px;
+  --cap-size:11px; --cap-lh:11px; --cap-track:.06em;
+  /* workflow panel */
+  --node-label-size:10px; --node-label-lh:10px; --node-label-track:.14em;
+  --node-name-size:17px; --node-name-lh:17px;
+  --panel-bar-size:12px; --panel-bar-lh:12px;
+  /* section */
+  --h2-size:49px; --h2-lh:52px;
+  --sub-size:18px; --sub-lh:27px;
+  --card-title-size:34px; --card-title-lh:36px;
+  --card-body-size:17px; --card-body-lh:25px;
+  /* footer */
+  --foot-brand-size:23px; --foot-brand-lh:23px;
+  --foot-tag-size:10px; --foot-tag-lh:10px; --foot-tag-track:.18em;
+  --foot-link-size:14px; --foot-link-lh:14px;
+}

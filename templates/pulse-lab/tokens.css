@@ -1,0 +1,52 @@
+/* PULSE LAB - type and colour tokens.
+   PLACEHOLDER FAMILIES: the panel read for template 06 has not arrived. Display is Anton and the
+   labels are IBM Plex Mono as stand-ins for the design's faces; swapping --family-display and
+   --family-label here re-types the whole template. Sizes, line heights and fills are measured off
+   the Home frame at 1440. */
+:root{
+  /* frame page height at 1440 wide.
+     RETARGET IN ONE LINE: set --frame-h-n to the frame's real height (px, unitless). */
+  --frame-h-n:1517;
+  --page-height:calc(var(--frame-h-n) * 1px);
+  --vs:calc(var(--frame-h-n) / 1517);
+
+  /* palette (sampled off the frame) */
+  --bg:#151719; --bg-2:#202321; --bg-3:#101211;
+  --green:#D2FF48; --ink:#F3F7F1; --muted:#B8C0B9; --muted-2:#868C87; --muted-3:#6B706C;
+  --line:#303431; --card-line:#2E332C;
+
+  /* families: panel read for 06 - Barlow Condensed ExtraBold display, IBM Plex Sans text,
+     IBM Plex Mono Medium labels (mono tracking is set in px, 1px) */
+  --family-display:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+  --display-weight:800;
+  --family-ui:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --family-label:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --label-weight:500;
+  /* role aliases used by the markup */
+  --display:var(--family-display); --ui:var(--family-ui); --label:var(--family-label);
+
+  /* masthead */
+  --mast-h:73px;
+  --wordmark-size:30px; --wordmark-lh:28px; --wordmark-track:0;
+  --nav-size:15px; --nav-lh:normal;
+  --btn-size:15px; --btn-lh:15px; --btn-track:0;
+  /* hero */
+  --eyebrow-size:13px; --eyebrow-lh:normal; --eyebrow-track:1px;
+  --h1-size:142px; --h1-lh:113px; --h1-track:0;
+  --lead-size:20px; --lead-lh:28px; --lead-measure:448px;
+  --chip-size:13px; --chip-lh:normal; --chip-track:0;
+  /* stats band */
+  --stat-size:52px; --stat-lh:48px;
+  --stat-label-size:13px; --stat-label-lh:normal; --stat-label-track:1px;
+  /* tracks */
+  --h2-size:60px; --h2-lh:56px;
+  --card-label-size:13px; --card-label-lh:1px; --card-label-track:1px;
+  --card-name-size:38px; --card-name-lh:35px;
+  --card-copy-size:15px; --card-copy-lh:21px;
+  /* closing call */
+  --cta-h2-size:56px; --cta-h2-lh:52px;
+  /* footer */
+  --foot-mark-size:27px; --foot-mark-lh:25px;
+  --foot-line-size:14px; --foot-line-lh:normal;
+  --foot-legal-size:13px; --foot-legal-lh:normal; --foot-legal-track:1px;
+}

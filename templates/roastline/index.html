@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roastline — Cold mornings. Hot ovens.</title>
+<meta name="description" content="Small-batch coffee, laminated pastry and a corner of Brooklyn to make your own.">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:var(--ui);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .page{max-width:1440px;margin:0 auto;overflow:hidden;position:relative}
+
+  /* masthead */
+  .mast{background:var(--night);color:var(--cream);height:86px;padding:0 64px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .mark{width:26px;height:26px;flex:none;color:var(--cream)}
+  .brand .name{font-family:var(--serif);font-weight:400;font-size:var(--wordmark-size);
+    line-height:var(--wordmark-lh);color:var(--cream)}
+  .nav{display:flex;align-items:center;gap:66px;margin-left:auto;margin-right:103px;font-family:var(--nav);
+    font-weight:500;font-size:var(--nav-size);line-height:var(--nav-lh);letter-spacing:var(--nav-track);color:var(--cream)}
+  .nav a{color:var(--cream)}
+  .nav a[aria-current]{color:var(--amber);border-bottom:1px solid var(--amber);padding-bottom:6px}
+  .btn{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 16px;
+    background:var(--amber);color:var(--night);font-family:var(--nav);font-weight:500;
+    font-size:var(--btn-size);line-height:var(--btn-lh);letter-spacing:var(--btn-track);white-space:nowrap}
+
+  /* hero */
+  .hero{position:relative;height:601px;overflow:hidden;background:var(--night)}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .hero-copy{position:relative;z-index:2;padding:88px 0 0 64px;max-width:760px;
+    display:flex;flex-direction:column;align-items:flex-start}
+  .tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;background:var(--amber);
+    color:var(--night);font-family:var(--ui);font-size:var(--tag-size);line-height:var(--tag-lh);
+    letter-spacing:var(--tag-track);text-transform:uppercase}
+  .hero-copy h1{margin:55px 0 0;font-family:var(--serif);font-weight:400;font-size:var(--h1-size);
+    line-height:var(--h1-lh);letter-spacing:var(--h1-track);color:var(--cream)}
+  .hero-copy p{margin:58px 0 0;font-family:var(--ui);font-weight:400;font-size:var(--lead-size);
+    line-height:var(--lead-lh);color:var(--cream);max-width:486px}
+  .hero-copy .btn{margin-top:39px;height:46px;padding:0 20px}
+  .fig{position:absolute;right:64px;bottom:52px;z-index:2;font-family:var(--ui);font-size:var(--fig-size);
+    line-height:var(--fig-lh);letter-spacing:var(--fig-track);text-transform:uppercase;color:var(--cream)}
+
+  /* rust band */
+  .band{background:var(--rust);color:var(--cream);height:53px;padding:0 64px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px;
+    font-family:var(--ui);font-size:var(--band-size);line-height:var(--band-lh);
+    letter-spacing:var(--band-track);text-transform:uppercase}
+
+  /* the counter */
+  .counter{padding:18px 64px 0}
+  .eyebrow{margin:0;font-family:var(--ui);font-size:var(--eyebrow-size);line-height:var(--eyebrow-lh);
+    letter-spacing:var(--eyebrow-track);text-transform:uppercase;color:var(--rust)}
+  .counter h2{margin:21px 0 0;font-family:var(--serif);font-weight:400;font-size:var(--h2-size);
+    line-height:var(--h2-lh);color:var(--night)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:34px}
+  .card{background:var(--card);padding:8px 8px 12px}
+  .card .shot{height:213px;overflow:hidden;background:#E4D9C6}
+  .card .shot img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .card .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:15px;padding:0 10px}
+  .card .name{font-family:var(--serif);font-weight:400;font-size:var(--card-name-size);
+    line-height:var(--card-name-lh);color:var(--night)}
+  .card .price{font-family:var(--ui);font-size:var(--card-price-size);line-height:var(--card-price-lh);color:var(--rust)}
+  .card .rule{height:1px;background:var(--rule);margin:12px 10px 0}
+  .card .link{display:inline-flex;align-items:center;gap:8px;margin:14px 10px 0;
+    font-family:var(--ui);font-size:var(--card-link-size);line-height:var(--card-link-lh);
+    letter-spacing:var(--card-link-track);text-transform:uppercase;color:var(--rust)}
+
+  /* footer */
+  .foot{background:var(--night);color:var(--cream);height:139px;padding:0 64px;margin-top:90px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .foot .left{display:flex;align-items:center;gap:14px}
+  .foot .mark{width:26px;height:26px;flex:none;color:var(--cream)}
+  .foot .markname{font-family:var(--serif);font-weight:400;font-size:var(--foot-mark-size);
+    line-height:var(--foot-mark-lh);color:var(--cream)}
+  .foot .tagline{margin:8px 0 0 40px;font-family:var(--ui);font-size:var(--foot-tag-size);
+    line-height:var(--foot-tag-lh);letter-spacing:var(--foot-tag-track);text-transform:uppercase;color:var(--amber-deep)}
+  .foot .right{text-align:right;font-family:var(--ui);font-size:var(--foot-line-size);
+    line-height:var(--foot-line-lh);color:var(--amber-deep)}
+
+  @media (max-width:1100px){
+    .mast{height:auto;padding:16px 20px;flex-wrap:wrap;gap:12px}
+    .brand .name{font-size:28px;line-height:28px}
+    .nav{display:none}
+    .hero{height:auto;padding-bottom:28px}
+    .hero-copy{padding:40px 20px 0;max-width:none}
+    .hero-copy h1{font-size:44px;line-height:44px;margin-top:20px}
+    .hero-copy p{font-size:15px;line-height:24px;margin-top:22px}
+    .fig{right:20px;bottom:10px}
+    .band{height:auto;padding:14px 20px;flex-direction:column;align-items:flex-start;gap:8px}
+    .counter{padding:34px 20px 0}
+    .counter h2{font-size:34px;line-height:38px}
+    .cards{grid-template-columns:1fr;gap:22px;margin-top:24px}
+    .card .shot{height:200px}
+    .foot{height:auto;padding:24px 20px;flex-direction:column;align-items:flex-start;gap:12px;margin-top:36px}
+    .foot .right{text-align:left}
+  }
+</style>
+</head>
+<body data-template="roastline" data-niche="food">
+
+<div class="page">
+
+  <header class="mast">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <circle cx="13" cy="13" r="10.5"/><path d="M7 20L20 6"/>
+      </svg>
+      <span class="name">Roastline.</span>
+    </div>
+    <nav class="nav">
+      <a href="#" aria-current="page">Home</a>
+      <a href="#counter">Menu</a>
+      <a href="#contact">About &amp; contact</a>
+    </nav>
+    <a class="btn" href="#counter">Order for pickup <span aria-hidden="true">&#8599;</span></a>
+  </header>
+
+  <section class="hero">
+    <img src="img/roastline-hero-croissant-dark-wide-fa09fa58.png" alt="A laminated croissant and a flat white on a cloth-covered counter, backlit in morning sun">
+    <div class="hero-copy">
+      <span class="tag">Brooklyn / Est. 2016</span>
+      <h1>Cold mornings.<br>Hot ovens.</h1>
+      <p>Small-batch coffee, laminated pastry and a corner of Brooklyn to make your own.</p>
+      <a class="btn" href="#counter">See today's menu <span aria-hidden="true">&#8599;</span></a>
+    </div>
+    <div class="fig">01 / The morning table</div>
+  </section>
+
+  <div class="band">
+    <span>Roasted in Brooklyn</span>
+    <span>Baked fresh every morning</span>
+    <span>Coffee first. Always.</span>
+  </div>
+
+  <section class="counter" id="counter">
+    <p class="eyebrow">From the counter</p>
+    <h2>The daily trio.</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="shot"><img src="img/roastline-flat-white-coffee-b54c5f60.jpg" alt="A flat white in a stoneware cup on a wooden tray"></div>
+        <div class="row"><span class="name">Espresso</span><span class="price">$4.00</span></div>
+        <div class="rule"></div>
+        <a class="link" href="#counter">View menu <span aria-hidden="true">&#8599;</span></a>
+      </article>
+      <article class="card">
+        <div class="shot"><img src="img/roastline-croissant-board-coffee-1a0ed7ad.jpg" alt="A butter croissant on a wooden board beside a coffee"></div>
+        <div class="row"><span class="name">Butter croissant</span><span class="price">$5.50</span></div>
+        <div class="rule"></div>
+        <a class="link" href="#counter">Pick up today <span aria-hidden="true">&#8599;</span></a>
+      </article>
+      <article class="card">
+        <div class="shot"><img src="img/roastline-croissants-torn-6fb5229c.jpg" alt="A dark chocolate pain au chocolat torn open to show its laminated layers"></div>
+        <div class="row"><span class="name">Dark chocolate pain</span><span class="price">$6.00</span></div>
+        <div class="rule"></div>
+        <a class="link" href="#counter">View menu <span aria-hidden="true">&#8599;</span></a>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot" id="contact">
+    <div>
+      <div class="left">
+        <svg class="mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="13" cy="13" r="10.5"/><path d="M7 20L20 6"/>
+        </svg>
+        <span class="markname">Roastline.</span>
+      </div>
+      <p class="tagline">Roastery / Bakehouse / Brooklyn</p>
+    </div>
+    <div class="right">
+      <div>46 Wythe Avenue, Brooklyn</div>
+      <div>Weekdays 7&#8211;4 &#183; Weekends 8&#8211;4</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

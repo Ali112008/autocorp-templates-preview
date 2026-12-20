@@ -1,0 +1,41 @@
+/* LUMINA CARE - type and colour tokens.
+   Families, sizes, line heights, tracking and fills are the Figma panel read for template 04.
+   Card titles, card copy, the mint strip and the footer are still on the placeholder family and
+   the sizes measured off the Home frame; their panel values arrive as a follow-up. */
+:root{
+  /* frame page height at 1440 wide, for drift checks */
+  --page-height:1459px;
+
+  /* palette */
+  --page:#F6F9FC; --card:#E3EFF9; --white:#FFFFFF;
+  --teal:#125A55; --ink:#15333F; --body:#49616B; --mint:#E2F4ED; --mint-tile:#DCEFE7;
+  --nav:#ECF3F7; --night:#133C40; --night-dim:#AFC7C8;
+
+  /* families */
+  --family-display:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --family-ui:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  /* role aliases used by the markup */
+  --serif:var(--family-display); --ui:var(--family-ui);
+
+  /* navigation */
+  --brand-size:24px; --brand-lh:27.6px;
+  --nav-size:15px; --nav-lh:17.3px;
+  --btn-size:15px; --btn-lh:17.3px;
+  /* hero */
+  --chip-size:13px; --chip-lh:14.9px;
+  --h1-size:80px; --h1-lh:81.6px; --h1-track:-.035em;
+  --lead-size:22px; --lead-lh:31.2px;
+  --float-size:15px; --float-lh:17.3px;
+  /* supporting content (placeholder family until the follow-up panel read) */
+  --eyebrow-size:14px; --eyebrow-lh:16.1px; --eyebrow-track:0;
+  --h2-size:54px; --h2-lh:62.1px; --h2-track:-.035em;
+  --card-title-size:26px; --card-title-lh:29.9px;
+  --card-body-size:16px; --card-body-lh:22.4px;
+  --strip-title-size:24px; --strip-title-lh:27.6px;
+  --strip-body-size:17px; --strip-body-lh:19.5px;
+  /* footer (placeholder family until the follow-up panel read) */
+  --foot-mark-size:31px; --foot-mark-lh:35.7px;
+  --foot-tag-size:15px; --foot-tag-lh:17.3px;
+  --foot-line-size:15px; --foot-line-lh:17.3px;
+}

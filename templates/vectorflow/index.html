@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vectorflow — Route work with AI and keep teams in control</title>
+<meta name="description" content="Build workflows that sort incoming requests, route them to the right team and pause for human review when needed.">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .page{max-width:1440px;margin:0 auto;overflow:hidden;position:relative}
+
+  /* masthead */
+  .mast{height:var(--mast-h);background:var(--chrome);border-bottom:1px solid var(--rule);
+    padding:0 61px 0 53px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand svg{width:22px;height:22px;flex:none;color:var(--ink)}
+  .brand .name{font-family:var(--display);font-weight:800;font-size:var(--brand-size);
+    line-height:var(--brand-lh);letter-spacing:var(--brand-track)}
+  .nav{display:flex;align-items:center;gap:44px;font-family:var(--mono);font-weight:500;
+    font-size:var(--nav-size);line-height:var(--nav-lh);color:var(--muted)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:44px;padding:0 20px;
+    border-radius:8px;background:var(--lilac);color:var(--btn-ink);font-family:var(--mono);font-weight:500;
+    font-size:var(--btn-size);line-height:var(--btn-lh);white-space:nowrap}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--card-line)}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:calc(611px * var(--vs)) 1fr;padding:0 56px 0 53px;height:calc(663px * var(--vs))}
+  .hero-copy{padding-top:calc(68px * var(--vs))}
+  /* PLATFORM / 01 chip: frame 137 x 28, radius 5, fill #25204A, 1px #433775, label Mono Medium 11 #BAA7FF */
+  .chip{display:inline-flex;align-items:center;height:calc(28px * var(--vs));padding:0 21.5px;
+    background:var(--chip);border:1px solid var(--chip-line);
+    border-radius:5px;font-family:var(--mono);font-weight:500;font-size:var(--eyebrow-size);line-height:var(--eyebrow-lh);
+    letter-spacing:var(--eyebrow-track);text-transform:uppercase;color:var(--lilac)}
+  .hero h1{margin:calc(45px * var(--vs)) 0 0;font-family:var(--display);font-weight:800;
+    font-size:var(--h1-size);line-height:var(--h1-lh);letter-spacing:var(--h1-track)}
+  .hero .lead{margin:calc(6px * var(--vs)) 0 0;font-size:var(--lead-size);line-height:var(--lead-lh);
+    color:var(--muted);max-width:380px}
+  .hero .acts{display:flex;gap:14px;margin-top:calc(31px * var(--vs))}
+  .hero .acts .btn{height:47px}
+
+  /* workflow canvas */
+  /* workflow canvas: frame X 664, Y 67, 663 x 450, radius 13, fill #101528, drawn */
+  .canvas-wrap{margin-top:calc(-12px * var(--vs));position:relative;z-index:2}
+  .canvas{position:relative;width:calc(663px * var(--vs));height:calc(450px * var(--vs));background:var(--panel);
+    border:1px solid var(--chip-line);border-radius:13px;overflow:hidden}
+  .canvas .bar{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 18px;
+    border-bottom:1px solid var(--rule);font-size:var(--panel-bar-size);line-height:var(--panel-bar-lh)}
+  .canvas .bar .t{display:flex;align-items:center;gap:10px;color:var(--ink)}
+  .canvas .bar .t svg{width:14px;height:14px;color:var(--lilac)}
+  .canvas .bar .demo{display:flex;align-items:center;gap:8px;font-family:var(--mono);color:var(--muted);
+    letter-spacing:.12em;font-size:10px}
+  .canvas .bar .demo i{width:7px;height:7px;border-radius:50%;background:#5BE49B;display:block}
+  .grid{position:absolute;inset:44px 0 0 0;
+    background-image:radial-gradient(circle,rgba(154,157,180,.28) 1px,transparent 1px);
+    background-size:26px 26px;background-position:6px 8px}
+  .wires{position:absolute;inset:44px 0 0 0;width:100%;height:calc(100% - 44px)}
+  .node{position:absolute;background:#1B2040;border:1px solid #333A63;border-radius:9px;
+    padding:12px 14px}
+  .node .k{margin:0;font-family:var(--mono);font-size:var(--node-label-size);line-height:var(--node-label-lh);
+    letter-spacing:var(--node-label-track);text-transform:uppercase;color:var(--muted-2)}
+  .node .n{margin:6px 0 0;font-family:var(--display);font-weight:600;font-size:var(--node-name-size);
+    line-height:var(--node-name-lh)}
+  .node.on{background:#2B2560;border-color:var(--lilac-deep)}
+  .node.on .k{color:#B9A9F5}
+  .caption{margin-top:calc(27px * var(--vs));font-family:var(--mono);font-size:var(--cap-size);
+    line-height:var(--cap-lh);letter-spacing:var(--cap-track);text-transform:uppercase;color:var(--muted-2)}
+
+  /* section */
+  .section{padding:calc(64px * var(--vs)) 53px 0}
+  .section h2{margin:0;font-family:var(--display);font-weight:800;font-size:var(--h2-size);
+    line-height:var(--h2-lh);letter-spacing:var(--h1-track)}
+  .section .sub{margin:calc(14px * var(--vs)) 0 0;font-size:var(--sub-size);line-height:var(--sub-lh);color:var(--muted)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:calc(32px * var(--vs))}
+  .card{background:var(--card);border:1px solid var(--card-line);border-radius:10px;
+    padding:22px 20px 24px;height:calc(329px * var(--vs));display:flex;flex-direction:column}
+  .card .k{align-self:flex-start;padding:6px 10px;border:1px solid var(--chip-line);border-radius:4px;
+    font-family:var(--mono);font-weight:500;font-size:11px;line-height:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lilac)}
+  .card h3{margin:calc(40px * var(--vs)) 0 0;font-family:var(--display);font-weight:800;
+    font-size:var(--card-title-size);line-height:var(--card-title-lh);letter-spacing:var(--h1-track)}
+  .card p{margin:calc(30px * var(--vs)) 0 0;font-size:var(--card-body-size);line-height:var(--card-body-lh);color:var(--muted)}
+  .card .go{margin-top:auto;font-family:var(--mono);font-weight:500;font-size:14px;line-height:14px;color:var(--lilac)}
+
+  /* footer */
+  .foot{height:calc(118px * var(--vs));background:var(--chrome);border-top:1px solid var(--rule);
+    margin-top:calc(162px * var(--vs));padding:0 61px 0 53px;display:flex;align-items:center;
+    justify-content:space-between;gap:32px}
+  .foot .left{display:flex;flex-direction:column;gap:calc(10px * var(--vs))}
+  .foot .brand .name{font-size:var(--foot-brand-size);line-height:var(--foot-brand-lh)}
+  .foot .tag{margin:0;font-family:var(--mono);font-weight:500;font-size:var(--foot-tag-size);line-height:var(--foot-tag-lh);
+    letter-spacing:var(--foot-tag-track);text-transform:uppercase;color:var(--muted-2)}
+  .foot .links{display:flex;align-items:center;gap:calc(86px * var(--vs));font-family:var(--mono);font-weight:500;
+    font-size:var(--foot-link-size);line-height:var(--foot-link-lh)}
+
+  @media (max-width:1100px){
+    .mast{padding:0 20px}
+    .nav{display:none}
+    .hero{grid-template-columns:1fr;height:auto;padding:0 20px 20px}
+    .hero h1{font-size:48px;line-height:54px}
+    .canvas-wrap{padding-top:28px}
+    .canvas{height:420px}
+    .section{padding:40px 20px 0}
+    .section h2{font-size:30px;line-height:36px}
+    .cards{grid-template-columns:1fr}
+    .card{height:auto}
+    .foot{height:auto;padding:24px 20px;flex-direction:column;align-items:flex-start;gap:14px;margin-top:40px}
+    .foot .links{gap:28px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="mast">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.7"/><path d="M7.6 12 12 7.6 16.4 12 12 16.4 7.6 12Z" fill="currentColor"/></svg>
+      <span class="name">Vectorflow</span>
+    </a>
+    <nav class="nav">
+      <a href="#solutions">Solutions</a>
+      <a href="#routing">Document routing</a>
+      <a href="#company">Company</a>
+    </nav>
+    <a class="btn" href="#demo">Request a demo <span aria-hidden="true">&#8599;</span></a>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <span class="chip">Platform / 01</span>
+      <h1>Route work with<br>AI and keep<br>teams in control.</h1>
+      <p class="lead">Build workflows that sort incoming requests, route them to the right team and pause for human review when needed.</p>
+      <div class="acts">
+        <a class="btn" href="#solutions">Explore solutions <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn ghost" href="#demo">Request a demo <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <div class="canvas" role="img" aria-label="Workflow canvas showing four nodes: Ingest, Classify, Review and Route">
+        <div class="bar">
+          <span class="t"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.8"/></svg>Workflow canvas</span>
+          <span class="demo"><i></i>Demo</span>
+        </div>
+        <div class="grid"></div>
+        <svg class="wires" viewBox="0 0 666 410" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path d="M170 200 C230 200 210 226 259 226" stroke="#5B4FA8" stroke-width="1.5"/>
+          <path d="M405 226 C460 226 470 158 492 158" stroke="#5B4FA8" stroke-width="1.5"/>
+          <path d="M405 226 C460 226 470 318 492 318" stroke="#5B4FA8" stroke-width="1.5"/>
+        </svg>
+        <div class="node" style="left:20px;top:144px;width:150px">
+          <p class="k">01 / Node</p><p class="n">Ingest</p>
+        </div>
+        <div class="node on" style="left:259px;top:170px;width:146px">
+          <p class="k">02 / Node</p><p class="n">Classify</p>
+        </div>
+        <div class="node" style="left:492px;top:104px;width:152px">
+          <p class="k">03 / Node</p><p class="n">Review</p>
+        </div>
+        <div class="node" style="left:492px;top:264px;width:152px">
+          <p class="k">04 / Node</p><p class="n">Route</p>
+        </div>
+      </div>
+      <p class="caption">Example workflow / Document intake</p>
+    </div>
+  </section>
+
+  <section class="section" id="solutions">
+    <h2>One workflow, from intake to resolution</h2>
+    <p class="sub">Give teams visibility into every automated decision.</p>
+    <div class="cards">
+      <article class="card" id="routing">
+        <span class="k">01 / Intake</span>
+        <h3>Start where work arrives</h3>
+        <p>Connect inboxes, forms and webhooks without forcing teams into a new intake process.</p>
+        <span class="go">Explore solution <span aria-hidden="true">&#8599;</span></span>
+      </article>
+      <article class="card">
+        <span class="k">02 / Control</span>
+        <h3>Review before acting</h3>
+        <p>Send uncertain tasks to the right reviewer, with the source data and classification attached.</p>
+        <span class="go">Explore solution <span aria-hidden="true">&#8599;</span></span>
+      </article>
+      <article class="card">
+        <span class="k">03 / Trace</span>
+        <h3>Know what happened</h3>
+        <p>See routing decisions, reviewers and outcomes in one searchable event history.</p>
+        <span class="go">Explore solution <span aria-hidden="true">&#8599;</span></span>
+      </article>
+    </div>
+  </section>
+
+  <footer class="foot" id="company">
+    <div class="left">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.7"/><path d="M7.6 12 12 7.6 16.4 12 12 16.4 7.6 12Z" fill="currentColor"/></svg>
+        <span class="name">Vectorflow</span>
+      </a>
+      <p class="tag">Workflow infrastructure</p>
+    </div>
+    <div class="links">
+      <a href="#solutions">Solutions <span aria-hidden="true">&#8599;</span></a>
+      <a href="#demo" id="demo">Contact <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+/* ATELIER ESTATES — type and colour tokens.
+   Values are the Figma panel read for template 03, not derived from a capture.
+   To retarget the template, edit this file only: the markup references roles. */
+:root{
+  /* frame page height at 1440 wide, for drift checks */
+  --page-height:1459px;
+
+  /* palette */
+  --cream:#F5F3EE; --ink:#25251F; --body:#5F5B51; --gold:#806537;
+  --muted-cream:#D4CBBA; --rule:#DFDAD0; --rule2:#DDD9CD; --night:#272820;
+
+  /* families */
+  --family-display:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --family-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+
+  /* role aliases used by the markup */
+  --serif:var(--family-display); --ui:var(--family-ui);
+
+  /* wordmark */
+  --wordmark-size:32px; --wordmark-lh:36.2px; --wordmark-track:0;
+  /* navigation */
+  --nav-size:14px; --nav-lh:15.8px; --nav-track:0;
+  /* button / link labels */
+  --label-size:12px; --label-lh:13.6px; --label-track:.15em;
+  --btn-arrow-size:18px; --btn-arrow-lh:20.3px;
+  /* eyebrows */
+  --eyebrow-size:11px; --eyebrow-lh:12.4px; --eyebrow-track:.15em;
+  /* page feature */
+  --h1-size:74px; --h1-lh:71px; --h1-track:0;
+  --body-size:18px; --body-lh:26.6px; --body-track:0;
+  --fig-size:11px; --fig-lh:12.4px; --fig-track:.15em;
+  /* supporting content */
+  --h2-size:67px; --h2-lh:75.7px; --h2-track:0;
+  --card-name-size:34px; --card-name-lh:38.4px; --card-name-track:0;
+  /* footer */
+  --foot-mark-size:34px; --foot-mark-lh:38.4px; --foot-mark-track:0;
+  --foot-tag-size:11px; --foot-tag-lh:12.4px; --foot-tag-track:.15em;
+  --coord-size:13px; --coord-lh:14.7px; --coord-track:0;
+  --addr-size:11px; --addr-lh:12.4px; --addr-track:.15em;
+}

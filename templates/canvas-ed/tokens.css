@@ -1,0 +1,50 @@
+/* CANVAS ED - type and colour tokens.
+   Families and the type values below are the Figma panel read for template 07: Fraunces Regular (and
+   its true Italic cut for the quote) with DM Sans Regular and Bold. The three course titles and the
+   two hero button labels are still on measured sizes until their read arrives. */
+:root{
+  /* frame page height at 1440 wide.
+     RETARGET IN ONE LINE: set --frame-h-n to the frame's real height (px, unitless) and every section
+     height scales with it. --vs is the ratio against the 1480 these values were measured at. */
+  --frame-h-n:1490;
+  --page-height:calc(var(--frame-h-n) * 1px);
+  --vs:calc(var(--frame-h-n) / 1480);
+
+  /* palette (sampled off the frame) */
+  --cream:#FCF9F1; --lilac:#E7DEF8; --ink:#231F3D; --indigo:#403490; --indigo-deep:#231F3D;
+  --card:#FFFDF7; --rule:#E4DEDB; --body:#5B586E;
+
+  /* families: panel read - Fraunces (roman and true italic), DM Sans Regular and Bold */
+  --family-serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --family-ui:'DM Sans',system-ui,-apple-system,sans-serif;
+  /* role aliases used by the markup */
+  --serif:var(--family-serif); --ui:var(--family-ui);
+
+  /* masthead */
+  --mast-h:calc(80px * var(--vs));
+  --mark-size:29px; --mark-lh:30px;
+  --nav-size:15px; --nav-lh:15px;
+  --pill-size:14px; --pill-lh:14px;
+  /* hero */
+  --eyebrow-size:13px; --eyebrow-lh:normal; --eyebrow-track:1.3px;
+  --h1-size:83px; --h1-lh:84px;
+  --lead-size:20px; --lead-lh:29px; --lead-measure:470px;
+  --chip-size:13px; --chip-lh:normal; --chip-track:1.3px;
+  --chip-line-size:13px; --chip-line-lh:normal;
+  /* proof band */
+  --num-size:44px; --num-lh:44px;
+  --num-label-size:16px; --num-label-lh:20px;
+  /* library */
+  --h2-size:50px; --h2-lh:52px;
+  --card-eyebrow-size:13px; --card-eyebrow-lh:normal; --card-eyebrow-track:1.3px;
+  --card-num-size:24px; --card-num-lh:25px;
+  --card-title-size:31px; --card-title-lh:34px;
+  --card-body-size:15px; --card-body-lh:21px;
+  --card-meta-size:14px; --card-meta-lh:normal;
+  /* quote band */
+  --quote-size:27px; --quote-lh:normal;
+  --quote-attr-size:15px; --quote-attr-lh:normal;
+  /* footer */
+  --foot-mark-size:26px; --foot-mark-lh:27px;
+  --foot-tag-size:15px; --foot-tag-lh:normal;
+}

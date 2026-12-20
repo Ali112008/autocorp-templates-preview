@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROASTLINE — preview</title>
+<link rel="stylesheet" href="templates/toolbar.css">
+<style>
+  html,body{margin:0;background:#0D1020}
+  .stage{position:relative;overflow:hidden;width:100%;direction:ltr;background:#fff}
+  .canvas{position:relative;width:1440px;transform-origin:top left;direction:ltr;margin:0}
+  .canvas iframe{display:block;width:1440px;height:1458px;border:0;background:#fff}
+  .back{position:fixed;left:14px;bottom:14px;z-index:50;font:500 13px/1 Inter,system-ui,sans-serif;
+    color:#F3ECDD;background:#292821;border-radius:10px;padding:10px 14px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="canvas" id="canvas">
+    <div id="bar-host"></div>
+    <iframe id="frame" src="templates/roastline/index.html" scrolling="no" title="ROASTLINE"></iframe>
+  </div>
+</div>
+<a class="back" href="index.html">&larr; All templates</a>
+<script src="templates/toolbar.js"></script>
+<script>
+(function(){
+  var stage=document.getElementById('stage'), canvas=document.getElementById('canvas'),
+      frame=document.getElementById('frame');
+  function fit(){
+    var h = 1458;
+    try { if (frame.contentDocument && frame.contentDocument.documentElement.scrollHeight > 400) h = frame.contentDocument.documentElement.scrollHeight; } catch(e) {}
+    frame.style.height = h + 'px';
+    var s = Math.min(1, stage.clientWidth / 1440);
+    canvas.style.transform = 'scale(' + s + ')';
+    stage.style.height = (h * s) + 'px';
+  }
+  frame.addEventListener('load', function(){ fit(); setTimeout(fit,300); setTimeout(fit,1200); });
+  window.addEventListener('resize', fit);
+  if (window.AutoCorpBar) window.AutoCorpBar.mount(document.getElementById('bar-host'), {
+    pages: ["Home", "Menu", "Item detail", "Visit us"],
+    onBack: function(){ location.href='index.html'; }
+  });
+  fit();
+})();
+</script>
+</body>
+</html>

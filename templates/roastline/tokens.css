@@ -1,0 +1,41 @@
+/* ROASTLINE - type and colour tokens.
+   Type values are the Figma panel read for template 05 (display, nav, hero, rust band and counter
+   eyebrow). The card names and prices, card links, footer wordmark and footer lines are still on
+   the sizes measured off the Home frame until their panel read arrives. */
+:root{
+  /* frame page height at 1440 wide, for drift checks */
+  --page-height:1459px;
+
+  /* palette */
+  --night:#321E16; --night-2:#241510; --rust:#833D29; --brown:#603C2C; --cream:#FFF5E5; --card:#FAEFDB;
+  --amber:#EAB36E; --amber-deep:#D8A470; --ink:#2A1A12; --rule:#DCCDB6;
+
+  /* families: panel read for 05 - Fraunces Regular roman only, IBM Plex Mono Regular and Medium */
+  --family-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --family-ui:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  --family-nav:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
+  /* role aliases used by the markup */
+  --serif:var(--family-display); --ui:var(--family-ui); --nav:var(--family-nav);
+
+  /* masthead */
+  --wordmark-size:39px; --wordmark-lh:46.8px;
+  --nav-size:15px; --nav-lh:18px; --nav-track:0;
+  --btn-size:18px; --btn-lh:21.6px; --btn-track:0;
+  /* hero */
+  --tag-size:12px; --tag-lh:12px; --tag-track:.18em;
+  --h1-size:102px; --h1-lh:96.9px; --h1-track:-.03em;
+  --lead-size:19px; --lead-lh:27.9px;
+  --fig-size:13px; --fig-lh:15.6px; --fig-track:0;
+  /* rust band */
+  --band-size:13px; --band-lh:15.6px; --band-track:0;
+  /* counter */
+  --eyebrow-size:14px; --eyebrow-lh:16.8px; --eyebrow-track:0;
+  --h2-size:64px; --h2-lh:76.8px; --h2-track:-.03em;
+  --card-name-size:27px; --card-name-lh:32.4px;
+  --card-price-size:14px; --card-price-lh:16.8px;
+  --card-link-size:12px; --card-link-lh:14.4px; --card-link-track:.16em;
+  /* footer */
+  --foot-mark-size:42px; --foot-mark-lh:50.4px;
+  --foot-tag-size:13px; --foot-tag-lh:15.6px; --foot-tag-track:.18em;
+  --foot-line-size:15px; --foot-line-lh:18px;
+}

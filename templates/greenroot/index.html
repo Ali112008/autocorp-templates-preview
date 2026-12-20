@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greenroot — Hudson Valley vegetables</title>
+<meta name="description" content="Vegetables picked with the season, gathered into a box, and delivered close to home.">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  :root{
+    --green:#173D30; --cream:#FAF6EB; --sage:#DFE9D7; --sage2:#E6EDDC;
+    --ink:#292821; --muted:#506B5F;
+    --serif:var(--font-display-serif,'Fraunces',Georgia,'Times New Roman',serif);
+    --serif-italic:var(--font-display-italic,'Fraunces',Georgia,'Times New Roman',serif);
+    --sans:var(--font-body,'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif);
+    --ui:var(--font-ui,'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--green);
+    font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .page{max-width:1440px;margin:0 auto;overflow:hidden}
+  .serif{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.04;margin:0}
+  .eyebrow{font-family:var(--ui);font-weight:600;font-size:12px;line-height:1.54;letter-spacing:.12em;text-transform:uppercase;color:#465C42}
+  .pill{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;
+    border:1px solid var(--green);font-family:var(--ui);font-weight:600;font-size:14px;line-height:1.54;
+    letter-spacing:0;color:var(--green);white-space:nowrap}
+  .pill.solid{background:var(--green);color:#FFFCF5;border-color:var(--green)}
+
+  .announce{background:var(--green);color:#EFEAD9;height:30px;display:flex;align-items:center;
+    justify-content:center;font-family:var(--ui);font-weight:600;font-size:10px;line-height:1.54;letter-spacing:.14em;text-transform:uppercase;color:#FFFCF5}
+
+  .nav{background:var(--cream);border-bottom:1px solid #E4DFD0}
+  .nav-in{height:83px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .logo{font-family:var(--serif);font-weight:400;font-size:39px;line-height:1.04;color:var(--green);letter-spacing:-.03em}
+  .links{display:flex;gap:34px;font-family:var(--ui);font-size:15px;line-height:1.54}
+  .links a{font-weight:400;color:#567260}
+  .links a[aria-current]{font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:6px}
+  .nav-actions{display:flex;gap:12px}
+
+  .hero{padding:0 64px 32px;display:grid;grid-template-columns:1fr 572px;gap:56px;align-items:center}
+  .hero-copy{display:flex;flex-direction:column;gap:22px;padding-top:6px}
+  .hero-copy h1{font-size:96px;line-height:1.04;color:var(--green);max-width:600px}
+  .hero-copy h1 em{font-family:var(--serif-italic);font-style:italic;font-size:102px;line-height:1.04;letter-spacing:-.03em;display:block}
+  .hero-copy p.body{margin:0;font-family:var(--ui);font-weight:400;font-size:21px;line-height:1.54;letter-spacing:0;color:#567260;max-width:470px}
+  .cta-row{display:flex;align-items:center;gap:24px;margin-top:8px}
+  .cta-row .link{font-family:var(--ui);font-size:15px;border-bottom:1px solid var(--green);padding-bottom:2px}
+  .hero-art{display:flex;flex-direction:column;gap:8px}
+  .arch{position:relative;overflow:hidden;border-radius:50% 50% 0 0/50% 50% 0 0;background:var(--sage)}
+  .arch img{width:100%;height:100%;object-fit:cover}
+  .hero-art .arch{height:580px}
+  .fig{font-family:var(--ui);font-weight:600;font-size:12px;line-height:1.54;letter-spacing:.12em;text-transform:uppercase;color:#465C42}
+
+  .ticker{background:var(--sage);min-height:63px;padding:12px 64px;display:flex;align-items:center;
+    justify-content:center;gap:56px;flex-wrap:wrap;font-family:var(--ui);font-weight:600;font-size:14px;line-height:1.54;letter-spacing:0;color:var(--green)}
+
+  .stand{padding:30px 64px 27px}
+  .stand-head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px}
+  .stand-head h2{font-size:48px;line-height:1.05;color:var(--green)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .card{display:flex;flex-direction:column}
+  .card .arch{height:240px}
+  .card .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:nowrap}
+  .card .name{flex:1 1 auto;min-width:0;font-family:var(--serif);font-size:30px;line-height:1.04;letter-spacing:-.03em;color:var(--green)}
+  .card .price{font-family:var(--ui);font-weight:600;font-size:15px;line-height:1.54;letter-spacing:0;color:var(--green);white-space:nowrap}
+  .card .note{margin:8px 0 0;font-family:var(--ui);font-weight:400;font-size:14px;line-height:1.54;letter-spacing:0;color:#567260}
+
+  .strip{background:var(--sage2);padding:36px 64px;margin-top:3px;display:flex;align-items:center;
+    justify-content:space-between;gap:40px}
+  .strip h2{font-size:38px;line-height:1.04;letter-spacing:-.03em;color:var(--green)}
+  .strip p{margin:0;font-family:var(--ui);font-size:14px;color:#3D4A42;max-width:560px;text-align:right}
+
+  .foot{background:var(--green);color:#EFEAD9;min-height:109px;padding:0 64px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .foot .mark{font-family:var(--serif);font-weight:400;font-size:37px;line-height:1.04;letter-spacing:-.03em;color:#FFFCF5}
+  .foot .mid,.foot .right{font-family:var(--ui);font-weight:600;font-size:12px;line-height:1.54;letter-spacing:0;color:#FFFCF5}
+
+  @media (max-width:1100px){
+    .announce{font-size:9px;letter-spacing:.1em;padding:0 12px;text-align:center}
+    .nav-in{padding:0 20px;gap:12px}.links{display:none}
+    .logo{font-size:26px}.pill{height:40px;padding:0 14px;font-size:12px}
+    .nav-actions .pill:first-child{display:none}
+    .hero{grid-template-columns:1fr;gap:28px;padding:28px 20px}
+    .hero-copy h1{font-size:48px}
+    .hero-art .arch{height:320px}
+    .hero-copy p.body{font-size:17px}
+    .ticker{padding:14px 20px;gap:14px;flex-direction:column;align-items:flex-start;font-size:12px}
+    .stand{padding:34px 20px}
+    .stand-head{flex-direction:column;align-items:flex-start;gap:14px}
+    .stand-head h2{font-size:34px}
+    .cards{grid-template-columns:1fr;gap:26px}
+    .card .arch{height:240px}
+    .strip{padding:24px 20px;flex-direction:column;align-items:flex-start;gap:12px}
+    .strip h2{font-size:28px}
+    .strip p{text-align:left}
+    .foot{padding:24px 20px;flex-direction:column;align-items:flex-start;gap:10px}
+  }
+</style>
+</head>
+<body data-template="greenroot" data-niche="vegetables">
+<div class="page">
+
+  <div class="announce">DISTRICT DELIVERY THURSDAY-SATURDAY · HUDSON VALLEY, NY</div>
+
+  <header class="nav"><div class="nav-in">
+    <div class="logo">Greenroot</div>
+    <nav class="links">
+      <a href="#" aria-current="page">Home</a>
+      <a href="#items">Farm shop</a>
+      <a href="#story">Our farm</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="pill" href="#items">Use App</a>
+      <a class="pill solid" href="#items">Shop harvests →</a>
+    </div>
+  </div></header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" style="margin:0">HUDSON VALLEY / WEEK 24</p>
+      <h1 class="serif">Good things<em>grow here.</em></h1>
+      <p class="body">Vegetables picked with the season, gathered into a box, and delivered close to home.</p>
+      <div class="cta-row">
+        <a class="pill solid" href="#items">Shop the harvest →</a>
+        <a class="link" href="#story">Meet our growers</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="arch"><img src="img/harvest-basket.jpg" alt="A wicker basket of just-picked vegetables"></div>
+      <div class="fig">FIG. 01 • EARLY SUMMER AT GREENROOT</div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <span>• Picked at peak ripeness</span>
+    <span>• Grown by Hudson Valley neighbors</span>
+    <span>• Packed once a week</span>
+  </div>
+
+  <section class="stand" id="items">
+    <div class="stand-head">
+      <h2 class="serif">From the farm stand</h2>
+      <a class="pill" href="#items">See what's in season →</a>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="arch"><img src="img/harvest-box.jpg" alt="The Harvest Box"></div>
+        <div class="row"><span class="name">The Harvest Box</span><span class="price">$36</span></div>
+        <p class="note">A generous mix of 7–9 seasonal picks.</p>
+      </article>
+      <article class="card">
+        <div class="arch"><img src="img/rainbow-carrots.jpg" alt="Rainbow Carrots"></div>
+        <div class="row"><span class="name">Rainbow Carrots</span><span class="price">$6</span></div>
+        <p class="note">Sweet, crunchy and earthy.</p>
+      </article>
+      <article class="card">
+        <div class="arch"><img src="img/garden-greens.jpg" alt="Garden Greens"></div>
+        <div class="row"><span class="name">Garden Greens</span><span class="price">$8</span></div>
+        <p class="note">Tender leaves, cut early.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="strip" id="story">
+    <h2 class="serif">The harvest, at hand.</h2>
+    <p>Track your pickup and get a Friday harvest reminder in the Greenroot app.</p>
+  </section>
+
+  <footer class="foot">
+    <div class="mark">Greenroot</div>
+    <div class="mid">FARMED WITH CARE / HUDSON VALLEY, NEW YORK</div>
+    <div class="right">© GREENROOT FARM</div>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse Lab — Built to move.</title>
+<meta name="description" content="Coach-led strength and conditioning. Clear metrics, focused sessions, and a crew that shows up.">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .page{max-width:1440px;margin:0 auto;overflow:hidden}
+
+  /* masthead */
+  .mast{height:var(--mast-h);border-bottom:2px solid var(--line);padding:0 79px 0 80px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--bg)}
+  .brand{display:flex;align-items:center;gap:9px;color:var(--green)}
+  .brand svg{width:27px;height:27px;flex:none}
+  .brand .name{font-family:var(--display);font-weight:var(--display-weight);font-size:var(--wordmark-size);
+    line-height:var(--wordmark-lh);letter-spacing:var(--wordmark-track);color:var(--ink);text-transform:uppercase}
+  .nav{display:flex;align-items:center;gap:36px;font-size:var(--nav-size);line-height:var(--nav-lh);font-weight:600}
+  .nav a{color:var(--ink)}
+  .nav a.on{color:var(--green)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 18px;
+    background:var(--green);color:#151719;font-family:var(--ui);font-weight:600;
+    font-size:var(--btn-size);line-height:var(--btn-lh);letter-spacing:var(--btn-track);
+    white-space:nowrap}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);height:40px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 812px;background:var(--bg);height:635px}
+  .hero-copy{padding:99px 0 0 80px;max-width:620px}
+  .eyebrow{margin:0;font-family:var(--label);font-weight:var(--label-weight);font-size:var(--eyebrow-size);line-height:var(--eyebrow-lh);
+    letter-spacing:var(--eyebrow-track);text-transform:uppercase;color:var(--green)}
+  .hero h1{margin:29px 0 0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--h1-size);
+    line-height:var(--h1-lh);letter-spacing:var(--h1-track);color:var(--ink);text-transform:uppercase}
+  .hero .lead{margin:22px 0 0;font-size:var(--lead-size);line-height:var(--lead-lh);color:var(--muted);
+    max-width:var(--lead-measure)}
+  .hero .btn{margin-top:25px;height:45px;padding:0 20px}
+  .shot{position:relative;margin:44px 81px 0 0;height:calc(551px * var(--vs));overflow:hidden}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .chip{position:absolute;left:27px;bottom:39px;display:inline-flex;align-items:center;gap:8px;
+    height:36px;padding:0 12px;background:var(--bg-3);
+    font-family:var(--label);font-size:var(--chip-size);line-height:var(--chip-lh);
+    letter-spacing:var(--chip-track);text-transform:uppercase}
+  .chip b{font-weight:500;color:var(--green)}
+  .chip span{color:var(--ink)}
+
+  /* stats band */
+  .stats{height:146px;background:var(--green);color:#0E1109;padding:0 80px;
+    display:flex;align-items:center;justify-content:space-between;gap:40px}
+  .stat .n{margin:0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--stat-size);
+    line-height:var(--stat-lh);text-transform:uppercase}
+  .stat .l{margin:8px 0 0;font-family:var(--label);font-weight:var(--label-weight);font-size:var(--stat-label-size);
+    line-height:var(--stat-label-lh);letter-spacing:var(--stat-label-track);text-transform:uppercase}
+  .ecg{width:144px;height:26px;flex:none;color:#0E1109}
+
+  /* tracks */
+  .tracks{background:var(--bg);padding:47px 80px 0;height:394px}
+  .tracks .head{display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .tracks h2{margin:0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--h2-size);
+    line-height:var(--h2-lh);text-transform:uppercase}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:29px}
+  .card{border:1px solid var(--card-line);height:169px;padding:5px 20px 20px}
+  .card .tag{margin:0;font-family:var(--label);font-weight:var(--label-weight);font-size:var(--card-label-size);
+    line-height:var(--card-label-lh);letter-spacing:var(--card-label-track);
+    text-transform:uppercase;color:var(--green)}
+  .card h3{margin:12px 0 0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--card-name-size);
+    line-height:var(--card-name-lh);text-transform:uppercase}
+  .card p{margin:6px 0 0;font-size:var(--card-copy-size);line-height:var(--card-copy-lh);color:var(--muted)}
+  .btn.ghost .arw{font-family:var(--label);font-weight:var(--label-weight);font-size:15px;color:var(--green)}
+
+  /* closing call */
+  .cta{height:165px;background:var(--bg-2);padding:0 80px;display:flex;align-items:center;
+    justify-content:space-between;gap:32px}
+  .cta h2{margin:4px 0 0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--cta-h2-size);
+    line-height:var(--cta-h2-lh);text-transform:uppercase}
+
+  /* footer */
+  .foot{height:104px;background:var(--bg-3);padding:0 79px 0 80px;display:flex;align-items:center;
+    justify-content:space-between;gap:32px}
+  .foot .mark{margin:0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--foot-mark-size);
+    line-height:var(--foot-mark-lh);text-transform:uppercase;color:var(--ink)}
+  .foot .addr{margin:0;font-size:var(--foot-line-size);line-height:var(--foot-line-lh);color:var(--muted-3)}
+  .foot .legal{margin:0;font-family:var(--label);font-weight:var(--label-weight);font-size:var(--foot-legal-size);
+    line-height:var(--foot-legal-lh);letter-spacing:var(--foot-legal-track);text-transform:uppercase;color:var(--muted-3)}
+
+  @media (max-width:1100px){
+    .mast{padding:0 20px;height:auto;min-height:64px;gap:16px}
+    .nav{display:none}
+    .hero{grid-template-columns:1fr;height:auto}
+    .hero-copy{padding:40px 20px 0;max-width:none}
+    .hero h1{font-size:64px;line-height:64px}
+    .shot{margin:24px 20px 0;height:320px}
+    .stats{height:auto;padding:24px 20px;flex-wrap:wrap;gap:24px}
+    .ecg{display:none}
+    .tracks{height:auto;padding:36px 20px}
+    .cards{grid-template-columns:1fr}
+    .card{height:auto}
+    .cta{height:auto;padding:32px 20px;flex-direction:column;align-items:flex-start}
+    .cta h2{font-size:38px;line-height:40px}
+    .foot{height:auto;padding:24px 20px;flex-direction:column;align-items:flex-start;gap:8px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="mast">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M16.2 1.4 6.4 15.1h5.9L10.2 26.6 21.6 12.2h-6.1l.7-10.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M1.4 14.6h5.2l1.9-3.4 2.3 6.9 2.1-3.5h3.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/></svg>
+      <span class="name">Pulse Lab</span>
+    </a>
+    <nav class="nav">
+      <a class="on" href="#tracks">Training</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#studio">The studio</a>
+    </nav>
+    <a class="btn" href="#find">Find a class <span aria-hidden="true">&#8599;</span></a>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">01 / Performance studio &middot; Brooklyn</p>
+      <h1>Built to<br>Move.</h1>
+      <p class="lead">Coach-led strength and conditioning. Clear metrics, focused sessions, and a crew that shows up.</p>
+      <a class="btn" href="#tracks">Explore classes <span aria-hidden="true">&#8599;</span></a>
+    </div>
+    <figure class="shot">
+      <img src="img/pulse-lab-sled-push-4c07f2b0.jpg" alt="An athlete driving a loaded sled down the gym floor under the green strip light">
+      <figcaption class="chip"><b>01 Condition</b><span>/ On the floor</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><p class="n">45 min</p><p class="l">Typical session</p></div>
+    <div class="stat"><p class="n">12 athletes</p><p class="l">Max class size</p></div>
+    <div class="stat"><p class="n">3 tracks</p><p class="l">Strength / Engine / Reset</p></div>
+    <svg class="ecg" viewBox="0 0 144 26" fill="none" aria-hidden="true"><path d="M0 16h22l6-11 8 20 7-14 5 5h12l5-9 6 18 6-9h20l5-6 5 6h26" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  </section>
+
+  <section class="tracks" id="tracks">
+    <div class="head">
+      <h2>Pick your track.</h2>
+      <a class="btn ghost" href="#timetable">View timetable <span class="arw" aria-hidden="true">&#8599;</span></a>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <p class="tag">Track / 01</p>
+        <h3>Strength</h3>
+        <p>Compound lifts, smart progressions, better mechanics.</p>
+      </article>
+      <article class="card">
+        <p class="tag">Track / 02</p>
+        <h3>Engine</h3>
+        <p>Build capacity and pace with coached intervals.</p>
+      </article>
+      <article class="card">
+        <p class="tag">Track / 03</p>
+        <h3>Reset</h3>
+        <p>Mobility, breathwork, and deliberate recovery.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta" id="find">
+    <h2>First session? Start here.</h2>
+    <a class="btn" href="#find">Find a class <span aria-hidden="true">&#8599;</span></a>
+  </section>
+
+  <footer class="foot">
+    <p class="mark">Pulse Lab</p>
+    <p class="addr">64 Wythe Ave, Brooklyn &middot; hello@pulselab.example</p>
+    <p class="legal">&copy; Pulse Lab / 2026</p>
+  </footer>
+
+</div>
+</body>
+</html>

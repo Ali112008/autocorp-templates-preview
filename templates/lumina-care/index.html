@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumina Care — Care that feels like care</title>
+<meta name="description" content="Primary care and dentistry under one roof, with a team that takes time to listen.">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);
+    font-family:var(--ui);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .page{max-width:1440px;margin:0 auto;overflow:hidden;padding:0 62px}
+  .arw{width:16px;height:16px;flex:none}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;
+    font-family:var(--ui);font-weight:600;font-size:var(--btn-size);line-height:var(--btn-lh);white-space:nowrap}
+  .btn.solid{background:var(--teal);color:#fff}
+  .btn.white{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(21,51,63,.06)}
+
+  /* header */
+  .head{height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .glyph{width:44px;height:44px;border-radius:12px;background:var(--teal);
+    display:flex;align-items:center;justify-content:center;color:#fff}
+  .brand .name{font-family:var(--family-display);font-weight:600;font-size:var(--brand-size);line-height:var(--brand-lh);letter-spacing:-.01em;color:var(--ink)}
+  .nav{display:flex;align-items:center;gap:2px;background:var(--nav);border-radius:999px;padding:5px}
+  .nav a{display:inline-flex;align-items:center;height:36px;padding:0 20px;border-radius:999px;
+    font-family:var(--ui);font-weight:500;font-size:var(--nav-size);line-height:var(--nav-lh);color:var(--body);white-space:nowrap}
+  .nav a[aria-current]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(21,51,63,.08)}
+
+  /* hero card */
+  /* hero card: frame X 62, Y 25, 1316 x 542, radius 44; photo 628 x 514 radius 36, 11px above the card's top */
+  .hero{position:relative;background:var(--card);border-radius:44px;height:542px;overflow:visible;margin-top:25px}
+  .hero-copy{position:relative;z-index:2;padding:64px 0 0 40px;max-width:660px;display:flex;flex-direction:column;align-items:flex-start}
+  .chip{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:999px;
+    height:34px;padding:0 16px;font-family:var(--ui);font-weight:600;font-size:var(--chip-size);line-height:var(--chip-lh);color:var(--ink);
+    box-shadow:0 1px 2px rgba(21,51,63,.06)}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:#2F9E6B;flex:none}
+  .hero-copy h1{margin:23px 0 0;font-family:var(--family-display);font-weight:600;font-size:var(--h1-size);line-height:var(--h1-lh);
+    letter-spacing:var(--h1-track);color:var(--ink)}
+  .hero-copy p{margin:36px 0 0;font-family:var(--ui);font-weight:400;font-size:var(--lead-size);line-height:var(--lead-lh);
+    color:var(--body);max-width:500px}
+  .hero-copy .row{display:flex;gap:14px;margin-top:40px}
+  .hero-art{position:absolute;top:-11px;right:76px;height:514px;width:628px;border-radius:36px;overflow:hidden;background:#D6E4F0}
+  .hero-art img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .float{position:absolute;right:52px;bottom:48px;z-index:3;display:flex;align-items:center;gap:12px;
+    background:#fff;border-radius:999px;padding:12px 20px 12px 16px;
+    box-shadow:0 10px 26px rgba(21,51,63,.14);font-family:var(--ui);font-weight:600;font-size:var(--float-size);line-height:var(--float-lh);color:var(--ink)}
+  .float .ic{width:22px;height:22px;color:var(--teal);flex:none}
+
+  /* help section */
+  .help{padding-top:93px}
+  .eyebrow{margin:0;font-family:var(--ui);font-weight:600;font-size:var(--eyebrow-size);line-height:var(--eyebrow-lh);
+    letter-spacing:var(--eyebrow-track);text-transform:uppercase;color:var(--teal)}
+  .help h2{margin:20px 0 0;font-family:var(--family-display);font-weight:600;font-size:var(--h2-size);line-height:var(--h2-lh);
+    letter-spacing:var(--h2-track);color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+  .card{background:#fff;border-radius:18px;padding:34px 26px 12px;display:flex;flex-direction:column;
+    box-shadow:0 10px 28px rgba(21,51,63,.06);min-height:196px}
+  .tile{width:44px;height:44px;border-radius:12px;background:var(--mint-tile);color:var(--teal);
+    display:flex;align-items:center;justify-content:center;flex:none}
+  .card h3{margin:18px 0 0;font-family:var(--family-display);font-weight:700;font-size:var(--card-title-size);line-height:var(--card-title-lh);
+    letter-spacing:-.01em;color:var(--ink)}
+  .card p{margin:4px 0 0;max-width:320px;font-family:var(--ui);font-weight:400;font-size:var(--card-body-size);line-height:var(--card-body-lh);color:var(--body)}
+  .card .go{margin-top:auto;padding-top:4px;color:var(--teal);align-self:flex-end;display:flex}
+
+  /* mint strip */
+  .strip{margin-top:68px;background:var(--mint);border-radius:20px;min-height:105px;
+    padding:20px 28px 20px 30px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+  .strip .lead{display:flex;align-items:center;gap:18px}
+  .strip .ic{width:26px;height:26px;color:var(--teal);flex:none}
+  .strip h3{margin:0;font-family:var(--ui);font-weight:600;font-size:var(--strip-title-size);line-height:var(--strip-title-lh);color:var(--ink)}
+  .strip p{margin:6px 0 0;font-family:var(--ui);font-weight:400;font-size:var(--strip-body-size);line-height:var(--strip-body-lh);color:var(--body)}
+
+  /* footer */
+  .foot{background:var(--night);color:#fff;min-height:137px;padding:0 64px;margin-top:63px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .foot .mark{font-family:var(--family-display);font-weight:700;font-size:var(--foot-mark-size);line-height:var(--foot-mark-lh);letter-spacing:-.01em;color:#fff}
+  .foot .tag{margin:12px 0 0;font-family:var(--ui);font-weight:400;font-size:var(--foot-tag-size);line-height:var(--foot-tag-lh);color:var(--night-dim)}
+  .foot .right{text-align:right;font-family:var(--ui);font-weight:500;font-size:var(--foot-line-size);line-height:var(--foot-line-lh);color:#D6E4E4}
+  .foot .right .line2{margin:12px 0 0;color:var(--night-dim)}
+
+  @media (max-width:1100px){
+    .page{padding:0 20px}
+    .head{height:auto;padding:18px 0;flex-wrap:wrap;gap:14px}
+    .brand .glyph{width:36px;height:36px;border-radius:10px}
+    .brand .name{font-size:18px}
+    .nav{display:none}
+    .hero{height:auto;border-radius:22px}
+    .hero-copy{padding:28px 22px 0;max-width:none}
+    .hero-copy h1{font-size:38px;margin-top:20px}
+    .hero-copy p{font-size:16px;max-width:none}
+    .hero-art{position:relative;inset:auto;width:auto;margin:24px 14px 14px;height:300px;border-radius:16px}
+    .float{right:26px;bottom:28px;font-size:12px;padding:10px 16px 10px 12px}
+    .help{padding-top:52px}
+    .help h2{font-size:30px}
+    .cards{grid-template-columns:1fr;gap:18px;margin-top:26px}
+    .card{min-height:0}
+    .strip{margin-top:36px;flex-direction:column;align-items:flex-start;gap:16px;padding:20px 22px}
+    .strip h3{font-size:17px}
+    .foot{margin-top:36px;padding:26px 20px;flex-direction:column;align-items:flex-start;gap:16px;min-height:0}
+    .foot .right{text-align:left}
+  }
+
+  /* motion: care navigation 260ms cubic-bezier(.24,.80,.43,1); arrival soft 8px rise with 90ms
+     stagger; action focus steady teal ring; reduced motion fade only */
+  .card,.btn,.nav a,.hero-art img{transition:transform 260ms cubic-bezier(.24,.80,.43,1),opacity 260ms cubic-bezier(.24,.80,.43,1),box-shadow 260ms cubic-bezier(.24,.80,.43,1)}
+  .btn:hover,.nav a:hover{transform:translateY(-1px)}
+  .btn:focus-visible,.nav a:focus-visible,.card .go:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(18,90,85,.45)}
+  .js-rise .card{opacity:0;transform:translateY(8px)}
+  .js-rise .card.is-in{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 90ms)}
+  @media (prefers-reduced-motion: reduce){
+    .card,.btn,.nav a,.hero-art img{transition:opacity 200ms linear}
+    .btn:hover,.nav a:hover{transform:none}
+    .js-rise .card{transform:none}
+  }
+</style>
+</head>
+<body data-template="lumina-care" data-niche="clinic">
+
+<header class="page head">
+  <div class="brand">
+    <span class="glyph" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>
+    </span>
+    <span class="name">Lumina Care</span>
+  </div>
+  <nav class="nav">
+    <a href="#" aria-current="page">Home</a>
+    <a href="#services">Care services</a>
+    <a href="#contact">About &amp; contact</a>
+  </nav>
+  <a class="btn solid" href="#contact">Book a visit
+    <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
+  </a>
+</header>
+
+<div class="page">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="chip"><span class="dot"></span>Welcoming new patients</span>
+      <h1>Care that feels<br>like care.</h1>
+      <p>Primary care and dentistry under one roof, with a team that takes time to listen.</p>
+      <div class="row">
+        <a class="btn solid" href="#contact">Book a visit
+          <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
+        </a>
+        <a class="btn white" href="#services">Explore services
+          <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="img/lumina-care-consultation-two-people-9d635ebc.jpg" alt="A clinician in teal scrubs listening to a patient across a bright consulting room">
+    </div>
+    <div class="float">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+      Appointments, without the guesswork
+    </div>
+  </section>
+
+  <section class="help" id="services">
+    <p class="eyebrow">How can we help?</p>
+    <h2>The care you need, in one place.</h2>
+    <div class="cards">
+      <article class="card">
+        <span class="tile" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.2A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>
+        </span>
+        <h3>Medical care</h3>
+        <p>Annual checkups, preventive screenings and day-to-day health needs.</p>
+        <a class="go" href="#contact" aria-label="Medical care">
+          <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
+        </a>
+      </article>
+      <article class="card">
+        <span class="tile" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5l1.7 4.9 4.8 1.7-4.8 1.7L12 17.7l-1.7-4.9-4.8-1.7 4.8-1.7z"/><path d="M18.5 15.5l.7 1.9 1.8.7-1.8.7-.7 1.9-.7-1.9-1.8-.7 1.8-.7z"/></svg>
+        </span>
+        <h3>Dental care</h3>
+        <p>Gentle exams, professional cleaning and a plan for a healthier smile.</p>
+        <a class="go" href="#contact" aria-label="Dental care">
+          <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
+        </a>
+      </article>
+      <article class="card">
+        <span class="tile" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <h3>Preventive care</h3>
+        <p>Understand your baseline and make a clear plan for what comes next.</p>
+        <a class="go" href="#contact" aria-label="Preventive care">
+          <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <section class="strip" id="contact">
+    <div class="lead">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      <div>
+        <h3>Not sure where to start?</h3>
+        <p>Tell us what's on your mind and we'll help you choose a visit.</p>
+      </div>
+    </div>
+    <a class="btn white" href="#contact">Contact our team
+      <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
+    </a>
+  </section>
+</div>
+
+<footer class="foot">
+  <div>
+    <div class="mark">Lumina Care</div>
+    <p class="tag">Primary care and dentistry, together.</p>
+  </div>
+  <div class="right">
+    <div>72 Willow Lane, Portland, OR</div>
+    <p class="line2">Mon&#8211;Fri 8:00 AM&#8211;6:00 PM</p>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  if(!cards.length||!('IntersectionObserver' in window)) return;
+  cards.forEach(function(c,i){c.style.setProperty('--i',i)});
+  document.documentElement.classList.add('js-rise');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target);} });
+  },{rootMargin:'0px 0px -10% 0px'});
+  cards.forEach(function(c){io.observe(c)});
+})();
+</script>
+</body>
+</html>
