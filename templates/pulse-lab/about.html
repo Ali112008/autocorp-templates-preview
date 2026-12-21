@@ -358,8 +358,8 @@
     x.addEventListener("click", function(e){
       e.preventDefault();
       var l = x.getAttribute("data-lang");
-      var hb = document.querySelector("header .lang button[data-lang="" + l + ""]") ||
-               document.querySelector(".lang button[data-lang="" + l + ""]");
+      var hb = document.querySelector('header .lang button[data-lang="' + l + '"]') ||
+               document.querySelector('.lang button[data-lang="' + l + '"]');
       if (hb && hb !== x) { hb.click(); return; }
       var root = document.documentElement;
       root.lang = l; root.dir = (l === "ar") ? "rtl" : "ltr";
