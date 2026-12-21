@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CARTPULSE — preview</title>
+<link rel="stylesheet" href="templates/toolbar.css">
+<style>
+  html,body{margin:0;background:#FAF6EB}
+  .stage{position:relative;overflow:hidden;width:100%;direction:ltr;background:#fff}
+  .canvas{position:relative;width:1440px;transform-origin:top left;direction:ltr;margin:0}
+  .canvas iframe{display:block;width:1440px;height:1458px;border:0;background:#fff}
+  .back{position:fixed;left:14px;bottom:14px;z-index:50;font:500 13px/1 Inter,system-ui,sans-serif;
+    color:#F3ECDD;background:#292821;border-radius:10px;padding:10px 14px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="canvas" id="canvas">
+    <div id="bar-host"></div>
+    <iframe id="frame" src="templates/cartpulse/index.html" scrolling="no" title="CARTPULSE"></iframe>
+  </div>
+</div>
+<a class="back" href="index.html">&larr; All templates</a>
+<script src="templates/toolbar.js"></script>
+<script>
+(function(){
+  var stage=document.getElementById('stage'), canvas=document.getElementById('canvas'),
+      frame=document.getElementById('frame');
+  // the language lives in the hash, so a link can open the preview straight in English
+  if (location.hash === '#en' || location.hash === '#ar') frame.src = 'templates/cartpulse/index.html' + location.hash;
+  // the height always comes from the template itself: shrink the frame first, then read its content
+  var DESIGN = 1440;
+  // The stage fills the viewport width exactly: the design width is scaled to the screen edge on
+  // desktop, and on a phone the template runs at its own width, 1:1. Scrollbar and visual-viewport
+  // differences are taken into account, and the stage is painted with the template's own page
+  // colour so a rounding gap can never show white.
+  function fit(){
+    var vv = window.visualViewport;
+    var vw = document.documentElement.clientWidth || window.innerWidth || DESIGN;
+    if (vv && vv.width && Math.round(vv.width) < vw) vw = Math.round(vv.width);
+    vw = Math.max(280, Math.round(vw));
+    var w, s;
+    if (vw < 700) { w = vw; s = 1; } else { w = DESIGN; s = vw / DESIGN; }
+    canvas.style.width = w + 'px';
+    frame.style.width = w + 'px';
+    var h = 1458;
+    var bg = null;
+    try {
+      var doc = frame.contentDocument;
+      if (doc && doc.body) {
+        frame.style.height = '100px';
+        var measured = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+        if (measured > 300) h = measured;
+        bg = frame.contentWindow.getComputedStyle(doc.body).backgroundColor;
+      }
+    } catch(e) {}
+    frame.style.height = h + 'px';
+    canvas.style.transform = 'scale(' + s + ')';
+    stage.style.width = vw + 'px';
+    stage.style.height = (h * s) + 'px';
+    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
+      stage.style.background = bg;
+      document.documentElement.style.background = bg;
+      document.body.style.background = bg;
+    }
+  }
+  frame.addEventListener('load', function(){ fit(); setTimeout(fit,120); setTimeout(fit,400); setTimeout(fit,1200); });
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit,60); setTimeout(fit,350); });
+  window.addEventListener('load', fit);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fit);
+    window.visualViewport.addEventListener('scroll', fit);
+  }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+  if (window.AutoCorpBar) window.AutoCorpBar.mount(document.getElementById('bar-host'), {
+    pages: ["Home", "Aisles", "Product", "About", "Cart", "Payment", "Receipt"],
+    onBack: function(){ location.href='index.html'; }
+  });
+  fit();
+})();
+</script>
+</body>
+</html>
