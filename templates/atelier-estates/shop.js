@@ -120,7 +120,7 @@
     var ok = valid(); btn.disabled = !ok;
     var note = document.getElementById('sh-formnote');
     if (note) note.textContent = ok ? L('البيانات مكتملة، يمكنك تأكيد الطلب.', 'All set — you can confirm the order.')
-      : L('املأ الاسم، ورقم موبايل مصري صحيح، وعنوانًا كاملًا، واختر طريقة الدفع.', 'Fill the name, a valid Egyptian mobile, a full address, and pick a payment method.');
+      : L('املأ الاسم، ورقم هاتف مصري صحيح، وعنوانًا كاملًا، واختر طريقة الدفع.', 'Fill the name, a valid Egyptian mobile, a full address, and pick a payment method.');
   }
   function renderPay() {
     var box = document.getElementById('sh-pay');

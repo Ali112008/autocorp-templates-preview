@@ -143,8 +143,8 @@
     btn.disabled = !ok;
     var note = document.getElementById('cp-form-note');
     if (note) note.textContent = ok
-      ? L('البيانات مكتملة، تقدر تأكد الدفع.', 'All set — you can pay now.')
-      : L('املأ الاسم، موبايل مصري صحيح، عنوان كامل، واختر طريقة دفع.', 'Fill the name, a valid Egyptian mobile, a full address, and pick a payment method.');
+      ? L('البيانات مكتملة، يمكنك تأكيد الدفع.', 'All set — you can pay now.')
+      : L('املأ الاسم، هاتف مصري صحيح، وعنوانًا كاملًا، واختر طريقة دفع.', 'Fill the name, a valid Egyptian mobile, a full address, and pick a payment method.');
   }
 
   function placeOrder() {
@@ -250,7 +250,7 @@
     if (!o || !o.no) o = orders.length ? orders[orders.length - 1] : null;
     if (!o) {
       box.innerHTML = '<div class="cp-receipt"><h1>' + L('لا يوجد طلب بعد', 'No order yet') + '</h1>' +
-        '<p class="rl">' + L('لسه ما اتعملش أي طلب في هذا المتصفح. ابدأ من الأقسام وكمّل السلة والدفع.',
+        '<p class="rl">' + L('لم يُسجَّل أي طلب في هذا المتصفح بعد. ابدأ من الأقسام ثم أكمل السلة والدفع.',
           'No order has been placed in this browser yet. Start from the aisles, then the cart and checkout.') + '</p>' +
         '<a class="rb" href="aisles.html">' + L('العودة إلى السوق', 'Back to the market') + '</a></div>';
       return;
