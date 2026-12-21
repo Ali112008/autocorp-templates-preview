@@ -4,10 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SIZZLE — preview</title>
+<script>
+/* A phone gets the real template page, not an embed: an iframe cannot show the mobile
+   menu or the sticky footer the way a real viewport does. */
+(function(){
+  if (Math.min(window.innerWidth || 9999, (window.screen && window.screen.width) || 9999) < 700) {
+    location.replace('templates/sizzle/index.html' + (location.hash || ''));
+  }
+})();
+</script>
 <link rel="stylesheet" href="templates/toolbar.css">
 <style>
   html,body{margin:0;background:#0D1020}
-  .stage{position:relative;overflow:hidden;width:100%;direction:ltr;background:#fff}
+  body{padding-bottom:58px}
+  .stage{position:relative;overflow-x:hidden;overflow-y:visible;width:100%;direction:ltr;background:#fff}
   .canvas{position:relative;width:1440px;transform-origin:top left;direction:ltr;margin:0}
   .canvas iframe{display:block;width:1440px;height:1573px;border:0;background:#fff}
   .back{position:fixed;left:14px;bottom:14px;z-index:50;font:500 13px/1 Inter,system-ui,sans-serif;
@@ -27,53 +37,87 @@
 (function(){
   var stage=document.getElementById('stage'), canvas=document.getElementById('canvas'),
       frame=document.getElementById('frame');
-  // the language lives in the hash, so a link can open the preview straight in English
   if (location.hash === '#en' || location.hash === '#ar') frame.src = 'templates/sizzle/index.html' + location.hash;
-  // the height always comes from the template itself: shrink the frame first, then read its content
-  var DESIGN = 1440;
-  // The stage fills the viewport width exactly: the design width is scaled to the screen edge on
-  // desktop, and on a phone the template runs at its own width, 1:1. Scrollbar and visual-viewport
-  // differences are taken into account, and the stage is painted with the template's own page
-  // colour so a rounding gap can never show white.
+
+  var DESIGN = 1440, busy = false, timer = null;
+
+  /* Measure the template's own document, not a fixed number: images, fonts and a
+     language switch all change the height after load. */
+  function measure(){
+    var doc;
+    try { doc = frame.contentDocument; } catch(e) { return 0; }
+    if (!doc) return 0;
+    return Math.max(doc.documentElement ? doc.documentElement.scrollHeight : 0,
+                    doc.body ? doc.body.scrollHeight : 0);
+  }
+
   function fit(){
-    var vv = window.visualViewport;
-    var vw = document.documentElement.clientWidth || window.innerWidth || DESIGN;
-    if (vv && vv.width && Math.round(vv.width) < vw) vw = Math.round(vv.width);
-    vw = Math.max(280, Math.round(vw));
-    var w, s;
-    if (vw < 700) { w = vw; s = 1; } else { w = DESIGN; s = vw / DESIGN; }
-    canvas.style.width = w + 'px';
-    frame.style.width = w + 'px';
-    var h = 1573;
-    var bg = null;
+    if (busy) return;
+    busy = true;
     try {
-      var doc = frame.contentDocument;
-      if (doc && doc.body) {
-        frame.style.height = '100px';
-        var measured = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
-        if (measured > 300) h = measured;
-        bg = frame.contentWindow.getComputedStyle(doc.body).backgroundColor;
+      var vv = window.visualViewport;
+      var vw = document.documentElement.clientWidth || window.innerWidth || DESIGN;
+      if (vv && vv.width && Math.round(vv.width) < vw) vw = Math.round(vv.width);
+      vw = Math.max(280, Math.round(vw));
+      var w, s;
+      if (vw < 700) { w = vw; s = 1; } else { w = DESIGN; s = vw / DESIGN; }
+      canvas.style.width = w + 'px';
+      frame.style.width = w + 'px';
+      var keep = frame.style.height;
+      frame.style.height = '60px';
+      var h = measure();
+      frame.style.height = keep || '1573px';
+      if (!(h > 300)) h = 1573;
+      frame.style.height = h + 'px';
+      canvas.style.transform = 'scale(' + s + ')';
+      stage.style.width = vw + 'px';
+      stage.style.height = (h * s) + 'px';
+      var bg = null;
+      try {
+        var doc = frame.contentDocument;
+        if (doc && doc.body) bg = frame.contentWindow.getComputedStyle(doc.body).backgroundColor;
+      } catch(e) {}
+      if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
+        stage.style.background = bg;
+        document.documentElement.style.background = bg;
+        document.body.style.background = bg;
       }
-    } catch(e) {}
-    frame.style.height = h + 'px';
-    canvas.style.transform = 'scale(' + s + ')';
-    stage.style.width = vw + 'px';
-    stage.style.height = (h * s) + 'px';
-    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
-      stage.style.background = bg;
-      document.documentElement.style.background = bg;
-      document.body.style.background = bg;
+    } finally {
+      setTimeout(function(){ busy = false; }, 0);
     }
   }
-  frame.addEventListener('load', function(){ fit(); setTimeout(fit,120); setTimeout(fit,400); setTimeout(fit,1200); });
-  window.addEventListener('resize', fit);
-  window.addEventListener('orientationchange', function(){ setTimeout(fit,60); setTimeout(fit,350); });
+
+  function soon(){ clearTimeout(timer); timer = setTimeout(fit, 60); }
+
+  function watch(){
+    try {
+      var doc = frame.contentDocument, win = frame.contentWindow;
+      if (!doc) return;
+      if (win.ResizeObserver) {
+        try { new win.ResizeObserver(soon).observe(doc.documentElement); } catch(e) {}
+        try { if (doc.body) new win.ResizeObserver(soon).observe(doc.body); } catch(e) {}
+      }
+      if (win.MutationObserver) {
+        new win.MutationObserver(soon).observe(doc.documentElement,
+          { childList: true, subtree: true, attributes: true, characterData: true });
+      }
+      [].forEach.call(doc.images || [], function(img){
+        if (!img.complete) img.addEventListener('load', soon);
+      });
+      if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(soon);
+      var n = 0, iv = setInterval(function(){ fit(); if (++n > 12) clearInterval(iv); }, 250);
+    } catch(e) {}
+  }
+
+  frame.addEventListener('load', function(){ fit(); soon(); watch(); });
+  window.addEventListener('resize', soon);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit, 60); setTimeout(fit, 350); });
   window.addEventListener('load', fit);
   if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', fit);
-    window.visualViewport.addEventListener('scroll', fit);
+    window.visualViewport.addEventListener('resize', soon);
+    window.visualViewport.addEventListener('scroll', soon);
   }
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+  if (window.ResizeObserver) new ResizeObserver(soon).observe(stage);
   if (window.AutoCorpBar) window.AutoCorpBar.mount(document.getElementById('bar-host'), {
     pages: ["Home", "Menu", "The Double Smash", "Visit us"],
     onBack: function(){ location.href='index.html'; }
