@@ -159,6 +159,7 @@
 </style>
 
 <style id="pages">
+  body{padding-bottom:58px}
   .sheet{max-width:1180px;margin:0 auto;padding:56px 40px 120px}
   .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
   .sheet h1{font-family:var(--display);font-weight:900;font-size:clamp(38px,6vw,76px);line-height:1;margin:14px 0 0;color:var(--ink);text-transform:uppercase}
@@ -181,7 +182,9 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none;padding:0}
   .chips li{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);padding:6px 10px;background:var(--soft)}
   .facts{list-style:none;padding:0;margin:34px 0 0;border-top:2px solid var(--ink)}
-  .facts li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid rgba(35,26,23,.25);font-family:var(--mono);font-size:13px}
+  .facts li{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:12px 0;border-bottom:1px solid rgba(35,26,23,.25);font-family:var(--mono);font-size:13px}
+  .facts li > span:first-child{text-align:start;font-weight:700;color:var(--ink)}
+  .facts li > span:last-child{text-align:end;color:#4a3c36}
   .cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--red);color:#fff;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;text-decoration:none;border:2px solid var(--ink)}
   .ghost{display:inline-flex;align-items:center;gap:8px;margin-top:26px;margin-inline-start:14px;background:var(--paper);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;text-decoration:none;border:2px solid var(--ink)}
   .twocol{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}
@@ -219,13 +222,13 @@
 
 <section class="sheet">
   <p class="kicker"><span data-ar="القائمة" data-en="The menu">القائمة</span></p>
-  <h1><span data-ar="ثلاثة أطباق، وكل واحد يطلع من الصاج." data-en="Three plates, all off the griddle.">ثلاثة أطباق، وكل واحد يطلع من الصاج.</span></h1>
+  <h1><span data-ar="ثلاثة أطباق، كلها تخرج من الصاج ساخنة." data-en="Three plates, all off the griddle hot.">ثلاثة أطباق، كلها تخرج من الصاج ساخنة.</span></h1>
   <p class="lead"><span data-ar="كل حاجة تتعمل عند الطلب، على الصاج السخن، من غير أي حاجة مجهزة من قبل. الأسعار بالدولار، والضريبة محسوبة عند الدفع." data-en="Everything is made to order on the hot griddle, nothing prepped ahead. Prices in dollars, tax added at checkout.">كل حاجة تتعمل عند الطلب، على الصاج السخن، من غير أي حاجة مجهزة من قبل. الأسعار بالدولار، والضريبة محسوبة عند الدفع.</span></p>
   <div class="grid3">
     <article class="dishcard">
       <div class="ph"><img src="img/double-smash.jpg" alt="The Double Smash burger in checkered paper"></div>
       <div class="body">
-        <h2><span data-ar="برغر مزدوج" data-en="THE DOUBLE SMASH">برغر مزدوج</span><span class="price"><span data-ar="١٢ $" data-en="$12">١٢ $</span></span></h2>
+        <h2><span data-ar="برغر مزدوج" data-en="THE DOUBLE SMASH">برغر مزدوج</span><span class="price"><span data-ar="12 $" data-en="$12">12 $</span></span></h2>
         <p><span data-ar="قطعتين لحم مضغوطين على الصاج، جبن أمريكي سايح، مخلل، وصوص البيت في عيش بريوش." data-en="Two patties pressed on the griddle, melted American cheese, pickles and house sauce in a brioche bun.">قطعتين لحم مضغوطين على الصاج، جبن أمريكي سايح، مخلل، وصوص البيت في عيش بريوش.</span></p>
         <a class="go" href="dish.html"><span data-ar="شوف الطبق ←" data-en="See the dish →">شوف الطبق ←</span></a>
       </div>
@@ -233,7 +236,7 @@
     <article class="dishcard">
       <div class="ph"><img src="img/hot-bird.jpg" alt="The Hot Bird fried chicken sandwich"></div>
       <div class="body">
-        <h2><span data-ar="دجاج حار" data-en="THE HOT BIRD">دجاج حار</span><span class="price"><span data-ar="١١ $" data-en="$11">١١ $</span></span></h2>
+        <h2><span data-ar="دجاج حار" data-en="THE HOT BIRD">دجاج حار</span><span class="price"><span data-ar="11 $" data-en="$11">11 $</span></span></h2>
         <p><span data-ar="صدور دجاج مقرمشة بالبهارات الحارة، سلاو بارد، ومخلل في عيش بريوش." data-en="Crispy buttermilk chicken with hot spice, cool slaw and pickles in a brioche bun.">صدور دجاج مقرمشة بالبهارات الحارة، سلاو بارد، ومخلل في عيش بريوش.</span></p>
         <a class="go" href="dish.html"><span data-ar="شوف الطبق ←" data-en="See the dish →">شوف الطبق ←</span></a>
       </div>
@@ -241,7 +244,7 @@
     <article class="dishcard">
       <div class="ph"><img src="img/loaded-fries.jpg" alt="Loaded fries in a paper tray"></div>
       <div class="body">
-        <h2><span data-ar="بطاطس محمّلة" data-en="LOADED FRIES">بطاطس محمّلة</span><span class="price"><span data-ar="٧ $" data-en="$7">٧ $</span></span></h2>
+        <h2><span data-ar="بطاطس محمّلة" data-en="LOADED FRIES">بطاطس محمّلة</span><span class="price"><span data-ar="7 $" data-en="$7">7 $</span></span></h2>
         <p><span data-ar="بطاطس مقلية مقرمشة، جبن شيدر سايح، بصل أخضر، وصوص خاص." data-en="Crispy fries under melted cheddar, spring onion and our own sauce.">بطاطس مقلية مقرمشة، جبن شيدر سايح، بصل أخضر، وصوص خاص.</span></p>
         <a class="go" href="dish.html"><span data-ar="شوف الطبق ←" data-en="See the dish →">شوف الطبق ←</span></a>
       </div>
@@ -261,8 +264,8 @@
 
 <footer class="foot">
     <div class="brand"><span data-ar="سيزل" data-en="SIZZLE">سيزل</span><sup>®</sup> <span data-ar="/ بروكلين" data-en="/ BROOKLYN">/ بروكلين</span></div>
-    <div class="meta b"><span data-ar="مفتوح يوميًا / ١١–١٠" data-en="OPEN DAILY / 11–10">مفتوح يوميًا / ١١–١٠</span></div>
-    <div class="meta"><span data-ar="© سيزل ٢٠٢٥" data-en="© SIZZLE 2025">© سيزل ٢٠٢٥</span></div>
+    <div class="meta b"><span data-ar="مفتوح يوميًا / 11–10" data-en="OPEN DAILY / 11–10">مفتوح يوميًا / 11–10</span></div>
+    <div class="meta"><span data-ar="© سيزل 2025" data-en="© SIZZLE 2025">© سيزل 2025</span></div>
   </footer>
 
 </div>
@@ -288,5 +291,6 @@
   <a href="dish.html"><span data-ar="الطبق" data-en="Dish">الطبق</span></a>
   <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
 </div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
 </body>
 </html>

@@ -159,6 +159,7 @@
 </style>
 
 <style id="pages">
+  body{padding-bottom:58px}
   .sheet{max-width:1180px;margin:0 auto;padding:56px 40px 120px}
   .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
   .sheet h1{font-family:var(--display);font-weight:900;font-size:clamp(38px,6vw,76px);line-height:1;margin:14px 0 0;color:var(--ink);text-transform:uppercase}
@@ -181,7 +182,9 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none;padding:0}
   .chips li{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);padding:6px 10px;background:var(--soft)}
   .facts{list-style:none;padding:0;margin:34px 0 0;border-top:2px solid var(--ink)}
-  .facts li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid rgba(35,26,23,.25);font-family:var(--mono);font-size:13px}
+  .facts li{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:12px 0;border-bottom:1px solid rgba(35,26,23,.25);font-family:var(--mono);font-size:13px}
+  .facts li > span:first-child{text-align:start;font-weight:700;color:var(--ink)}
+  .facts li > span:last-child{text-align:end;color:#4a3c36}
   .cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--red);color:#fff;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;text-decoration:none;border:2px solid var(--ink)}
   .ghost{display:inline-flex;align-items:center;gap:8px;margin-top:26px;margin-inline-start:14px;background:var(--paper);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:14px 22px;text-decoration:none;border:2px solid var(--ink)}
   .twocol{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px}
@@ -228,7 +231,7 @@
     </div>
     <div class="hero-art">
       <img src="img/hero-griddle.png" alt="A double smash cheeseburger on a wooden board">
-      <div class="sticker"><span data-ar="١٠٠٪" data-en="100%">١٠٠٪</span><br><span data-ar="صاج." data-en="GRIDDLE.">صاج.</span></div>
+      <div class="sticker"><span data-ar="100٪" data-en="100%">100٪</span><br><span data-ar="صاج." data-en="GRIDDLE.">صاج.</span></div>
     </div>
   </section>
 
@@ -246,15 +249,15 @@
     <div class="cards">
       <article class="card">
         <div class="photo"><img src="img/double-smash.jpg" alt="The Double Smash burger in checkered paper"></div>
-        <div class="label"><span class="name"><span data-ar="برغر مزدوج" data-en="THE DOUBLE SMASH">برغر مزدوج</span></span><span class="price"><span data-ar="١٢ $" data-en="$12">١٢ $</span></span></div>
+        <div class="label"><span class="name"><span data-ar="برغر مزدوج" data-en="THE DOUBLE SMASH">برغر مزدوج</span></span><span class="price"><span data-ar="12 $" data-en="$12">12 $</span></span></div>
       </article>
       <article class="card">
         <div class="photo"><img src="img/hot-bird.jpg" alt="The Hot Bird fried chicken sandwich"></div>
-        <div class="label"><span class="name"><span data-ar="دجاج حار" data-en="THE HOT BIRD">دجاج حار</span></span><span class="price"><span data-ar="١١ $" data-en="$11">١١ $</span></span></div>
+        <div class="label"><span class="name"><span data-ar="دجاج حار" data-en="THE HOT BIRD">دجاج حار</span></span><span class="price"><span data-ar="11 $" data-en="$11">11 $</span></span></div>
       </article>
       <article class="card">
         <div class="photo"><img src="img/loaded-fries.jpg" alt="Loaded fries in a paper tray"></div>
-        <div class="label"><span class="name"><span data-ar="بطاطس محمّلة" data-en="LOADED FRIES">بطاطس محمّلة</span></span><span class="price"><span data-ar="٧ $" data-en="$7">٧ $</span></span></div>
+        <div class="label"><span class="name"><span data-ar="بطاطس محمّلة" data-en="LOADED FRIES">بطاطس محمّلة</span></span><span class="price"><span data-ar="7 $" data-en="$7">7 $</span></span></div>
       </article>
     </div>
   </section>
@@ -271,8 +274,8 @@
 
   <footer class="foot">
     <div class="brand"><span data-ar="سيزل" data-en="SIZZLE">سيزل</span><sup>®</sup> <span data-ar="/ بروكلين" data-en="/ BROOKLYN">/ بروكلين</span></div>
-    <div class="meta b"><span data-ar="مفتوح يوميًا / ١١–١٠" data-en="OPEN DAILY / 11–10">مفتوح يوميًا / ١١–١٠</span></div>
-    <div class="meta"><span data-ar="© سيزل ٢٠٢٥" data-en="© SIZZLE 2025">© سيزل ٢٠٢٥</span></div>
+    <div class="meta b"><span data-ar="مفتوح يوميًا / 11–10" data-en="OPEN DAILY / 11–10">مفتوح يوميًا / 11–10</span></div>
+    <div class="meta"><span data-ar="© سيزل 2025" data-en="© SIZZLE 2025">© سيزل 2025</span></div>
   </footer>
 
 </div>
@@ -298,5 +301,6 @@
   <a href="dish.html"><span data-ar="الطبق" data-en="Dish">الطبق</span></a>
   <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
 </div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
 </body>
 </html>
