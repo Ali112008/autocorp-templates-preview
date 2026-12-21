@@ -257,7 +257,7 @@
           <p><span data-ar="زيارة ساعة مع شريك المكتب" data-en="One hour with the studio partner">زيارة ساعة مع شريك المكتب</span></p>
           <div class="qty"><span class="ltr">1</span></div>
         </div>
-        <div class="amt">$250.00</div>
+        <div class="amt"><span data-ar="1,500 ج.م" data-en="EGP 1,500">1,500 ج.م</span></div>
       </div>
       <div class="line">
         <div class="ph"><img src="img/atelier-estates-interior-living-room-58d0e1b0.jpg" alt="Printed residence file"></div>
@@ -266,18 +266,18 @@
           <p><span data-ar="الرسومات والمجسم والمواصفات" data-en="Drawings, model and specifications">الرسومات والمجسم والمواصفات</span></p>
           <div class="qty"><span class="ltr">1</span></div>
         </div>
-        <div class="amt">$40.00</div>
+        <div class="amt"><span data-ar="400 ج.م" data-en="EGP 400">400 ج.م</span></div>
       </div>
     </div>
     <div class="panel sum">
       <h2><span data-ar="ملخص الحجز" data-en="Booking summary">ملخص الحجز</span></h2>
-      <div class="row"><span><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span></span><span>$290.00</span></div>
-      <div class="row"><span><span data-ar="التوصيل" data-en="Delivery">التوصيل</span></span><span>$15.00</span></div>
-      <div class="row total"><span><span data-ar="الإجمالي" data-en="Total due">الإجمالي</span></span><span>$305.00</span></div>
+      <div class="row"><span><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span></span><span><span data-ar="1,900 ج.م" data-en="EGP 1,900">1,900 ج.م</span></span></div>
+      <div class="row"><span><span data-ar="التوصيل" data-en="Delivery">التوصيل</span></span><span><span data-ar="150 ج.م" data-en="EGP 150">150 ج.م</span></span></div>
+      <div class="row total"><span><span data-ar="الإجمالي" data-en="Total due">الإجمالي</span></span><span><span data-ar="2,050 ج.م" data-en="EGP 2,050">2,050 ج.م</span></span></div>
       <div class="row"><span><span data-ar="رقم الحجز" data-en="Booking number">رقم الحجز</span></span><span class="ltr">#AE-1174</span></div>
       <span class="status"><i></i><span data-ar="قيد التأكيد" data-en="Pending confirmation">قيد التأكيد</span></span>
       <p class="demo"><span data-ar="هنبعتلك رسالة أول ما يتأكد التحويل، والميعاد بيتثبت بعدها." data-en="We text you as soon as the transfer is confirmed, and the time is fixed after that.">هنبعتلك رسالة أول ما يتأكد التحويل، والميعاد بيتثبت بعدها.</span></p>
-      <a class="pay-btn" href="index.html"><span data-ar="رجوع للرئيسية" data-en="Back to the site">رجوع للرئيسية</span></a>
+      <a class="pay-btn" href="index.html"><span data-ar="ارجع للرئيسية" data-en="Back to the site">ارجع للرئيسية</span></a>
     </div>
   </div>
 </section>
@@ -321,5 +321,14 @@
   set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
 })();
 </script>
+<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
+  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="residences.html"><span data-ar="الوحدات" data-en="Residences">الوحدات</span></a>
+  <a href="residence.html"><span data-ar="بيت الغار" data-en="Residence detail">بيت الغار</span></a>
+  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
+  <a href="cart.html"><span data-ar="الحجز" data-en="Cart">الحجز</span></a>
+
+</div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
 </body>
 </html>

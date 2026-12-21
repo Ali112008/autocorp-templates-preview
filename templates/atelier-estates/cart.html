@@ -257,7 +257,7 @@
           <p><span data-ar="زيارة ساعة مع شريك المكتب" data-en="One hour with the studio partner">زيارة ساعة مع شريك المكتب</span></p>
           <div class="qty"><button type="button" aria-label="minus">−</button><span class="ltr">1</span><button type="button" aria-label="plus">+</button></div>
         </div>
-        <div class="amt">$250.00</div>
+        <div class="amt"><span data-ar="1,500 ج.م" data-en="EGP 1,500">1,500 ج.م</span></div>
       </div>
       <div class="line">
         <div class="ph"><img src="img/atelier-estates-interior-living-room-58d0e1b0.jpg" alt="Printed residence file"></div>
@@ -266,16 +266,16 @@
           <p><span data-ar="الرسومات والمجسم والمواصفات" data-en="Drawings, model and specifications">الرسومات والمجسم والمواصفات</span></p>
           <div class="qty"><button type="button" aria-label="minus">−</button><span class="ltr">1</span><button type="button" aria-label="plus">+</button></div>
         </div>
-        <div class="amt">$40.00</div>
+        <div class="amt"><span data-ar="400 ج.م" data-en="EGP 400">400 ج.م</span></div>
       </div>
     </div>
     <div class="panel sum">
       <h2><span data-ar="ملخص الحجز" data-en="Booking summary">ملخص الحجز</span></h2>
-      <div class="row"><span><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span></span><span>$290.00</span></div>
-      <div class="row"><span><span data-ar="التوصيل" data-en="Delivery">التوصيل</span></span><span>$15.00</span></div>
-      <div class="row total"><span><span data-ar="الإجمالي" data-en="Total due">الإجمالي</span></span><span>$305.00</span></div>
+      <div class="row"><span><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span></span><span><span data-ar="1,900 ج.م" data-en="EGP 1,900">1,900 ج.م</span></span></div>
+      <div class="row"><span><span data-ar="التوصيل" data-en="Delivery">التوصيل</span></span><span><span data-ar="150 ج.م" data-en="EGP 150">150 ج.م</span></span></div>
+      <div class="row total"><span><span data-ar="الإجمالي" data-en="Total due">الإجمالي</span></span><span><span data-ar="2,050 ج.م" data-en="EGP 2,050">2,050 ج.م</span></span></div>
       <a class="pay-btn" href="payment.html"><span data-ar="روح على الدفع" data-en="Proceed to payment">روح على الدفع</span></a>
-      <p class="demo"><span data-ar="دفع تجريبي مصري — الفلوس مش بتتحرك." data-en="Egyptian checkout demo · No money moves.">دفع تجريبي مصري — الفلوس مش بتتحرك.</span><br><span data-ar="الأسعار بالدولار، والضريبة محسوبة عند الدفع." data-en="Listed prices in dollars, tax added at checkout.">الأسعار بالدولار، والضريبة محسوبة عند الدفع.</span></p>
+      <p class="demo"><span data-ar="دفع تجريبي مصري — الفلوس مش بتتحرك." data-en="Egyptian checkout demo · No money moves.">دفع تجريبي مصري — الفلوس مش بتتحرك.</span><br><span data-ar="الأسعار بالجنيه المصري، والضريبة محسوبة عند الدفع." data-en="Listed prices in Egyptian pounds, tax added at checkout.">الأسعار بالجنيه المصري، والضريبة محسوبة عند الدفع.</span></p>
     </div>
   </div>
 </section>
@@ -319,5 +319,14 @@
   set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
 })();
 </script>
+<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
+  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="residences.html"><span data-ar="الوحدات" data-en="Residences">الوحدات</span></a>
+  <a href="residence.html"><span data-ar="بيت الغار" data-en="Residence detail">بيت الغار</span></a>
+  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
+  <a href="cart.html"><span data-ar="الحجز" data-en="Cart">الحجز</span></a>
+
+</div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
 </body>
 </html>

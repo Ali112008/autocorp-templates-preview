@@ -254,7 +254,7 @@
     <div class="shot"><img src="img/atelier-estates-architecture-house-day-aa384625.jpg" alt="The Laurel House in daylight"></div>
     <div>
       <h2><span data-ar="بيت الغار" data-en="The Laurel House">بيت الغار</span></h2>
-      <div class="money">$4,850,000</div>
+      <div class="money"><span data-ar="12,500,000 ج.م" data-en="EGP 12,500,000">12,500,000 ج.م</span></div>
       <p><span data-ar="بيت من دور واحد على تلة في لوس فيليز، مساحته 380 متر مربع حوالين فناء داخلي. الجدران من الطين المضغوط بلون الأرض، والسقف منخفض عند المدخل وبيرتفع ناحية الحديقة. الغرف كلها بتفتح على الفناء، وفيه غرفة ضيوف منفصلة عند المدخل." data-en="A single-storey house on a Los Feliz hillside, 380 square metres built around an inner courtyard. Walls are rammed earth in the colour of the ground; the roof sits low at the entrance and lifts toward the garden. Every room opens to the courtyard, with a separate guest room by the door.">بيت من دور واحد على تلة في لوس فيليز، مساحته 380 متر مربع حوالين فناء داخلي. الجدران من الطين المضغوط بلون الأرض، والسقف منخفض عند المدخل وبيرتفع ناحية الحديقة. الغرف كلها بتفتح على الفناء، وفيه غرفة ضيوف منفصلة عند المدخل.</span></p>
       <ul class="chips"><li><span data-ar="فناء داخلي" data-en="Inner courtyard">فناء داخلي</span></li><li><span data-ar="4 غرف" data-en="4 bedrooms">4 غرف</span></li><li><span data-ar="حديقة" data-en="Garden">حديقة</span></li></ul>
       <ul class="facts">
@@ -264,7 +264,7 @@
         <li><span><span data-ar="الموقع" data-en="Location">الموقع</span></span><span><span data-ar="لوس فيليز، كاليفورنيا" data-en="Los Feliz, California">لوس فيليز، كاليفورنيا</span></span></li>
       </ul>
       <a class="cta" href="cart.html"><span data-ar="احجز معاينة" data-en="Book a viewing">احجز معاينة</span></a>
-      <a class="ghost" href="residences.html"><span data-ar="رجوع للوحدات" data-en="Back to the residences">رجوع للوحدات</span></a>
+      <a class="ghost" href="residences.html"><span data-ar="ارجع للوحدات" data-en="Back to the residences">ارجع للوحدات</span></a>
     </div>
   </div>
 </section>
@@ -308,5 +308,14 @@
   set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
 })();
 </script>
+<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
+  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="residences.html"><span data-ar="الوحدات" data-en="Residences">الوحدات</span></a>
+  <a href="residence.html"><span data-ar="بيت الغار" data-en="Residence detail">بيت الغار</span></a>
+  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
+  <a href="cart.html"><span data-ar="الحجز" data-en="Cart">الحجز</span></a>
+
+</div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
 </body>
 </html>
