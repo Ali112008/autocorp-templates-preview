@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>s</title><style>html,body{margin:0}iframe{border:0;position:absolute;left:0;top:0}</style></head><body>
+<script>
+var pages=["atelier-estates/about.html","atelier-estates/cart.html","atelier-estates/index.html","atelier-estates/payment.html","atelier-estates/receipt.html","atelier-estates/residence.html","atelier-estates/residences.html","canvas-ed/about.html","canvas-ed/cart.html","canvas-ed/catalog.html","canvas-ed/details.html","canvas-ed/index.html","canvas-ed/payment.html","canvas-ed/receipt.html","cartpulse/about.html","cartpulse/aisles.html","cartpulse/cart.html","cartpulse/home.html","cartpulse/index.html","cartpulse/payment.html","cartpulse/product.html","cartpulse/receipt.html","greenroot/about.html","greenroot/box.html","greenroot/cart.html","greenroot/index.html","greenroot/payment.html","greenroot/receipt.html","greenroot/shop.html","lumina-care/about.html","lumina-care/cart.html","lumina-care/index.html","lumina-care/payment.html","lumina-care/receipt.html","lumina-care/services.html","lumina-care/visit.html","maison-form/about.html","maison-form/cart.html","maison-form/catalog.html","maison-form/details.html","maison-form/index.html","maison-form/payment.html","maison-form/receipt.html","pulse-lab/about.html","pulse-lab/cart.html","pulse-lab/catalog.html","pulse-lab/details.html","pulse-lab/index.html","pulse-lab/payment.html","pulse-lab/receipt.html","roastline/about.html","roastline/cart.html","roastline/index.html","roastline/item.html","roastline/menu.html","roastline/payment.html","roastline/receipt.html","sizzle/about.html","sizzle/cart.html","sizzle/dish.html","sizzle/index.html","sizzle/menu.html","sizzle/payment.html","sizzle/receipt.html","vectorflow/about.html","vectorflow/cart.html","vectorflow/catalog.html","vectorflow/details.html","vectorflow/index.html","vectorflow/payment.html","vectorflow/receipt.html"],
+out=[],i=0;
+function tr(c){return c==='rgba(0, 0, 0, 0)'||c==='transparent';}
+function next(){
+ if(i>=pages.length){document.title=JSON.stringify(out);return;}
+ var p=pages[i], f=document.createElement('iframe'); f.style.width='1440px'; f.style.height='1000px'; f.src='/templates/'+p;
+ document.body.appendChild(f);
+ f.onload=function(){setTimeout(function(){
+   var d=f.contentDocument,w=f.contentWindow,bad=[],tot=0;
+   var els=d.querySelectorAll('button,a[class*=btn],a[class*=pill],a[class*=cta],.sh-add,.sh-buy,.cp-add,.cp-buy');
+   for(var k=0;k<els.length;k++){
+     var e=els[k],s=w.getComputedStyle(e),r=e.getBoundingClientRect();
+     if(s.display==='none'||r.width===0) continue;
+     if(e.closest('.mpanel')) continue;
+     tot++;
+     var bg=tr(s.backgroundColor), bw=parseFloat(s.borderTopWidth)||0, bc=tr(s.borderTopColor), sh=s.boxShadow!=='none';
+     if(bg&&(!bw||bc)&&!sh) bad.push([(e.className||e.tagName).toString().slice(0,30),(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,16),'bg=transparent border='+s.borderTopWidth+' '+s.borderTopColor]);
+   }
+   if(bad.length) out.push([p,tot,bad.length,bad.slice(0,3)]);
+   f.remove(); i++; next();
+ },420);};
+}
+next();
+</script></body></html>
