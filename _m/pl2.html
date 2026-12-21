@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><pre id="o" style="font:12px monospace">…</pre>
+<iframe id="f" style="width:1440px;height:2400px;border:0" src="/templates/pulse-lab/index.html"></iframe>
+<script>
+var out=[];
+function log(k,v){out.push(k+': '+v);document.getElementById('o').textContent=out.join('\n');}
+setTimeout(function(){
+ var d=document.getElementById('f').contentDocument, w=document.getElementById('f').contentWindow;
+ var cta=d.querySelector('#find'), h2=cta&&cta.querySelector('h2'), card=d.querySelector('.card'), st=d.querySelector('.stat .n span');
+ function cs(el,props){var s=w.getComputedStyle(el),o=[];props.forEach(function(p){o.push(p+'='+s[p])});return o.join(' ');}
+ if(cta){log('cta',cs(cta,['height','padding','display','justifyContent','backgroundColor']));log('cta h2',cs(h2,['fontFamily','fontWeight','fontSize','display']));}
+ if(card){log('card',cs(card,['padding','borderRadius','height']));}
+ var texts=[];d.querySelectorAll('.stat .n span').forEach(function(s){texts.push(JSON.stringify(s.textContent))});
+ log('stat text @1200ms',texts.join(' | '));
+ var rect=cta.getBoundingClientRect(); log('cta top/h', Math.round(rect.top+w.scrollY)+' / '+Math.round(rect.height));
+ var crect=card.getBoundingClientRect(); log('card top/h', Math.round(crect.top+w.scrollY)+' / '+Math.round(crect.height));
+},1200);
+</script>
