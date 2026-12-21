@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-title-ar="بولس لاب — معمولين نتحرك" data-title-en="Pulse Lab — Built to move.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -110,6 +110,33 @@
 
   .mast{position:relative;z-index:6;background:linear-gradient(180deg,#151719 0%,#151719 58%,rgba(21,23,25,0) 100%)}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&family=Almarai:wght@400;700&display=swap">
+<style id="ar-en">
+  /* typography: this template's own pair — Rubik for headings, Almarai for body and secondary
+     copy. Arabic is the base language; the AR/EN control swaps the copy and the page direction. */
+  :root{--ar-head:'Rubik',system-ui,sans-serif;--ar-body:'Almarai',system-ui,sans-serif}
+  body,p,span,a,div,li,blockquote,button,small,b,i,strong,em,sup,td,th,label,input{font-family:var(--ar-body)!important}
+  h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h1 em,h2 em,h3 em,h1 b,h2 b,h3 b,
+  .display,.serif,.wordmark,.mark,.logo,.brand,.name,.markname,.brand-name{font-family:var(--ar-head)!important;font-weight:800!important}
+  html[dir="rtl"] body,html[dir="rtl"] p,html[dir="rtl"] span,html[dir="rtl"] a,html[dir="rtl"] div,
+  html[dir="rtl"] li,html[dir="rtl"] blockquote,html[dir="rtl"] button,html[dir="rtl"] h1,html[dir="rtl"] h2,
+  html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0!important;text-transform:none!important}
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.3!important}
+  html[dir="rtl"] .arw,html[dir="rtl"] svg.arw,html[dir="rtl"] .arrow{transform:scaleX(-1)}
+  .lang{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;
+    border:1px solid currentColor;font:600 12px/1 'Almarai',system-ui,sans-serif;flex:0 0 auto;margin-inline-start:auto}
+  .lang button{appearance:none;background:none;border:0;font:inherit;color:inherit;padding:0 9px;height:26px;
+    border-radius:999px;cursor:pointer;opacity:.5}
+  .lang button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
+  @media (max-width:700px){ .lang{height:28px;font-size:11px} .lang button{height:22px;padding:0 6px} }
+  @media (max-width:700px){
+    header,.mast,.nav-in{flex-wrap:wrap;row-gap:6px}
+    header .btn,header .pill,header .book,.mast .btn,.mast .pill,.mast .book{font-size:12px;padding-inline:10px;height:auto;min-height:34px;white-space:nowrap}
+  }
+  @media (max-width:700px){ .tracks .head{flex-wrap:wrap;gap:14px} .tracks .head .btn{max-width:100%} }
+</style>
 </head>
 <body>
 <div class="page">
@@ -117,71 +144,90 @@
   <header class="mast">
     <a class="brand" href="#top">
       <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M16.2 1.4 6.4 15.1h5.9L10.2 26.6 21.6 12.2h-6.1l.7-10.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M1.4 14.6h5.2l1.9-3.4 2.3 6.9 2.1-3.5h3.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/></svg>
-      <span class="name">Pulse Lab</span>
+      <span class="name"><span data-ar="بولس لاب" data-en="Pulse Lab">بولس لاب</span></span>
     </a>
     <nav class="nav">
-      <a class="on" href="#tracks">Training</a>
-      <a href="#schedule">Schedule</a>
-      <a href="#studio">The studio</a>
+      <a class="on" href="#tracks"><span data-ar="التدريب" data-en="Training">التدريب</span></a>
+      <a href="#schedule"><span data-ar="الجدول" data-en="Schedule">الجدول</span></a>
+      <a href="#studio"><span data-ar="الاستوديو" data-en="The studio">الاستوديو</span></a>
     </nav>
-    <a class="btn" href="#find">Find a class <span aria-hidden="true">&#8599;</span></a>
+    <a class="btn" href="#find"><span data-ar="لاقي كلاس" data-en="Find a class">لاقي كلاس</span> <span aria-hidden="true">&#8599;</span></a>
+    <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <section class="hero" id="top">
     <div class="hero-copy">
-      <p class="eyebrow">01 / Performance studio &middot; Brooklyn</p>
-      <h1>Built to<br>Move.</h1>
-      <p class="lead">Coach-led strength and conditioning. Clear metrics, focused sessions, and a crew that shows up.</p>
-      <a class="btn" href="#tracks">Explore classes <span aria-hidden="true">&#8599;</span></a>
+      <p class="eyebrow"><span data-ar="٠١ / استوديو أداء · بروكلين" data-en="01 / Performance studio · Brooklyn">٠١ / استوديو أداء · بروكلين</span></p>
+      <h1><span data-ar="معمولين" data-en="Built to">معمولين</span><br><span data-ar="نتحرك." data-en="Move.">نتحرك.</span></h1>
+      <p class="lead"><span data-ar="قوة وتكييف بإشراف كوتش. أرقام واضحة، سيشنز مركّزة، وفريق بيحضر." data-en="Coach-led strength and conditioning. Clear metrics, focused sessions, and a crew that shows up.">قوة وتكييف بإشراف كوتش. أرقام واضحة، سيشنز مركّزة، وفريق بيحضر.</span></p>
+      <a class="btn" href="#tracks"><span data-ar="شوف الكلاسات" data-en="Explore classes">شوف الكلاسات</span> <span aria-hidden="true">&#8599;</span></a>
     </div>
     <figure class="shot">
       <img src="img/pulse-lab-sled-push-4c07f2b0.jpg" alt="An athlete driving a loaded sled down the gym floor under the green strip light">
-      <figcaption class="chip"><b>01 Condition</b><span>/ On the floor</span></figcaption>
+      <figcaption class="chip"><b><span data-ar="٠١ اللياقة" data-en="01 Condition">٠١ اللياقة</span></b><span><span data-ar="/ على الأرض" data-en="/ On the floor">/ على الأرض</span></span></figcaption>
     </figure>
   </section>
 
   <section class="stats">
-    <div class="stat"><p class="n">45 min</p><p class="l">Typical session</p></div>
-    <div class="stat"><p class="n">12 athletes</p><p class="l">Max class size</p></div>
-    <div class="stat"><p class="n">3 tracks</p><p class="l">Strength / Engine / Reset</p></div>
+    <div class="stat"><p class="n"><span data-ar="٤٥ دقيقة" data-en="45 min">٤٥ دقيقة</span></p><p class="l"><span data-ar="السيشن المعتاد" data-en="Typical session">السيشن المعتاد</span></p></div>
+    <div class="stat"><p class="n"><span data-ar="١٢ لاعب" data-en="12 athletes">١٢ لاعب</span></p><p class="l"><span data-ar="أقصى عدد في الكلاس" data-en="Max class size">أقصى عدد في الكلاس</span></p></div>
+    <div class="stat"><p class="n"><span data-ar="٣ مسارات" data-en="3 tracks">٣ مسارات</span></p><p class="l"><span data-ar="قوة / تحمّل / استشفاء" data-en="Strength / Engine / Reset">قوة / تحمّل / استشفاء</span></p></div>
     <svg class="ecg" viewBox="0 0 144 26" fill="none" aria-hidden="true"><path d="M0 16h22l6-11 8 20 7-14 5 5h12l5-9 6 18 6-9h20l5-6 5 6h26" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
   </section>
 
   <section class="tracks" id="tracks">
     <div class="head">
-      <h2>Pick your track.</h2>
-      <a class="btn ghost" href="#timetable">View timetable <span class="arw" aria-hidden="true">&#8599;</span></a>
+      <h2><span data-ar="اختار مسارك." data-en="Pick your track.">اختار مسارك.</span></h2>
+      <a class="btn ghost" href="#timetable"><span data-ar="شوف الجدول" data-en="View timetable">شوف الجدول</span> <span class="arw" aria-hidden="true">&#8599;</span></a>
     </div>
     <div class="cards">
       <article class="card">
-        <p class="tag">Track / 01</p>
-        <h3>Strength</h3>
-        <p>Compound lifts, smart progressions, better mechanics.</p>
+        <p class="tag"><span data-ar="مسار / ٠١" data-en="Track / 01">مسار / ٠١</span></p>
+        <h3><span data-ar="قوة" data-en="Strength">قوة</span></h3>
+        <p><span data-ar="تمارين مركّبة، تدرّج ذكي، ميكانيكا أحسن." data-en="Compound lifts, smart progressions, better mechanics.">تمارين مركّبة، تدرّج ذكي، ميكانيكا أحسن.</span></p>
       </article>
       <article class="card">
-        <p class="tag">Track / 02</p>
-        <h3>Engine</h3>
-        <p>Build capacity and pace with coached intervals.</p>
+        <p class="tag"><span data-ar="مسار / ٠٢" data-en="Track / 02">مسار / ٠٢</span></p>
+        <h3><span data-ar="تحمّل" data-en="Engine">تحمّل</span></h3>
+        <p><span data-ar="ابني قدرتك وسرعتك بإنترفالز مع كوتش." data-en="Build capacity and pace with coached intervals.">ابني قدرتك وسرعتك بإنترفالز مع كوتش.</span></p>
       </article>
       <article class="card">
-        <p class="tag">Track / 03</p>
-        <h3>Reset</h3>
-        <p>Mobility, breathwork, and deliberate recovery.</p>
+        <p class="tag"><span data-ar="مسار / ٠٣" data-en="Track / 03">مسار / ٠٣</span></p>
+        <h3><span data-ar="استشفاء" data-en="Reset">استشفاء</span></h3>
+        <p><span data-ar="حركة، تنفّس، واستشفاء مقصود." data-en="Mobility, breathwork, and deliberate recovery.">حركة، تنفّس، واستشفاء مقصود.</span></p>
       </article>
     </div>
   </section>
 
   <section class="cta" id="find">
-    <h2>First session? Start here.</h2>
-    <a class="btn" href="#find">Find a class <span aria-hidden="true">&#8599;</span></a>
+    <h2><span data-ar="أول مرة؟ ابدأ هنا." data-en="First session? Start here.">أول مرة؟ ابدأ هنا.</span></h2>
+    <a class="btn" href="#find"><span data-ar="لاقي كلاس" data-en="Find a class">لاقي كلاس</span> <span aria-hidden="true">&#8599;</span></a>
   </section>
 
   <footer class="foot">
-    <p class="mark">Pulse Lab</p>
-    <p class="addr">64 Wythe Ave, Brooklyn &middot; hello@pulselab.example</p>
-    <p class="legal">&copy; Pulse Lab / 2026</p>
+    <p class="mark"><span data-ar="بولس لاب" data-en="Pulse Lab">بولس لاب</span></p>
+    <p class="addr"><span data-ar="٦٤ وايث أفينيو، بروكلين · hello@pulselab.example" data-en="64 Wythe Ave, Brooklyn · hello@pulselab.example">٦٤ وايث أفينيو، بروكلين · hello@pulselab.example</span></p>
+    <p class="legal"><span data-ar="© بولس لاب / ٢٠٢٦" data-en="© Pulse Lab / 2026">© بولس لاب / ٢٠٢٦</span></p>
   </footer>
 
 </div>
+<script>
+(function(){
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var root = document.documentElement;
+  function set(lang){
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
+  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+})();
+</script>
 </body>
 </html>

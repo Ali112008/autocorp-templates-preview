@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-title-ar="أتيليه / إستيتس — عمارة تستحق تعيش فيها" data-title-en="Atelier Estates — Architecture worth living in">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -80,7 +80,7 @@
     letter-spacing:var(--foot-mark-track);text-transform:uppercase;color:#F5F3EE}
   .foot .tag{margin:10px 0 0;font-family:var(--ui);font-weight:700;font-size:var(--foot-tag-size);line-height:var(--foot-tag-lh);
     letter-spacing:var(--foot-tag-track);text-transform:uppercase;color:var(--muted-cream)}
-  .foot .right{text-align:left;font-family:var(--ui)}
+  .foot .right{text-align:start;font-family:var(--ui)}
   .foot .right .coord{font-weight:700;font-size:var(--coord-size);line-height:var(--coord-lh);letter-spacing:var(--coord-track);color:#F5F3EE}
   .foot .right .addr{margin:12px 0 0;font-weight:400;font-size:var(--addr-size);line-height:var(--addr-lh);
     letter-spacing:var(--addr-track);text-transform:uppercase;color:var(--muted-cream)}
@@ -110,62 +110,92 @@
   /* the photo now runs under the header, so the header carries a fading wash for contrast */
   header.nav{position:relative;z-index:6;background:#F5F3EE}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
+<style id="ar-en">
+  /* typography: this template's own pair — Amiri for headings, Tajawal for body and secondary
+     copy. Arabic is the base language; the AR/EN control swaps the copy and the page direction. */
+  :root{--ar-head:'Amiri',system-ui,sans-serif;--ar-body:'Tajawal',system-ui,sans-serif}
+  body,p,span,a,div,li,blockquote,button,small,b,i,strong,em,sup,td,th,label,input{font-family:var(--ar-body)!important}
+  h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h1 em,h2 em,h3 em,h1 b,h2 b,h3 b,
+  .display,.serif,.wordmark,.mark,.logo,.brand,.name,.markname,.brand-name{font-family:var(--ar-head)!important;font-weight:700!important}
+  html[dir="rtl"] body,html[dir="rtl"] p,html[dir="rtl"] span,html[dir="rtl"] a,html[dir="rtl"] div,
+  html[dir="rtl"] li,html[dir="rtl"] blockquote,html[dir="rtl"] button,html[dir="rtl"] h1,html[dir="rtl"] h2,
+  html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0!important;text-transform:none!important}
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.3!important}
+  html[dir="rtl"] .arw,html[dir="rtl"] svg.arw,html[dir="rtl"] .arrow{transform:scaleX(-1)}
+  .lang{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;
+    border:1px solid currentColor;font:600 12px/1 'Tajawal',system-ui,sans-serif;flex:0 0 auto;margin-inline-start:auto}
+  .lang button{appearance:none;background:none;border:0;font:inherit;color:inherit;padding:0 9px;height:26px;
+    border-radius:999px;cursor:pointer;opacity:.5}
+  .lang button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
+  @media (max-width:700px){ .lang{height:28px;font-size:11px} .lang button{height:22px;padding:0 6px} }
+  @media (max-width:700px){
+    header,.mast,.nav-in{flex-wrap:wrap;row-gap:6px}
+    header .btn,header .pill,header .book,.mast .btn,.mast .pill,.mast .book{font-size:12px;padding-inline:10px;height:auto;min-height:34px;white-space:nowrap}
+  }
+</style>
 </head>
 <body data-template="atelier-estates" data-niche="realestate">
 
 <div class="page">
 
   <header class="nav"><div class="nav-in">
-    <div class="wordmark">Atelier / Estates</div>
+    <div class="wordmark"><span data-ar="أتيليه / إستيتس" data-en="Atelier / Estates">أتيليه / إستيتس</span></div>
     <div class="nav-right">
       <nav class="links">
-        <a href="#" aria-current="page">Home</a>
-        <a href="#collection">Residences</a>
-        <a href="#contact">About &amp; contact</a>
+        <a href="#" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+        <a href="#collection"><span data-ar="الوحدات" data-en="Residences">الوحدات</span></a>
+        <a href="#contact"><span data-ar="عننا وتواصل" data-en="About &amp; contact">عننا وتواصل</span></a>
       </nav>
-      <a class="btn" href="#contact">Inquire <span class="arw">&#8599;</span></a>
+      <a class="btn" href="#contact"><span data-ar="استفسر" data-en="Inquire">استفسر</span> <span class="arw">&#8599;</span></a>
     </div>
-  </div></header>
+  </div>  <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
 
   <section class="hero">
     <div class="hero-copy">
       <p class="hair"></p>
-      <p class="eyebrow">01 / Private property advisory</p>
-      <h1>Architecture<br>worth living in.</h1>
-      <p class="body">Considered homes in California, represented with the same care that went into building them.</p>
-      <a class="btn" href="#collection">View residences <span class="arw">&#8599;</span></a>
+      <p class="eyebrow"><span data-ar="٠١ / استشارات عقارية خاصة" data-en="01 / Private property advisory">٠١ / استشارات عقارية خاصة</span></p>
+      <h1><span data-ar="عمارة" data-en="Architecture">عمارة</span><br><span data-ar="تستحق تعيش فيها." data-en="worth living in.">تستحق تعيش فيها.</span></h1>
+      <p class="body"><span data-ar="بيوت مدروسة في كاليفورنيا، بنفس العناية اللي اتبنت بيها." data-en="Considered homes in California, represented with the same care that went into building them.">بيوت مدروسة في كاليفورنيا، بنفس العناية اللي اتبنت بيها.</span></p>
+      <a class="btn" href="#collection"><span data-ar="شوف الوحدات" data-en="View residences">شوف الوحدات</span> <span class="arw">&#8599;</span></a>
     </div>
     <div class="hero-art">
       <img src="img/atelier-estates-architecture-house-day-aa384625.jpg" alt="The Laurel House: a low timber-and-glass house under mature trees, lit from inside">
-      <div class="fig">Figure 01 / The Laurel House</div>
+      <div class="fig"><span data-ar="صورة ٠١ / بيت لوريل" data-en="Figure 01 / The Laurel House">صورة ٠١ / بيت لوريل</span></div>
     </div>
   </section>
 
   <div class="rule-full"></div>
 
   <section class="collection" id="collection">
-    <p class="eyebrow">The collection / 01&#8211;03</p>
+    <p class="eyebrow"><span data-ar="المجموعة / ٠١–٠٣" data-en="The collection / 01–03">المجموعة / ٠١–٠٣</span></p>
     <div class="coll-head">
-      <h2>Places with a point of view.</h2>
-      <a class="viewall" href="#collection">View all <span class="arw">&#8599;</span></a>
+      <h2><span data-ar="أماكن ليها رأي." data-en="Places with a point of view.">أماكن ليها رأي.</span></h2>
+      <a class="viewall" href="#collection"><span data-ar="شوف الكل" data-en="View all">شوف الكل</span> <span class="arw">&#8599;</span></a>
     </div>
     <div class="cards">
       <article class="card">
         <div class="shot"><img src="img/atelier-estates-architecture-house-day-aa384625.jpg" alt="The Laurel House seen wider, timber walls behind mature trees"></div>
-        <p class="place">01 / Los Feliz</p>
-        <h3 class="name">The Laurel House</h3>
+        <p class="place"><span data-ar="٠١ / لوس فيليز" data-en="01 / Los Feliz">٠١ / لوس فيليز</span></p>
+        <h3 class="name"><span data-ar="بيت لوريل" data-en="The Laurel House">بيت لوريل</span></h3>
         <div class="hairline"></div>
       </article>
       <article class="card">
         <div class="shot"><img src="img/atelier-estates-architecture-house-pool-da32fb4b.jpg" alt="Courtyard No. 7: a stone house around a still reflecting pool"></div>
-        <p class="place">02 / Pasadena</p>
-        <h3 class="name">Courtyard No. 7</h3>
+        <p class="place"><span data-ar="٠٢ / باسادينا" data-en="02 / Pasadena">٠٢ / باسادينا</span></p>
+        <h3 class="name"><span data-ar="حوش رقم ٧" data-en="Courtyard No. 7">حوش رقم ٧</span></h3>
         <div class="hairline"></div>
       </article>
       <article class="card">
         <div class="shot"><img src="img/atelier-estates-architecture-house-dusk-a4796885.jpg" alt="The Ridgeline: a glass house on the coast at sunset"></div>
-        <p class="place">03 / Malibu</p>
-        <h3 class="name">The Ridgeline</h3>
+        <p class="place"><span data-ar="٠٣ / ماليبو" data-en="03 / Malibu">٠٣ / ماليبو</span></p>
+        <h3 class="name"><span data-ar="بيت الريدجلاين" data-en="The Ridgeline">بيت الريدجلاين</span></h3>
         <div class="hairline"></div>
       </article>
     </div>
@@ -173,16 +203,31 @@
 
   <footer class="foot" id="contact">
     <div>
-      <div class="mark">Atelier / Estates</div>
-      <p class="tag">Architecture, met with intention.</p>
+      <div class="mark"><span data-ar="أتيليه / إستيتس" data-en="Atelier / Estates">أتيليه / إستيتس</span></div>
+      <p class="tag"><span data-ar="عمارة، بنيّة واضحة." data-en="Architecture, met with intention.">عمارة، بنيّة واضحة.</span></p>
     </div>
     <div class="right">
       <div class="coord">34.05&#176; N &nbsp;/&nbsp; 118.24&#176; W</div>
-      <p class="addr">Los Angeles &#183; Private advisory</p>
+      <p class="addr"><span data-ar="لوس أنجلوس · استشارات خاصة" data-en="Los Angeles · Private advisory">لوس أنجلوس · استشارات خاصة</span></p>
     </div>
   </footer>
 
 </div>
 
+<script>
+(function(){
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var root = document.documentElement;
+  function set(lang){
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
+  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+})();
+</script>
 </body>
 </html>

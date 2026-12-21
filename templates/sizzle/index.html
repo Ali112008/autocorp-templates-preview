@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-title-ar="سيزل — برجر سماش بروكلين" data-title-en="SIZZLE — Brooklyn Smash Burgers">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -82,7 +82,7 @@
   .companion{height:94px;background:var(--red);padding:0 65px;display:flex;
     align-items:center;justify-content:space-between;gap:40px}
   .companion h2{font-size:38px;line-height:normal;letter-spacing:0;color:#FFF2D6}
-  .companion p{margin:0;font-family:var(--mono);font-weight:400;font-size:14px;line-height:normal;letter-spacing:0;color:#FFF2D6;max-width:560px;text-align:right}
+  .companion p{margin:0;font-family:var(--mono);font-weight:400;font-size:14px;line-height:normal;letter-spacing:0;color:#FFF2D6;max-width:560px;text-align:end}
 
   /* 6 - footer 1440x105 */
   .foot{height:105px;background:var(--ink);color:var(--cream);padding:0 64px;
@@ -117,7 +117,7 @@
     .action h2{font-size:36px}
     .companion{height:auto;padding:22px 20px;flex-direction:column;align-items:flex-start;gap:10px}
     .companion h2{font-size:28px}
-    .companion p{text-align:left;font-size:12px}
+    .companion p{text-align:start;font-size:12px}
     .foot{height:auto;padding:22px 20px;flex-direction:column;align-items:flex-start;gap:8px}
   }
 
@@ -127,79 +127,124 @@
   header.nav{position:relative;z-index:6;background:#FFF1D5}
 
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Changa:wght@600;700;800&family=Readex+Pro:wght@400;600&display=swap">
+<style id="ar-en">
+  /* typography: this template's own pair — Changa for headings, Readex Pro for body and secondary
+     copy. Arabic is the base language; the AR/EN control swaps the copy and the page direction. */
+  :root{--ar-head:'Changa',system-ui,sans-serif;--ar-body:'Readex Pro',system-ui,sans-serif}
+  body,p,span,a,div,li,blockquote,button,small,b,i,strong,em,sup,td,th,label,input{font-family:var(--ar-body)!important}
+  h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h1 em,h2 em,h3 em,h1 b,h2 b,h3 b,
+  .display,.serif,.wordmark,.mark,.logo,.brand,.name,.markname,.brand-name{font-family:var(--ar-head)!important;font-weight:800!important}
+  html[dir="rtl"] body,html[dir="rtl"] p,html[dir="rtl"] span,html[dir="rtl"] a,html[dir="rtl"] div,
+  html[dir="rtl"] li,html[dir="rtl"] blockquote,html[dir="rtl"] button,html[dir="rtl"] h1,html[dir="rtl"] h2,
+  html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0!important;text-transform:none!important}
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.3!important}
+  html[dir="rtl"] .arw,html[dir="rtl"] svg.arw,html[dir="rtl"] .arrow{transform:scaleX(-1)}
+  .lang{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;
+    border:1px solid currentColor;font:600 12px/1 'Readex Pro',system-ui,sans-serif;flex:0 0 auto;margin-inline-start:auto}
+  .lang button{appearance:none;background:none;border:0;font:inherit;color:inherit;padding:0 9px;height:26px;
+    border-radius:999px;cursor:pointer;opacity:.5}
+  .lang button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
+  @media (max-width:700px){ .lang{height:28px;font-size:11px} .lang button{height:22px;padding:0 6px} }
+  @media (max-width:700px){
+    header,.mast,.nav-in{flex-wrap:wrap;row-gap:6px}
+    header .btn,header .pill,header .book,.mast .btn,.mast .pill,.mast .book{font-size:12px;padding-inline:10px;height:auto;min-height:34px;white-space:nowrap}
+  }
+</style>
 </head>
 <body data-template="sizzle" data-niche="food">
 <div class="page">
 
   <header class="nav"><div class="nav-in">
-    <div class="logo">SIZZLE<sup>®</sup></div>
+    <div class="logo"><span data-ar="سيزل" data-en="SIZZLE">سيزل</span><sup>®</sup></div>
     <nav class="links">
-      <a href="#" aria-current="page">Home</a>
-      <a href="#menu">Menu</a>
-      <a href="#visit">Visit us</a>
+      <a href="#" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+      <a href="#menu"><span data-ar="المنيو" data-en="Menu">المنيو</span></a>
+      <a href="#visit"><span data-ar="زورونا" data-en="Visit us">زورونا</span></a>
     </nav>
     <div class="order">
-      <a class="btn paper" href="#visit">Use App</a>
-      <a class="btn" href="#menu">Order now ↗</a>
+      <a class="btn paper" href="#visit"><span data-ar="التطبيق" data-en="Use App">التطبيق</span></a>
+      <a class="btn" href="#menu"><span data-ar="اطلب دلوقتي ↖" data-en="Order now ↗">اطلب دلوقتي ↖</span></a>
     </div>
-  </div></header>
+  </div>  <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
 
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow">✦ BROOKLYN SMASH BURGERS</p>
-      <h1 class="display">HOT OFF<br>THE GRIDDLE.</h1>
-      <p class="body">Double-smashed, diner-made, and never too neat.</p>
-      <a class="btn" href="#menu">Explore the menu ↗</a>
+      <p class="eyebrow"><span data-ar="✦ برجر سماش بروكلين" data-en="✦ BROOKLYN SMASH BURGERS">✦ برجر سماش بروكلين</span></p>
+      <h1 class="display"><span data-ar="طالعة سخنة" data-en="HOT OFF">طالعة سخنة</span><br><span data-ar="من على الصاج." data-en="THE GRIDDLE.">من على الصاج.</span></h1>
+      <p class="body"><span data-ar="مكبوسة مرتين، على طريقة الداينر، ومش مرتبة أبدًا." data-en="Double-smashed, diner-made, and never too neat.">مكبوسة مرتين، على طريقة الداينر، ومش مرتبة أبدًا.</span></p>
+      <a class="btn" href="#menu"><span data-ar="اتفرج على المنيو ↖" data-en="Explore the menu ↗">اتفرج على المنيو ↖</span></a>
     </div>
     <div class="hero-art">
       <img src="img/hero-griddle.png" alt="A double smash cheeseburger on a wooden board">
-      <div class="sticker">100%<br>GRIDDLE.</div>
+      <div class="sticker"><span data-ar="١٠٠٪" data-en="100%">١٠٠٪</span><br><span data-ar="صاج." data-en="GRIDDLE.">صاج.</span></div>
     </div>
   </section>
 
   <div class="ticker">
-    <span>✦ SMASHED TO ORDER</span>
-    <span>✦ REAL AMERICAN CHEESE</span>
-    <span>✦ BROOKLYN, NY</span>
+    <span><span data-ar="✦ تتكسر على الطلب" data-en="✦ SMASHED TO ORDER">✦ تتكسر على الطلب</span></span>
+    <span><span data-ar="✦ جبنة أمريكاني أصلية" data-en="✦ REAL AMERICAN CHEESE">✦ جبنة أمريكاني أصلية</span></span>
+    <span><span data-ar="✦ بروكلين، نيويورك" data-en="✦ BROOKLYN, NY">✦ بروكلين، نيويورك</span></span>
   </div>
 
   <section class="menu" id="menu">
     <div class="menu-head">
-      <h2 class="display">THE HOUSE FAVORITES</h2>
-      <a class="btn paper" href="#menu">Full menu ↗</a>
+      <h2 class="display"><span data-ar="المفضلات عندنا" data-en="THE HOUSE FAVORITES">المفضلات عندنا</span></h2>
+      <a class="btn paper" href="#menu"><span data-ar="المنيو كامل ↖" data-en="Full menu ↗">المنيو كامل ↖</span></a>
     </div>
     <div class="cards">
       <article class="card">
         <div class="photo"><img src="img/double-smash.jpg" alt="The Double Smash burger in checkered paper"></div>
-        <div class="label"><span class="name">THE DOUBLE SMASH</span><span class="price">$12</span></div>
+        <div class="label"><span class="name"><span data-ar="الدبل سماش" data-en="THE DOUBLE SMASH">الدبل سماش</span></span><span class="price">$12</span></div>
       </article>
       <article class="card">
         <div class="photo"><img src="img/hot-bird.jpg" alt="The Hot Bird fried chicken sandwich"></div>
-        <div class="label"><span class="name">THE HOT BIRD</span><span class="price">$11</span></div>
+        <div class="label"><span class="name"><span data-ar="الهوت بيرد" data-en="THE HOT BIRD">الهوت بيرد</span></span><span class="price">$11</span></div>
       </article>
       <article class="card">
         <div class="photo"><img src="img/loaded-fries.jpg" alt="Loaded fries in a paper tray"></div>
-        <div class="label"><span class="name">LOADED FRIES</span><span class="price">$7</span></div>
+        <div class="label"><span class="name"><span data-ar="فرايز محمّلة" data-en="LOADED FRIES">فرايز محمّلة</span></span><span class="price">$7</span></div>
       </article>
     </div>
   </section>
 
   <section class="action">
-    <h2 class="display">BUILT TO BE MESSY.</h2>
-    <a class="btn" href="#menu">Meet the menu ↗</a>
+    <h2 class="display"><span data-ar="معمول يتلخبط." data-en="BUILT TO BE MESSY.">معمول يتلخبط.</span></h2>
+    <a class="btn" href="#menu"><span data-ar="اتعرّف على المنيو ↖" data-en="Meet the menu ↗">اتعرّف على المنيو ↖</span></a>
   </section>
 
   <section class="companion" id="visit">
-    <h2 class="display">TAKE SIZZLE WITH YOU.</h2>
-    <p>Order ahead and pick up at the counter with the SIZZLE app.</p>
+    <h2 class="display"><span data-ar="خد سيزل معاك." data-en="TAKE SIZZLE WITH YOU.">خد سيزل معاك.</span></h2>
+    <p><span data-ar="اطلب قبلها واستلم من الكاونتر بتطبيق سيزل." data-en="Order ahead and pick up at the counter with the SIZZLE app.">اطلب قبلها واستلم من الكاونتر بتطبيق سيزل.</span></p>
   </section>
 
   <footer class="foot">
-    <div class="brand">SIZZLE<sup>®</sup> / BROOKLYN</div>
-    <div class="meta b">OPEN DAILY / 11–10</div>
-    <div class="meta">© SIZZLE 2025</div>
+    <div class="brand"><span data-ar="سيزل" data-en="SIZZLE">سيزل</span><sup>®</sup> <span data-ar="/ بروكلين" data-en="/ BROOKLYN">/ بروكلين</span></div>
+    <div class="meta b"><span data-ar="مفتوح يوميًا / ١١–١٠" data-en="OPEN DAILY / 11–10">مفتوح يوميًا / ١١–١٠</span></div>
+    <div class="meta"><span data-ar="© سيزل ٢٠٢٥" data-en="© SIZZLE 2025">© سيزل ٢٠٢٥</span></div>
   </footer>
 
 </div>
+<script>
+(function(){
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var root = document.documentElement;
+  function set(lang){
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
+  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+})();
+</script>
 </body>
 </html>

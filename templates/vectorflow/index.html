@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-title-ar="فيكتورفلو — وجّه الشغل بالذكاء الاصطناعي" data-title-en="Vectorflow — Route work with AI and keep teams in control">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -119,6 +119,32 @@
   }
 
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style id="ar-en">
+  /* typography: this template's own pair — Alexandria for headings, IBM Plex Sans Arabic for body and secondary
+     copy. Arabic is the base language; the AR/EN control swaps the copy and the page direction. */
+  :root{--ar-head:'Alexandria',system-ui,sans-serif;--ar-body:'IBM Plex Sans Arabic',system-ui,sans-serif}
+  body,p,span,a,div,li,blockquote,button,small,b,i,strong,em,sup,td,th,label,input{font-family:var(--ar-body)!important}
+  h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h1 em,h2 em,h3 em,h1 b,h2 b,h3 b,
+  .display,.serif,.wordmark,.mark,.logo,.brand,.name,.markname,.brand-name{font-family:var(--ar-head)!important;font-weight:700!important}
+  html[dir="rtl"] body,html[dir="rtl"] p,html[dir="rtl"] span,html[dir="rtl"] a,html[dir="rtl"] div,
+  html[dir="rtl"] li,html[dir="rtl"] blockquote,html[dir="rtl"] button,html[dir="rtl"] h1,html[dir="rtl"] h2,
+  html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0!important;text-transform:none!important}
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.3!important}
+  html[dir="rtl"] .arw,html[dir="rtl"] svg.arw,html[dir="rtl"] .arrow{transform:scaleX(-1)}
+  .lang{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;
+    border:1px solid currentColor;font:600 12px/1 'IBM Plex Sans Arabic',system-ui,sans-serif;flex:0 0 auto;margin-inline-start:auto}
+  .lang button{appearance:none;background:none;border:0;font:inherit;color:inherit;padding:0 9px;height:26px;
+    border-radius:999px;cursor:pointer;opacity:.5}
+  .lang button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
+  @media (max-width:700px){ .lang{height:28px;font-size:11px} .lang button{height:22px;padding:0 6px} }
+  @media (max-width:700px){
+    header,.mast,.nav-in{flex-wrap:wrap;row-gap:6px}
+    header .btn,header .pill,header .book,.mast .btn,.mast .pill,.mast .book{font-size:12px;padding-inline:10px;height:auto;min-height:34px;white-space:nowrap}
+  }
+</style>
 </head>
 <body>
 <div class="page">
@@ -126,32 +152,36 @@
   <header class="mast">
     <a class="brand" href="#top">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.7"/><path d="M7.6 12 12 7.6 16.4 12 12 16.4 7.6 12Z" fill="currentColor"/></svg>
-      <span class="name">Vectorflow</span>
+      <span class="name"><span data-ar="فيكتورفلو" data-en="Vectorflow">فيكتورفلو</span></span>
     </a>
     <nav class="nav">
-      <a href="#solutions">Solutions</a>
-      <a href="#routing">Document routing</a>
-      <a href="#company">Company</a>
+      <a href="#solutions"><span data-ar="الحلول" data-en="Solutions">الحلول</span></a>
+      <a href="#routing"><span data-ar="توجيه المستندات" data-en="Document routing">توجيه المستندات</span></a>
+      <a href="#company"><span data-ar="الشركة" data-en="Company">الشركة</span></a>
     </nav>
-    <a class="btn" href="#demo">Request a demo <span aria-hidden="true">&#8599;</span></a>
+    <a class="btn" href="#demo"><span data-ar="اطلب ديمو" data-en="Request a demo">اطلب ديمو</span> <span aria-hidden="true">&#8599;</span></a>
+    <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <section class="hero" id="top">
     <div class="hero-copy">
-      <span class="chip">Platform / 01</span>
-      <h1>Route work with<br>AI and keep<br>teams in control.</h1>
-      <p class="lead">Build workflows that sort incoming requests, route them to the right team and pause for human review when needed.</p>
+      <span class="chip"><span data-ar="المنصة / ٠١" data-en="Platform / 01">المنصة / ٠١</span></span>
+      <h1><span data-ar="وجّه الشغل" data-en="Route work with">وجّه الشغل</span><br><span data-ar="بالذكاء الاصطناعي" data-en="AI and keep">بالذكاء الاصطناعي</span><br><span data-ar="وسيب الفريق ماسك." data-en="teams in control.">وسيب الفريق ماسك.</span></h1>
+      <p class="lead"><span data-ar="ابني وركفلوز ترتّب الطلبات الداخلة، توجّهها للفريق الصح، وتوقف لمراجعة بشرية." data-en="Build workflows that sort incoming requests, route them to the right team and pause for human review when needed.">ابني وركفلوز ترتّب الطلبات الداخلة، توجّهها للفريق الصح، وتوقف لمراجعة بشرية.</span></p>
       <div class="acts">
-        <a class="btn" href="#solutions">Explore solutions <span aria-hidden="true">&#8599;</span></a>
-        <a class="btn ghost" href="#demo">Request a demo <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn" href="#solutions"><span data-ar="شوف الحلول" data-en="Explore solutions">شوف الحلول</span> <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn ghost" href="#demo"><span data-ar="اطلب ديمو" data-en="Request a demo">اطلب ديمو</span> <span aria-hidden="true">&#8599;</span></a>
       </div>
     </div>
 
     <div class="canvas-wrap">
       <div class="canvas" role="img" aria-label="Workflow canvas showing four nodes: Ingest, Classify, Review and Route">
         <div class="bar">
-          <span class="t"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.8"/></svg>Workflow canvas</span>
-          <span class="demo"><i></i>Demo</span>
+          <span class="t"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.8"/></svg><span data-ar="كانفس الوركفلو" data-en="Workflow canvas">كانفس الوركفلو</span></span>
+          <span class="demo"><i></i><span data-ar="ديمو" data-en="Demo">ديمو</span></span>
         </div>
         <div class="grid"></div>
         <svg class="wires" viewBox="0 0 666 410" preserveAspectRatio="none" fill="none" aria-hidden="true">
@@ -160,43 +190,43 @@
           <path d="M405 226 C460 226 470 318 492 318" stroke="#5B4FA8" stroke-width="1.5"/>
         </svg>
         <div class="node" style="left:20px;top:144px;width:150px">
-          <p class="k">01 / Node</p><p class="n">Ingest</p>
+          <p class="k"><span data-ar="٠١ / نود" data-en="01 / Node">٠١ / نود</span></p><p class="n"><span data-ar="استقبال" data-en="Ingest">استقبال</span></p>
         </div>
         <div class="node on" style="left:259px;top:170px;width:146px">
-          <p class="k">02 / Node</p><p class="n">Classify</p>
+          <p class="k"><span data-ar="٠٢ / نود" data-en="02 / Node">٠٢ / نود</span></p><p class="n"><span data-ar="تصنيف" data-en="Classify">تصنيف</span></p>
         </div>
         <div class="node" style="left:492px;top:104px;width:152px">
-          <p class="k">03 / Node</p><p class="n">Review</p>
+          <p class="k"><span data-ar="٠٣ / نود" data-en="03 / Node">٠٣ / نود</span></p><p class="n"><span data-ar="مراجعة" data-en="Review">مراجعة</span></p>
         </div>
         <div class="node" style="left:492px;top:264px;width:152px">
-          <p class="k">04 / Node</p><p class="n">Route</p>
+          <p class="k"><span data-ar="٠٤ / نود" data-en="04 / Node">٠٤ / نود</span></p><p class="n"><span data-ar="توجيه" data-en="Route">توجيه</span></p>
         </div>
       </div>
-      <p class="caption">Example workflow / Document intake</p>
+      <p class="caption"><span data-ar="وركفلو مثال / استقبال مستندات" data-en="Example workflow / Document intake">وركفلو مثال / استقبال مستندات</span></p>
     </div>
   </section>
 
   <section class="section" id="solutions">
-    <h2>One workflow, from intake to resolution</h2>
-    <p class="sub">Give teams visibility into every automated decision.</p>
+    <h2><span data-ar="وركفلو واحد، من الاستقبال للحل" data-en="One workflow, from intake to resolution">وركفلو واحد، من الاستقبال للحل</span></h2>
+    <p class="sub"><span data-ar="خلّي الفريق شايف كل قرار آلي." data-en="Give teams visibility into every automated decision.">خلّي الفريق شايف كل قرار آلي.</span></p>
     <div class="cards">
       <article class="card" id="routing">
-        <span class="k">01 / Intake</span>
-        <h3>Start where work arrives</h3>
-        <p>Connect inboxes, forms and webhooks without forcing teams into a new intake process.</p>
-        <span class="go">Explore solution <span aria-hidden="true">&#8599;</span></span>
+        <span class="k"><span data-ar="٠١ / الاستقبال" data-en="01 / Intake">٠١ / الاستقبال</span></span>
+        <h3><span data-ar="ابدأ من مكان وصول الشغل" data-en="Start where work arrives">ابدأ من مكان وصول الشغل</span></h3>
+        <p><span data-ar="اربط الإيميلات والفورمز والويب هوكس من غير ما تجبر الفريق على طريقة استقبال جديدة." data-en="Connect inboxes, forms and webhooks without forcing teams into a new intake process.">اربط الإيميلات والفورمز والويب هوكس من غير ما تجبر الفريق على طريقة استقبال جديدة.</span></p>
+        <span class="go"><span data-ar="شوف الحل" data-en="Explore solution">شوف الحل</span> <span aria-hidden="true">&#8599;</span></span>
       </article>
       <article class="card">
-        <span class="k">02 / Control</span>
-        <h3>Review before acting</h3>
-        <p>Send uncertain tasks to the right reviewer, with the source data and classification attached.</p>
-        <span class="go">Explore solution <span aria-hidden="true">&#8599;</span></span>
+        <span class="k"><span data-ar="٠٢ / التحكم" data-en="02 / Control">٠٢ / التحكم</span></span>
+        <h3><span data-ar="راجع قبل التنفيذ" data-en="Review before acting">راجع قبل التنفيذ</span></h3>
+        <p><span data-ar="ابعت المهام غير الواضحة للمراجع الصح، ومعاها الداتا والتصنيف." data-en="Send uncertain tasks to the right reviewer, with the source data and classification attached.">ابعت المهام غير الواضحة للمراجع الصح، ومعاها الداتا والتصنيف.</span></p>
+        <span class="go"><span data-ar="شوف الحل" data-en="Explore solution">شوف الحل</span> <span aria-hidden="true">&#8599;</span></span>
       </article>
       <article class="card">
-        <span class="k">03 / Trace</span>
-        <h3>Know what happened</h3>
-        <p>See routing decisions, reviewers and outcomes in one searchable event history.</p>
-        <span class="go">Explore solution <span aria-hidden="true">&#8599;</span></span>
+        <span class="k"><span data-ar="٠٣ / التتبع" data-en="03 / Trace">٠٣ / التتبع</span></span>
+        <h3><span data-ar="اعرف اللي حصل" data-en="Know what happened">اعرف اللي حصل</span></h3>
+        <p><span data-ar="شوف قرارات التوجيه والمراجعين والنتايج في سجل واحد قابل للبحث." data-en="See routing decisions, reviewers and outcomes in one searchable event history.">شوف قرارات التوجيه والمراجعين والنتايج في سجل واحد قابل للبحث.</span></p>
+        <span class="go"><span data-ar="شوف الحل" data-en="Explore solution">شوف الحل</span> <span aria-hidden="true">&#8599;</span></span>
       </article>
     </div>
   </section>
@@ -205,16 +235,31 @@
     <div class="left">
       <a class="brand" href="#top">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 22 12 12 22 2 12 12 2Z" stroke="currentColor" stroke-width="1.7"/><path d="M7.6 12 12 7.6 16.4 12 12 16.4 7.6 12Z" fill="currentColor"/></svg>
-        <span class="name">Vectorflow</span>
+        <span class="name"><span data-ar="فيكتورفلو" data-en="Vectorflow">فيكتورفلو</span></span>
       </a>
-      <p class="tag">Workflow infrastructure</p>
+      <p class="tag"><span data-ar="بنية تحتية للوركفلو" data-en="Workflow infrastructure">بنية تحتية للوركفلو</span></p>
     </div>
     <div class="links">
-      <a href="#solutions">Solutions <span aria-hidden="true">&#8599;</span></a>
+      <a href="#solutions"><span data-ar="الحلول" data-en="Solutions">الحلول</span> <span aria-hidden="true">&#8599;</span></a>
       <a href="#demo" id="demo">Contact <span aria-hidden="true">&#8599;</span></a>
     </div>
   </footer>
 
 </div>
+<script>
+(function(){
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var root = document.documentElement;
+  function set(lang){
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
+  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+})();
+</script>
 </body>
 </html>

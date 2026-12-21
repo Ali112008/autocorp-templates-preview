@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-title-ar="لومينا كير — رعاية حاسس بيها" data-title-en="Lumina Care — Care that feels like care">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -81,7 +81,7 @@
     display:flex;align-items:center;justify-content:space-between;gap:32px}
   .foot .mark{font-family:var(--family-display);font-weight:700;font-size:var(--foot-mark-size);line-height:var(--foot-mark-lh);letter-spacing:-.01em;color:#fff}
   .foot .tag{margin:12px 0 0;font-family:var(--ui);font-weight:400;font-size:var(--foot-tag-size);line-height:var(--foot-tag-lh);color:var(--night-dim)}
-  .foot .right{text-align:right;font-family:var(--ui);font-weight:500;font-size:var(--foot-line-size);line-height:var(--foot-line-lh);color:#D6E4E4}
+  .foot .right{text-align:end;font-family:var(--ui);font-weight:500;font-size:var(--foot-line-size);line-height:var(--foot-line-lh);color:#D6E4E4}
   .foot .right .line2{margin:12px 0 0;color:var(--night-dim)}
 
   @media (max-width:1100px){
@@ -107,7 +107,7 @@
     .strip{margin-top:36px;flex-direction:column;align-items:flex-start;gap:16px;padding:20px 22px}
     .strip h3{font-size:17px}
     .foot{margin-top:36px;padding:26px 20px;flex-direction:column;align-items:flex-start;gap:16px;min-height:0}
-    .foot .right{text-align:left}
+    .foot .right{text-align:start}
   }
 
   .btn:focus-visible,.nav a:focus-visible,.card .go:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(18,90,85,.45)}
@@ -115,6 +115,32 @@
   /* LUMINA's card and photo start above the header's bottom edge in the frame, so its header stays
      transparent and the card shows through at the spec's Y 25 */
   header.head{position:relative;z-index:6;background:transparent}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Almarai:wght@400;700&display=swap">
+<style id="ar-en">
+  /* typography: this template's own pair — IBM Plex Sans Arabic for headings, Almarai for body and secondary
+     copy. Arabic is the base language; the AR/EN control swaps the copy and the page direction. */
+  :root{--ar-head:'IBM Plex Sans Arabic',system-ui,sans-serif;--ar-body:'Almarai',system-ui,sans-serif}
+  body,p,span,a,div,li,blockquote,button,small,b,i,strong,em,sup,td,th,label,input{font-family:var(--ar-body)!important}
+  h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h1 em,h2 em,h3 em,h1 b,h2 b,h3 b,
+  .display,.serif,.wordmark,.mark,.logo,.brand,.name,.markname,.brand-name{font-family:var(--ar-head)!important;font-weight:700!important}
+  html[dir="rtl"] body,html[dir="rtl"] p,html[dir="rtl"] span,html[dir="rtl"] a,html[dir="rtl"] div,
+  html[dir="rtl"] li,html[dir="rtl"] blockquote,html[dir="rtl"] button,html[dir="rtl"] h1,html[dir="rtl"] h2,
+  html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0!important;text-transform:none!important}
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.3!important}
+  html[dir="rtl"] .arw,html[dir="rtl"] svg.arw,html[dir="rtl"] .arrow{transform:scaleX(-1)}
+  .lang{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;
+    border:1px solid currentColor;font:600 12px/1 'Almarai',system-ui,sans-serif;flex:0 0 auto;margin-inline-start:auto}
+  .lang button{appearance:none;background:none;border:0;font:inherit;color:inherit;padding:0 9px;height:26px;
+    border-radius:999px;cursor:pointer;opacity:.5}
+  .lang button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
+  @media (max-width:700px){ .lang{height:28px;font-size:11px} .lang button{height:22px;padding:0 6px} }
+  @media (max-width:700px){
+    header,.mast,.nav-in{flex-wrap:wrap;row-gap:6px}
+    header .btn,header .pill,header .book,.mast .btn,.mast .pill,.mast .book{font-size:12px;padding-inline:10px;height:auto;min-height:34px;white-space:nowrap}
+  }
 </style>
 </head>
 <body data-template="lumina-care" data-niche="clinic">
@@ -124,29 +150,33 @@
     <span class="glyph" aria-hidden="true">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>
     </span>
-    <span class="name">Lumina Care</span>
+    <span class="name"><span data-ar="لومينا كير" data-en="Lumina Care">لومينا كير</span></span>
   </div>
   <nav class="nav">
-    <a href="#" aria-current="page">Home</a>
-    <a href="#services">Care services</a>
-    <a href="#contact">About &amp; contact</a>
+    <a href="#" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+    <a href="#services"><span data-ar="خدمات الرعاية" data-en="Care services">خدمات الرعاية</span></a>
+    <a href="#contact"><span data-ar="عننا وتواصل" data-en="About &amp; contact">عننا وتواصل</span></a>
   </nav>
-  <a class="btn solid" href="#contact">Book a visit
+  <a class="btn solid" href="#contact"><span data-ar="احجز زيارة" data-en="Book a visit">احجز زيارة</span>
     <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
   </a>
-</header>
+  <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
 
 <div class="page">
   <section class="hero">
     <div class="hero-copy">
-      <span class="chip"><span class="dot"></span>Welcoming new patients</span>
-      <h1>Care that feels<br>like care.</h1>
-      <p>Primary care and dentistry under one roof, with a team that takes time to listen.</p>
+      <span class="chip"><span class="dot"></span><span data-ar="بنستقبل مرضى جدد" data-en="Welcoming new patients">بنستقبل مرضى جدد</span></span>
+      <h1><span data-ar="رعاية حاسس بيها" data-en="Care that feels">رعاية حاسس بيها</span><br><span data-ar="زي ما المفروض تكون." data-en="like care.">زي ما المفروض تكون.</span></h1>
+      <p><span data-ar="رعاية أولية وأسنان تحت سقف واحد، مع فريق بياخد وقته يسمعك." data-en="Primary care and dentistry under one roof, with a team that takes time to listen.">رعاية أولية وأسنان تحت سقف واحد، مع فريق بياخد وقته يسمعك.</span></p>
       <div class="row">
-        <a class="btn solid" href="#contact">Book a visit
+        <a class="btn solid" href="#contact"><span data-ar="احجز زيارة" data-en="Book a visit">احجز زيارة</span>
           <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
         </a>
-        <a class="btn white" href="#services">Explore services
+        <a class="btn white" href="#services"><span data-ar="شوف الخدمات" data-en="Explore services">شوف الخدمات</span>
           <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
         </a>
       </div>
@@ -156,20 +186,20 @@
     </div>
     <div class="float">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
-      Appointments, without the guesswork
+      <span data-ar="مواعيد، من غير تخمين" data-en="Appointments, without the guesswork">مواعيد، من غير تخمين</span>
     </div>
   </section>
 
   <section class="help" id="services">
-    <p class="eyebrow">How can we help?</p>
-    <h2>The care you need, in one place.</h2>
+    <p class="eyebrow"><span data-ar="نساعدك إزاي؟" data-en="How can we help?">نساعدك إزاي؟</span></p>
+    <h2><span data-ar="الرعاية اللي محتاجها، في مكان واحد." data-en="The care you need, in one place.">الرعاية اللي محتاجها، في مكان واحد.</span></h2>
     <div class="cards">
       <article class="card">
         <span class="tile" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.2A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>
         </span>
-        <h3>Medical care</h3>
-        <p>Annual checkups, preventive screenings and day-to-day health needs.</p>
+        <h3><span data-ar="رعاية طبية" data-en="Medical care">رعاية طبية</span></h3>
+        <p><span data-ar="فحوصات سنوية، كشف وقائي، واحتياجاتك اليومية." data-en="Annual checkups, preventive screenings and day-to-day health needs.">فحوصات سنوية، كشف وقائي، واحتياجاتك اليومية.</span></p>
         <a class="go" href="#contact" aria-label="Medical care">
           <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
         </a>
@@ -178,8 +208,8 @@
         <span class="tile" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5l1.7 4.9 4.8 1.7-4.8 1.7L12 17.7l-1.7-4.9-4.8-1.7 4.8-1.7z"/><path d="M18.5 15.5l.7 1.9 1.8.7-1.8.7-.7 1.9-.7-1.9-1.8-.7 1.8-.7z"/></svg>
         </span>
-        <h3>Dental care</h3>
-        <p>Gentle exams, professional cleaning and a plan for a healthier smile.</p>
+        <h3><span data-ar="رعاية الأسنان" data-en="Dental care">رعاية الأسنان</span></h3>
+        <p><span data-ar="كشف لطيف، تنظيف احترافي، وخط لابتسامة أصح." data-en="Gentle exams, professional cleaning and a plan for a healthier smile.">كشف لطيف، تنظيف احترافي، وخط لابتسامة أصح.</span></p>
         <a class="go" href="#contact" aria-label="Dental care">
           <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
         </a>
@@ -188,8 +218,8 @@
         <span class="tile" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </span>
-        <h3>Preventive care</h3>
-        <p>Understand your baseline and make a clear plan for what comes next.</p>
+        <h3><span data-ar="الرعاية الوقائية" data-en="Preventive care">الرعاية الوقائية</span></h3>
+        <p><span data-ar="افهم نقطة بدايتك وحط خطة واضحة للي جاي." data-en="Understand your baseline and make a clear plan for what comes next.">افهم نقطة بدايتك وحط خطة واضحة للي جاي.</span></p>
         <a class="go" href="#contact" aria-label="Preventive care">
           <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
         </a>
@@ -201,11 +231,11 @@
     <div class="lead">
       <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
       <div>
-        <h3>Not sure where to start?</h3>
-        <p>Tell us what's on your mind and we'll help you choose a visit.</p>
+        <h3><span data-ar="مش عارف تبدأ منين؟" data-en="Not sure where to start?">مش عارف تبدأ منين؟</span></h3>
+        <p><span data-ar="احكيلنا اللي في بالك وإحنا نساعدك تختار الزيارة." data-en="Tell us what&#x27;s on your mind and we&#x27;ll help you choose a visit.">احكيلنا اللي في بالك وإحنا نساعدك تختار الزيارة.</span></p>
       </div>
     </div>
-    <a class="btn white" href="#contact">Contact our team
+    <a class="btn white" href="#contact"><span data-ar="كلّم الفريق" data-en="Contact our team">كلّم الفريق</span>
       <svg class="arw" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h10.5M9.5 4l4 4-4 4"/></svg>
     </a>
   </section>
@@ -213,14 +243,29 @@
 
 <footer class="foot">
   <div>
-    <div class="mark">Lumina Care</div>
-    <p class="tag">Primary care and dentistry, together.</p>
+    <div class="mark"><span data-ar="لومينا كير" data-en="Lumina Care">لومينا كير</span></div>
+    <p class="tag"><span data-ar="رعاية أولية وأسنان، مع بعض." data-en="Primary care and dentistry, together.">رعاية أولية وأسنان، مع بعض.</span></p>
   </div>
   <div class="right">
-    <div>72 Willow Lane, Portland, OR</div>
-    <p class="line2">Mon&#8211;Fri 8:00 AM&#8211;6:00 PM</p>
+    <div><span data-ar="٧٢ ويلو لين، بورتلاند، أوريجون" data-en="72 Willow Lane, Portland, OR">٧٢ ويلو لين، بورتلاند، أوريجون</span></div>
+    <p class="line2"><span data-ar="الاثنين–الجمعة ٨ الصبح–٦ المغرب" data-en="Mon–Fri 8:00 AM–6:00 PM">الاثنين–الجمعة ٨ الصبح–٦ المغرب</span></p>
   </div>
 </footer>
 
+<script>
+(function(){
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var root = document.documentElement;
+  function set(lang){
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
+  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+})();
+</script>
 </body>
 </html>

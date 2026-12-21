@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-title-ar="روستلاين — صباح برد. أفران سخنة." data-title-en="Roastline — Cold mornings. Hot ovens.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -80,7 +80,7 @@
     line-height:var(--foot-mark-lh);color:var(--cream)}
   .foot .tagline{margin:8px 0 0 40px;font-family:var(--ui);font-size:var(--foot-tag-size);
     line-height:var(--foot-tag-lh);letter-spacing:var(--foot-tag-track);text-transform:uppercase;color:var(--amber-deep)}
-  .foot .right{text-align:right;font-family:var(--ui);font-size:var(--foot-line-size);
+  .foot .right{text-align:end;font-family:var(--ui);font-size:var(--foot-line-size);
     line-height:var(--foot-line-lh);color:var(--amber-deep)}
 
   @media (max-width:1100px){
@@ -102,10 +102,36 @@
     .cards{grid-template-columns:1fr;gap:22px;margin-top:24px}
     .card .shot{height:200px}
     .foot{height:auto;padding:24px 20px;flex-direction:column;align-items:flex-start;gap:12px;margin-top:36px}
-    .foot .right{text-align:left}
+    .foot .right{text-align:start}
   }
 
   .card:hover{box-shadow:0 0 0 1px var(--amber)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;600;700&family=Readex+Pro:wght@400;600&display=swap">
+<style id="ar-en">
+  /* typography: this template's own pair — Markazi Text for headings, Readex Pro for body and secondary
+     copy. Arabic is the base language; the AR/EN control swaps the copy and the page direction. */
+  :root{--ar-head:'Markazi Text',system-ui,sans-serif;--ar-body:'Readex Pro',system-ui,sans-serif}
+  body,p,span,a,div,li,blockquote,button,small,b,i,strong,em,sup,td,th,label,input{font-family:var(--ar-body)!important}
+  h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h1 em,h2 em,h3 em,h1 b,h2 b,h3 b,
+  .display,.serif,.wordmark,.mark,.logo,.brand,.name,.markname,.brand-name{font-family:var(--ar-head)!important;font-weight:700!important}
+  html[dir="rtl"] body,html[dir="rtl"] p,html[dir="rtl"] span,html[dir="rtl"] a,html[dir="rtl"] div,
+  html[dir="rtl"] li,html[dir="rtl"] blockquote,html[dir="rtl"] button,html[dir="rtl"] h1,html[dir="rtl"] h2,
+  html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0!important;text-transform:none!important}
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.3!important}
+  html[dir="rtl"] .arw,html[dir="rtl"] svg.arw,html[dir="rtl"] .arrow{transform:scaleX(-1)}
+  .lang{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;
+    border:1px solid currentColor;font:600 12px/1 'Readex Pro',system-ui,sans-serif;flex:0 0 auto;margin-inline-start:auto}
+  .lang button{appearance:none;background:none;border:0;font:inherit;color:inherit;padding:0 9px;height:26px;
+    border-radius:999px;cursor:pointer;opacity:.5}
+  .lang button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
+  @media (max-width:700px){ .lang{height:28px;font-size:11px} .lang button{height:22px;padding:0 6px} }
+  @media (max-width:700px){
+    header,.mast,.nav-in{flex-wrap:wrap;row-gap:6px}
+    header .btn,header .pill,header .book,.mast .btn,.mast .pill,.mast .book{font-size:12px;padding-inline:10px;height:auto;min-height:34px;white-space:nowrap}
+  }
 </style>
 </head>
 <body data-template="roastline" data-niche="food">
@@ -117,54 +143,58 @@
       <svg class="mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
         <circle cx="13" cy="13" r="10.5"/><path d="M7 20L20 6"/>
       </svg>
-      <span class="name">Roastline.</span>
+      <span class="name"><span data-ar="روستلاين." data-en="Roastline.">روستلاين.</span></span>
     </div>
     <nav class="nav">
-      <a href="#" aria-current="page">Home</a>
-      <a href="#counter">Menu</a>
-      <a href="#contact">About &amp; contact</a>
+      <a href="#" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+      <a href="#counter"><span data-ar="المنيو" data-en="Menu">المنيو</span></a>
+      <a href="#contact"><span data-ar="عننا وتواصل" data-en="About &amp; contact">عننا وتواصل</span></a>
     </nav>
-    <a class="btn" href="#counter">Order for pickup <span aria-hidden="true">&#8599;</span></a>
+    <a class="btn" href="#counter"><span data-ar="اطلب للاستلام" data-en="Order for pickup">اطلب للاستلام</span> <span aria-hidden="true">&#8599;</span></a>
+    <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <section class="hero">
     <img src="img/roastline-hero-croissant-dark-wide-fa09fa58.png" alt="A laminated croissant and a flat white on a cloth-covered counter, backlit in morning sun">
     <div class="hero-copy">
-      <span class="tag">Brooklyn / Est. 2016</span>
-      <h1>Cold mornings.<br>Hot ovens.</h1>
-      <p>Small-batch coffee, laminated pastry and a corner of Brooklyn to make your own.</p>
-      <a class="btn" href="#counter">See today's menu <span aria-hidden="true">&#8599;</span></a>
+      <span class="tag"><span data-ar="بروكلين / من ٢٠١٦" data-en="Brooklyn / Est. 2016">بروكلين / من ٢٠١٦</span></span>
+      <h1><span data-ar="صباح برد." data-en="Cold mornings.">صباح برد.</span><br><span data-ar="أفران سخنة." data-en="Hot ovens.">أفران سخنة.</span></h1>
+      <p><span data-ar="قهوة بتتحمّص على دفعات صغيرة، معجنات مورّقة، وركن في بروكلين يبقى بتاعك." data-en="Small-batch coffee, laminated pastry and a corner of Brooklyn to make your own.">قهوة بتتحمّص على دفعات صغيرة، معجنات مورّقة، وركن في بروكلين يبقى بتاعك.</span></p>
+      <a class="btn" href="#counter"><span data-ar="شوف منيو النهارده" data-en="See today&#x27;s menu">شوف منيو النهارده</span> <span aria-hidden="true">&#8599;</span></a>
     </div>
-    <div class="fig">01 / The morning table</div>
+    <div class="fig"><span data-ar="٠١ / ترابيزة الصبح" data-en="01 / The morning table">٠١ / ترابيزة الصبح</span></div>
   </section>
 
   <div class="band">
-    <span>Roasted in Brooklyn</span>
-    <span>Baked fresh every morning</span>
-    <span>Coffee first. Always.</span>
+    <span><span data-ar="محمّصة في بروكلين" data-en="Roasted in Brooklyn">محمّصة في بروكلين</span></span>
+    <span><span data-ar="مخبوزة طازة كل صبح" data-en="Baked fresh every morning">مخبوزة طازة كل صبح</span></span>
+    <span><span data-ar="القهوة الأول. دايمًا." data-en="Coffee first. Always.">القهوة الأول. دايمًا.</span></span>
   </div>
 
   <section class="counter" id="counter">
-    <p class="eyebrow">From the counter</p>
-    <h2>The daily trio.</h2>
+    <p class="eyebrow"><span data-ar="من الكاونتر" data-en="From the counter">من الكاونتر</span></p>
+    <h2><span data-ar="تلاتة كل يوم." data-en="The daily trio.">تلاتة كل يوم.</span></h2>
     <div class="cards">
       <article class="card">
         <div class="shot"><img src="img/roastline-flat-white-coffee-b54c5f60.jpg" alt="A flat white in a stoneware cup on a wooden tray"></div>
-        <div class="row"><span class="name">Espresso</span><span class="price">$4.00</span></div>
+        <div class="row"><span class="name"><span data-ar="إسبريسو" data-en="Espresso">إسبريسو</span></span><span class="price">$4.00</span></div>
         <div class="rule"></div>
-        <a class="link" href="#counter">View menu <span aria-hidden="true">&#8599;</span></a>
+        <a class="link" href="#counter"><span data-ar="شوف المنيو" data-en="View menu">شوف المنيو</span> <span aria-hidden="true">&#8599;</span></a>
       </article>
       <article class="card">
         <div class="shot"><img src="img/roastline-croissant-board-coffee-1a0ed7ad.jpg" alt="A butter croissant on a wooden board beside a coffee"></div>
-        <div class="row"><span class="name">Butter croissant</span><span class="price">$5.50</span></div>
+        <div class="row"><span class="name"><span data-ar="كرواسون زبدة" data-en="Butter croissant">كرواسون زبدة</span></span><span class="price">$5.50</span></div>
         <div class="rule"></div>
-        <a class="link" href="#counter">Pick up today <span aria-hidden="true">&#8599;</span></a>
+        <a class="link" href="#counter"><span data-ar="استلم النهارده" data-en="Pick up today">استلم النهارده</span> <span aria-hidden="true">&#8599;</span></a>
       </article>
       <article class="card">
         <div class="shot"><img src="img/roastline-croissants-torn-6fb5229c.jpg" alt="A dark chocolate pain au chocolat torn open to show its laminated layers"></div>
-        <div class="row"><span class="name">Dark chocolate pain</span><span class="price">$6.00</span></div>
+        <div class="row"><span class="name"><span data-ar="بان شوكولاتة دارك" data-en="Dark chocolate pain">بان شوكولاتة دارك</span></span><span class="price">$6.00</span></div>
         <div class="rule"></div>
-        <a class="link" href="#counter">View menu <span aria-hidden="true">&#8599;</span></a>
+        <a class="link" href="#counter"><span data-ar="شوف المنيو" data-en="View menu">شوف المنيو</span> <span aria-hidden="true">&#8599;</span></a>
       </article>
     </div>
   </section>
@@ -175,17 +205,32 @@
         <svg class="mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
           <circle cx="13" cy="13" r="10.5"/><path d="M7 20L20 6"/>
         </svg>
-        <span class="markname">Roastline.</span>
+        <span class="markname"><span data-ar="روستلاين." data-en="Roastline.">روستلاين.</span></span>
       </div>
-      <p class="tagline">Roastery / Bakehouse / Brooklyn</p>
+      <p class="tagline"><span data-ar="محمصة / مخبز / بروكلين" data-en="Roastery / Bakehouse / Brooklyn">محمصة / مخبز / بروكلين</span></p>
     </div>
     <div class="right">
-      <div>46 Wythe Avenue, Brooklyn</div>
-      <div>Weekdays 7&#8211;4 &#183; Weekends 8&#8211;4</div>
+      <div><span data-ar="٤٦ وايث أفينيو، بروكلين" data-en="46 Wythe Avenue, Brooklyn">٤٦ وايث أفينيو، بروكلين</span></div>
+      <div><span data-ar="أيام الأسبوع ٧–٤ · الويك إند ٨–٤" data-en="Weekdays 7–4 · Weekends 8–4">أيام الأسبوع ٧–٤ · الويك إند ٨–٤</span></div>
     </div>
   </footer>
 
 </div>
 
+<script>
+(function(){
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var root = document.documentElement;
+  function set(lang){
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
+  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+})();
+</script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-title-ar="ميزون فورم — هدوء وشكل مختلف" data-title-en="Maison Form — A quieter kind of form">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -86,68 +86,113 @@
   }
 
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap">
+<style id="ar-en">
+  /* typography: this template's own pair — Noto Kufi Arabic for headings, Tajawal for body and secondary
+     copy. Arabic is the base language; the AR/EN control swaps the copy and the page direction. */
+  :root{--ar-head:'Noto Kufi Arabic',system-ui,sans-serif;--ar-body:'Tajawal',system-ui,sans-serif}
+  body,p,span,a,div,li,blockquote,button,small,b,i,strong,em,sup,td,th,label,input{font-family:var(--ar-body)!important}
+  h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h1 em,h2 em,h3 em,h1 b,h2 b,h3 b,
+  .display,.serif,.wordmark,.mark,.logo,.brand,.name,.markname,.brand-name{font-family:var(--ar-head)!important;font-weight:700!important}
+  html[dir="rtl"] body,html[dir="rtl"] p,html[dir="rtl"] span,html[dir="rtl"] a,html[dir="rtl"] div,
+  html[dir="rtl"] li,html[dir="rtl"] blockquote,html[dir="rtl"] button,html[dir="rtl"] h1,html[dir="rtl"] h2,
+  html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0!important;text-transform:none!important}
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.3!important}
+  html[dir="rtl"] .arw,html[dir="rtl"] svg.arw,html[dir="rtl"] .arrow{transform:scaleX(-1)}
+  .lang{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;
+    border:1px solid currentColor;font:600 12px/1 'Tajawal',system-ui,sans-serif;flex:0 0 auto;margin-inline-start:auto}
+  .lang button{appearance:none;background:none;border:0;font:inherit;color:inherit;padding:0 9px;height:26px;
+    border-radius:999px;cursor:pointer;opacity:.5}
+  .lang button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
+  @media (max-width:700px){ .lang{height:28px;font-size:11px} .lang button{height:22px;padding:0 6px} }
+  @media (max-width:700px){
+    header,.mast,.nav-in{flex-wrap:wrap;row-gap:6px}
+    header .btn,header .pill,header .book,.mast .btn,.mast .pill,.mast .book{font-size:12px;padding-inline:10px;height:auto;min-height:34px;white-space:nowrap}
+  }
+</style>
 </head>
 <body>
 <div class="page">
 
   <header class="mast">
-    <a class="mark" href="#top">Maison Form</a>
+    <a class="mark" href="#top"><span data-ar="ميزون فورم" data-en="Maison Form">ميزون فورم</span></a>
     <nav class="nav">
-      <a href="#collection">Collection</a>
-      <a href="#line-coat">The Line Coat</a>
-      <a href="#contact">About &amp; contact</a>
-      <a class="book" href="#contact">Book a fitting <span aria-hidden="true">&#8599;</span></a>
+      <a href="#collection"><span data-ar="الكولكشن" data-en="Collection">الكولكشن</span></a>
+      <a href="#line-coat"><span data-ar="جاكت لاين" data-en="The Line Coat">جاكت لاين</span></a>
+      <a href="#contact"><span data-ar="عننا وتواصل" data-en="About &amp; contact">عننا وتواصل</span></a>
+      <a class="book" href="#contact"><span data-ar="احجز قياس" data-en="Book a fitting">احجز قياس</span> <span aria-hidden="true">&#8599;</span></a>
     </nav>
+    <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <section class="hero" id="top">
     <div class="hero-copy">
-      <p class="eyebrow">The autumn / winter issue</p>
-      <h1>A quieter<br>kind of form.</h1>
-      <p class="lead">Precise tailoring, natural textures and<br>enough room to move. An autumn collection<br>built around the pieces you&rsquo;ll wear most.</p>
-      <a class="btn" href="#collection">Explore the collection <span aria-hidden="true">&#8599;</span></a>
+      <p class="eyebrow"><span data-ar="إصدار الخريف / الشتا" data-en="The autumn / winter issue">إصدار الخريف / الشتا</span></p>
+      <h1><span data-ar="هدوء" data-en="A quieter">هدوء</span><br><span data-ar="وشكل مختلف." data-en="kind of form.">وشكل مختلف.</span></h1>
+      <p class="lead"><span data-ar="تفصيل مظبوط، خامات طبيعية، و" data-en="Precise tailoring, natural textures and">تفصيل مظبوط، خامات طبيعية، و</span><br><span data-ar="مساحة تتحرك فيها. كولكشن خريف" data-en="enough room to move. An autumn collection">مساحة تتحرك فيها. كولكشن خريف</span><br><span data-ar="مبني على القطع اللي هتلبسها أكتر." data-en="built around the pieces you’ll wear most.">مبني على القطع اللي هتلبسها أكتر.</span></p>
+      <a class="btn" href="#collection"><span data-ar="شوف الكولكشن" data-en="Explore the collection">شوف الكولكشن</span> <span aria-hidden="true">&#8599;</span></a>
     </div>
     <div>
       <div class="shot">
         <img src="img/maison-form-woman-coat-concrete-862e1883.jpg" alt="A woman in a long charcoal coat and pleated trousers against a concrete colonnade">
       </div>
-      <div class="caption"><span>01 / The Line Coat</span><span>Autumn / Winter 2026</span></div>
+      <div class="caption"><span><span data-ar="٠١ / جاكت لاين" data-en="01 / The Line Coat">٠١ / جاكت لاين</span></span><span><span data-ar="خريف / شتا ٢٠٢٦" data-en="Autumn / Winter 2026">خريف / شتا ٢٠٢٦</span></span></div>
     </div>
   </section>
 
   <section class="collection" id="collection">
-    <h2>In the collection</h2>
-    <p class="sub">Three pieces, one wardrobe.</p>
+    <h2><span data-ar="في الكولكشن" data-en="In the collection">في الكولكشن</span></h2>
+    <p class="sub"><span data-ar="تلات قطع، دولاب واحد." data-en="Three pieces, one wardrobe.">تلات قطع، دولاب واحد.</span></p>
     <div class="grid">
       <article class="card" id="line-coat">
         <div class="frame"><img src="img/maison-form-woman-coat-concrete-862e1883.jpg" alt="The Line Coat in charcoal wool, worn against concrete"></div>
-        <h3>The Line Coat</h3>
-        <p class="price">Charcoal wool / $480</p>
+        <h3><span data-ar="جاكت لاين" data-en="The Line Coat">جاكت لاين</span></h3>
+        <p class="price"><span data-ar="صوف فحمي / ٤٨٠ $" data-en="Charcoal wool / $480">صوف فحمي / ٤٨٠ $</span></p>
       </article>
       <article class="card">
         <div class="frame"><img src="img/maison-form-trousers-detail-35488821.jpg" alt="The Column Trouser in black twill, detail of the leg and shoe"></div>
-        <h3>The Column Trouser</h3>
-        <p class="price">Black twill / $230</p>
+        <h3><span data-ar="بنطلون كولوم" data-en="The Column Trouser">بنطلون كولوم</span></h3>
+        <p class="price"><span data-ar="تويل أسود / ٢٣٠ $" data-en="Black twill / $230">تويل أسود / ٢٣٠ $</span></p>
       </article>
       <article class="card">
         <div class="frame"><img src="img/maison-form-woman-white-shirt-f143f732.jpg" alt="The Fold Shirt in bone poplin, sleeves folded"></div>
-        <h3>The Fold Shirt</h3>
-        <p class="price">Bone poplin / $185</p>
+        <h3><span data-ar="قميص فولد" data-en="The Fold Shirt">قميص فولد</span></h3>
+        <p class="price"><span data-ar="بوبلين بيج / ١٨٥ $" data-en="Bone poplin / $185">بوبلين بيج / ١٨٥ $</span></p>
       </article>
     </div>
   </section>
 
   <footer class="foot" id="contact">
     <div class="left">
-      <a class="mark" href="#top">Maison Form</a>
-      <p class="tag">Clothes with room to move.</p>
+      <a class="mark" href="#top"><span data-ar="ميزون فورم" data-en="Maison Form">ميزون فورم</span></a>
+      <p class="tag"><span data-ar="هدوم فيها مساحة للحركة." data-en="Clothes with room to move.">هدوم فيها مساحة للحركة.</span></p>
     </div>
     <div class="links">
-      <a href="#collection">Collection <span aria-hidden="true">&#8599;</span></a>
-      <a href="#contact">Contact <span aria-hidden="true">&#8599;</span></a>
+      <a href="#collection"><span data-ar="الكولكشن" data-en="Collection">الكولكشن</span> <span aria-hidden="true">&#8599;</span></a>
+      <a href="#contact"><span data-ar="تواصل" data-en="Contact">تواصل</span> <span aria-hidden="true">&#8599;</span></a>
     </div>
   </footer>
 
 </div>
+<script>
+(function(){
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var root = document.documentElement;
+  function set(lang){
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
+  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+})();
+</script>
 </body>
 </html>
