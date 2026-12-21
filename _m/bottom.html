@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><title>b</title><style>html,body{margin:0;overflow:hidden}iframe{border:0;display:block;width:390px;height:800px}</style></head><body>
+<iframe id="f"></iframe><script>
+var p=location.search.slice(1)||'greenroot/about.html', f=document.getElementById('f');
+f.src='/templates/'+p;
+f.onload=function(){setTimeout(function(){var w=f.contentWindow,d=f.contentDocument,se=d.scrollingElement||d.documentElement;w.scrollTo(0,se.scrollHeight);},400);};
+</script></body></html>
