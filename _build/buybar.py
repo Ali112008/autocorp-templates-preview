@@ -30,7 +30,7 @@ HIDE = {'cartpulse': '.cp-buyrow'}
 
 CSS = '''<style id="buybar-css">
   .shbuy{display:none}
-  @media (max-width:1100px){
+  @media (max-width:759px){
     body{padding-bottom:96px !important}
     .shbuy{display:flex;align-items:center;gap:8px;position:fixed;inset-inline:0;bottom:0;z-index:80;
       padding:9px 12px;background:%(card)s;border-top:1px solid %(line)s;box-sizing:border-box;

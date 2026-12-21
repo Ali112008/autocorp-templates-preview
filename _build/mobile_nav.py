@@ -24,6 +24,15 @@ T = {
            ('cart.html', 'السلة', 'Cart'), ('payment.html', 'الدفع', 'Payment'),
            ('receipt.html', 'الإيصال', 'Receipt')]),
  'cartpulse': dict(
+    tablet='''    .hero{grid-template-columns:1fr !important;gap:26px !important;padding:34px 32px 54px !important}
+    .hero-copy h1{font-size:60px !important}
+    .hero-art{width:100% !important;margin-top:0 !important}
+    .hero-art .arch{height:420px !important}
+    .stand,.strip,.ticker{padding-inline:32px !important}
+    .cards,.cp-grid3,.cp-grid4,.cp-zones{grid-template-columns:repeat(2,1fr) !important;gap:24px !important}
+    .cp-home,.cp-cart-grid,.cp-pay-grid,.cp-detail{grid-template-columns:1fr 1fr !important;gap:24px !important}
+    .cp-hero,.cp-wrap{padding-inline:32px !important}
+''',
     ink='#173D30', card='#FFFDF7', line='#DCD8C6', accent='#173D30', onaccent='#FFFCF5', text='#173D30', soft='#DFE9D7',
     pages=[('home.html', 'الرئيسية', 'Home'), ('aisles.html', 'الأقسام', 'Aisles'),
            ('product.html', 'المنتج', 'Product'), ('about.html', 'من نحن', 'About'),
@@ -75,7 +84,7 @@ T = {
 
 CSS = '''<style id="mnav-css">
   .mnav{display:none}
-  @media (max-width:1100px){
+  @media (max-width:759px){
     html,body{overflow-x:hidden}
     body{padding-top:60px !important;padding-bottom:28px !important}
     body > header, body > .page > header{display:none !important}
@@ -110,6 +119,15 @@ CSS = '''<style id="mnav-css">
     .mnav .mpanel a[aria-current]{color:%(accent)s}
     .mnav .mpanel a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%%;background:%(accent)s;display:inline-block;flex:0 0 auto}
   }
+  @media (min-width:760px) and (max-width:1100px){
+    body > header .nav-in, body > .page > header .nav-in{padding-inline:24px !important;gap:14px !important}
+    body > header .logo, body > .page > header .logo, body > header .wordmark, body > .page > header .wordmark{
+      font-size:26px !important;line-height:1.1 !important;white-space:nowrap}
+    body > header .links, body > .page > header .links, body > .page > header .nav{
+      gap:14px !important;font-size:13px !important;flex-wrap:nowrap}
+    body > header .pill, body > .page > header .pill{height:36px !important;padding-inline:12px !important;font-size:12px !important}
+    body > header .lang button, body > .page > header .lang button{font-size:11px !important;padding-inline:6px !important}
+%(tablet)s  }
 </style>'''
 
 BAG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" '
@@ -195,7 +213,7 @@ def build(slug, cfg):
         if brand is None:
             brand = brand_of(html)
         html = strip_old(html)
-        css = CSS % cfg
+        css = CSS % dict(cfg, tablet=cfg.get('tablet', ''))
         nav = ('<nav class="mnav" aria-label="Mobile / الموبايل">'
                '<a class="mbrand" href="%s"><span data-ar="%s" data-en="%s">%s</span></a>'
                '<div class="mact">'
