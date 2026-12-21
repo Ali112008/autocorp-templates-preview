@@ -28,27 +28,50 @@
   var stage=document.getElementById('stage'), canvas=document.getElementById('canvas'),
       frame=document.getElementById('frame');
   // the height always comes from the template itself: shrink the frame first, then read its content
+  var DESIGN = 1440;
+  // The stage fills the viewport width exactly: the design width is scaled to the screen edge on
+  // desktop, and on a phone the template runs at its own width, 1:1. Scrollbar and visual-viewport
+  // differences are taken into account, and the stage is painted with the template's own page
+  // colour so a rounding gap can never show white.
   function fit(){
-    var vw = Math.max(320, document.documentElement.clientWidth || window.innerWidth || 390);
-    var w = vw < 700 ? Math.min(vw, 480) : 1440;
+    var vv = window.visualViewport;
+    var vw = document.documentElement.clientWidth || window.innerWidth || DESIGN;
+    if (vv && vv.width && Math.round(vv.width) < vw) vw = Math.round(vv.width);
+    vw = Math.max(280, Math.round(vw));
+    var w, s;
+    if (vw < 700) { w = vw; s = 1; } else { w = DESIGN; s = vw / DESIGN; }
     canvas.style.width = w + 'px';
     frame.style.width = w + 'px';
     var h = 1528;
+    var bg = null;
     try {
       var doc = frame.contentDocument;
       if (doc && doc.body) {
         frame.style.height = '100px';
         var measured = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
         if (measured > 300) h = measured;
+        bg = frame.contentWindow.getComputedStyle(doc.body).backgroundColor;
       }
     } catch(e) {}
     frame.style.height = h + 'px';
-    var s = Math.min(1, stage.clientWidth / w);
     canvas.style.transform = 'scale(' + s + ')';
+    stage.style.width = vw + 'px';
     stage.style.height = (h * s) + 'px';
+    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') {
+      stage.style.background = bg;
+      document.documentElement.style.background = bg;
+      document.body.style.background = bg;
+    }
   }
-  frame.addEventListener('load', function(){ fit(); setTimeout(fit,300); setTimeout(fit,1200); });
+  frame.addEventListener('load', function(){ fit(); setTimeout(fit,120); setTimeout(fit,400); setTimeout(fit,1200); });
   window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit,60); setTimeout(fit,350); });
+  window.addEventListener('load', fit);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', fit);
+    window.visualViewport.addEventListener('scroll', fit);
+  }
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
   if (window.AutoCorpBar) window.AutoCorpBar.mount(document.getElementById('bar-host'), {
     pages: ["Home", "Farm Shop", "Harvest Box", "About"],
     onBack: function(){ location.href='index.html'; }
