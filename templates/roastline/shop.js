@@ -16,7 +16,7 @@
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function cart() { return read(KEY, []); }
-  function money(n) { return '<span dir="ltr" style="unicode-bidi:isolate">EGP ' + n.toLocaleString('en-US') + '</span>'; }
+  function money(n) { return '<span dir="ltr" style="unicode-bidi:isolate;white-space:nowrap">' + n.toLocaleString('en-US') + ' EGP</span>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function nm(it) { return isEN() ? it.en : it.ar; }
   function nt(it) { return isEN() ? it.note_en : it.note_ar; }
@@ -173,7 +173,7 @@
       var h2 = detail.querySelector('h2');
       if (h2) { var sp = h2.querySelector('span[data-ar]'); if (sp) { sp.setAttribute('data-ar', p.ar); sp.setAttribute('data-en', p.en); sp.textContent = isEN() ? p.en : p.ar; } else h2.textContent = isEN() ? p.en : p.ar; }
       var moneyEl = detail.querySelector('.money, .pg-money');
-      if (moneyEl) { var ms = moneyEl.querySelector('span[data-ar]'); if (ms) { ms.setAttribute('data-ar', 'EGP ' + p.price); ms.setAttribute('data-en', 'EGP ' + p.price); ms.textContent = 'EGP ' + p.price; } else moneyEl.textContent = 'EGP ' + p.price; }
+      if (moneyEl) { var ms = moneyEl.querySelector('span[data-ar]'); if (ms) { ms.setAttribute('data-ar', p.price + ' EGP'); ms.setAttribute('data-en', p.price + ' EGP'); ms.textContent = p.price + ' EGP'; } else moneyEl.textContent = p.price + ' EGP'; }
     }
     var btns = document.querySelectorAll('.sh-add,.sh-buy');
     for (var i = 0; i < btns.length; i++) {
@@ -183,7 +183,7 @@
       btns[i].setAttribute('data-note-ar', p.note_ar); btns[i].setAttribute('data-note-en', p.note_en);
     }
     var bar = document.querySelector('.shbuy .shbuy-price');
-    if (bar) bar.textContent = 'EGP ' + p.price.toLocaleString('en-US');
+    if (bar) bar.textContent = p.price.toLocaleString('en-US') + ' EGP';
   }
 
   function wire() {

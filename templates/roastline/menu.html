@@ -146,9 +146,9 @@
   --pg-bar:#321E16; --pg-barline:#321E16; --pg-bartext:#FFF5E5;
 }</style>
 <style id="pages">
-  html{padding-bottom:58px}
-  body{padding-bottom:58px}
-  .foot{margin-bottom:58px;height:auto}
+  
+  
+  .foot{height:auto}
   .sheet{max-width:1180px;margin:0 auto;padding:56px 48px 120px}
   .kicker{font-family:var(--pg-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-accent);font-weight:600}
   .sheet h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(38px,5.6vw,72px);line-height:1.06;margin:14px 0 0;color:var(--pg-ink)}
@@ -217,9 +217,6 @@
   .ltr{direction:ltr;unicode-bidi:isolate}
   .status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--pg-ui);font-weight:600;font-size:13px;color:var(--pg-ink);border:1px solid var(--pg-line);border-radius:999px;padding:8px 14px;background:var(--pg-soft)}
   .status i{width:9px;height:9px;border-radius:50%;background:var(--pg-accent);display:inline-block}
-  .pagebar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;justify-content:center;gap:4px;padding:9px 12px;background:var(--pg-bar);border-top:1px solid var(--pg-barline)}
-  .pagebar a{font-family:var(--pg-ui);font-weight:600;font-size:12px;color:var(--pg-bartext);text-decoration:none;padding:8px 13px;border:1px solid transparent;border-radius:999px}
-  .pagebar a:hover,.pagebar a[aria-current]{border-color:var(--pg-accent);color:var(--pg-accent)}
   @media (max-width:759px){
     .sheet{padding:32px 18px 110px}
     .cards{grid-template-columns:1fr;gap:20px}
@@ -229,53 +226,7 @@
     .cols{grid-template-columns:1fr}
   }
 </style>
-<style id="mnav-css">
-  .mnav{display:none}
-  @media (max-width:759px){
-    html,body{overflow-x:hidden}
-    body{padding-top:60px !important;padding-bottom:28px !important}
-    body > header, body > .page > header{display:none !important}
-    .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;top:0;
-      inset-inline:0;z-index:90;padding:9px 14px;background:#FAEFDB;border-bottom:1px solid #DCCDB6;
-      font-family:var(--ui, system-ui);box-sizing:border-box}
-    .mnav .mbrand{font-family:var(--serif, var(--ui, system-ui));font-weight:600;font-size:15px;
-      color:#2A1A12;text-decoration:none;letter-spacing:.02em;line-height:1.2;max-width:38%;
-      overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .mnav .mact{display:flex;align-items:center;gap:7px}
-    .mnav .mlang{display:flex;align-items:center;border:1px solid #DCCDB6;border-radius:999px;overflow:hidden}
-    .mnav .mlang button{font-family:var(--ui, system-ui);font-weight:600;font-size:11px;line-height:1;
-      padding:8px 8px;border:0;background:transparent;color:#2A1A12;cursor:pointer}
-    .mnav .mlang button[aria-pressed="true"]{background:#F2E4CC;color:#833D29}
-    .mnav .mcart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
-      border:1px solid #DCCDB6;border-radius:999px;background:#FAEFDB;color:#2A1A12;text-decoration:none}
-    .mnav .mcart svg{width:17px;height:17px;display:block}
-    .mnav .mcount{position:absolute;top:-5px;inset-inline-end:-5px;min-width:17px;height:17px;padding:0 4px;
-      border-radius:999px;background:#833D29;color:#FFF5E5;font-family:var(--ui, system-ui);
-      font-weight:600;font-size:10px;line-height:17px;text-align:center}
-    .mnav .mbtn{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui, system-ui);font-weight:600;
-      font-size:12px;color:#2A1A12;background:#F2E4CC;border:1px solid #DCCDB6;border-radius:999px;
-      padding:8px 12px;cursor:pointer}
-    .mnav .mbtn svg{width:12px;height:12px;display:block}
-    .mnav .mpanel{display:none;position:fixed;top:52px;inset-inline:0;bottom:0;z-index:89;background:#FAEFDB;
-      border-top:1px solid #DCCDB6;padding:6px 14px 28px;overflow:auto;box-sizing:border-box}
-    .mnav .mpanel[data-open="1"]{display:block}
-    .mnav .mpanel a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 4px;
-      border-bottom:1px solid #DCCDB6;font-family:var(--ui, system-ui);font-weight:600;font-size:14px;
-      color:#2A1A12;text-decoration:none}
-    .mnav .mpanel a:last-child{border-bottom:0}
-    .mnav .mpanel a[aria-current]{color:#833D29}
-    .mnav .mpanel a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:#833D29;display:inline-block;flex:0 0 auto}
-  }
-  @media (min-width:760px) and (max-width:1100px){
-    body > header .nav-in, body > .page > header .nav-in{padding-inline:24px !important;gap:14px !important}
-    body > header .logo, body > .page > header .logo, body > header .wordmark, body > .page > header .wordmark{
-      font-size:26px !important;line-height:1.1 !important;white-space:nowrap}
-    body > header .links, body > .page > header .links, body > .page > header .nav{
-      gap:14px !important;font-size:13px !important;flex-wrap:nowrap}
-    body > header .pill, body > .page > header .pill{height:36px !important;padding-inline:12px !important;font-size:12px !important}
-    body > header .lang button, body > .page > header .lang button{font-size:11px !important;padding-inline:6px !important}
-  }
-</style><style id="shop-css">
+<style id="shop-css">
   #sh-root{max-width:1180px;margin:0 auto;padding:34px 48px 120px;font-family:var(--pg-ui, system-ui);color:var(--pg-ink)}
   #sh-root .sh-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-accent);font-weight:600;margin:0}
   #sh-root h1{font-family:var(--pg-display, var(--pg-ui));font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1.1;margin:10px 0 0}
@@ -331,7 +282,53 @@
     #sh-root .sh-row{grid-template-columns:64px 1fr auto;gap:12px}
     #sh-root .sh-thumb{width:64px;height:58px}
   }
-</style></head><body>
+</style><style id="foot-fix">html{height:100%}body{min-height:100vh;display:flex;flex-direction:column}body>main{flex:1 0 auto}body>footer.foot{margin-top:auto}</style><script id="lang-boot">(function(){var m=location.search.match(/[?&]lang=(ar|en)/i),h=(location.hash||"").replace("#","").toLowerCase(),v=null;if(m)v=m[1].toLowerCase();else if(h==="ar"||h==="en")v=h;if(!v){try{v=localStorage.getItem("ac-lang")}catch(e){}}if(v!=="ar"&&v!=="en")v="ar";var r=document.documentElement;r.lang=v;r.dir=v==="ar"?"rtl":"ltr";})();</script><style id="mnav-css">
+  .mnav{display:none}
+  @media (max-width:759px){
+    html,body{overflow-x:hidden}
+    body{padding-top:60px !important;padding-bottom:0 !important}
+    body > header, body > .page > header{display:none !important}
+    .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;top:0;
+      inset-inline:0;z-index:90;padding:9px 14px;background:#FAEFDB;border-bottom:1px solid #DCCDB6;
+      font-family:var(--ui, system-ui);box-sizing:border-box}
+    .mnav .mbrand{font-family:var(--serif, var(--ui, system-ui));font-weight:600;font-size:15px;
+      color:#2A1A12;text-decoration:none;letter-spacing:.02em;line-height:1.2;max-width:38%;
+      overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .mnav .mact{display:flex;align-items:center;gap:7px}
+    .mnav .mlang{display:flex;align-items:center;border:1px solid #DCCDB6;border-radius:999px;overflow:hidden}
+    .mnav .mlang button{font-family:var(--ui, system-ui);font-weight:600;font-size:11px;line-height:1;
+      padding:8px 8px;border:0;background:transparent;color:#2A1A12;cursor:pointer}
+    .mnav .mlang button[aria-pressed="true"]{background:#F2E4CC;color:#833D29}
+    .mnav .mcart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+      border:1px solid #DCCDB6;border-radius:999px;background:#FAEFDB;color:#2A1A12;text-decoration:none}
+    .mnav .mcart svg{width:17px;height:17px;display:block}
+    .mnav .mcount{position:absolute;top:-5px;inset-inline-end:-5px;min-width:17px;height:17px;padding:0 4px;
+      border-radius:999px;background:#833D29;color:#FFF5E5;font-family:var(--ui, system-ui);
+      font-weight:600;font-size:10px;line-height:17px;text-align:center}
+    .mnav .mbtn{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui, system-ui);font-weight:600;
+      font-size:12px;color:#2A1A12;background:#F2E4CC;border:1px solid #DCCDB6;border-radius:999px;
+      padding:8px 12px;cursor:pointer}
+    .mnav .mbtn svg{width:12px;height:12px;display:block}
+    .mnav .mpanel{display:none;position:fixed;top:52px;inset-inline:0;bottom:0;z-index:89;background:#FAEFDB;
+      border-top:1px solid #DCCDB6;padding:6px 14px 28px;overflow:auto;box-sizing:border-box}
+    .mnav .mpanel[data-open="1"]{display:block}
+    .mnav .mpanel a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 4px;
+      border-bottom:1px solid #DCCDB6;font-family:var(--ui, system-ui);font-weight:600;font-size:14px;
+      color:#2A1A12;text-decoration:none}
+    .mnav .mpanel a:last-child{border-bottom:0}
+    .mnav .mpanel a[aria-current]{color:#833D29}
+    .mnav .mpanel a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:#833D29;display:inline-block;flex:0 0 auto}
+  }
+  @media (min-width:760px) and (max-width:1100px){
+    body > header .nav-in, body > .page > header .nav-in{padding-inline:24px !important;gap:14px !important}
+    body > header .logo, body > .page > header .logo, body > header .wordmark, body > .page > header .wordmark{
+      font-size:26px !important;line-height:1.1 !important;white-space:nowrap}
+    body > header .links, body > .page > header .links, body > .page > header .nav{
+      gap:14px !important;font-size:13px !important;flex-wrap:nowrap}
+    body > header .pill, body > .page > header .pill{height:36px !important;padding-inline:12px !important;font-size:12px !important}
+    body > header .lang button, body > .page > header .lang button{font-size:11px !important;padding-inline:6px !important}
+  }
+</style><style id="tab-fix">@media (min-width:760px) and (max-width:1100px){body>header,body>.page>header,header.mast,.mast{flex-wrap:wrap !important;row-gap:10px !important;max-width:100% !important}body>header>div,body>.page>header>div,header.mast>div,.mast>div{flex-wrap:wrap !important;row-gap:8px !important;gap:12px !important;max-width:100% !important}body>header a,body>.page>header a,header.mast a,.mast a{font-size:13px !important}body>header .lang button,body>.page>header .lang button,header.mast .lang button,.mast .lang button{font-size:11px !important;padding-inline:6px !important}body>header .btn,body>.page>header .btn,header.mast .btn,.mast .btn,body>header .pill,body>.page>header .pill,header.mast .pill,.mast .pill{font-size:12px !important;padding-inline:12px !important;height:36px !important}body>header nav,body>.page>header nav,header.mast nav,.mast nav{flex-wrap:wrap !important;gap:12px !important}}</style><style id="price-ltr">.price,.amt,.money,.line .amt,.sum .row span,.wallet span,.qty span,.card .price,.sh-price,.sh-total,.sh-line .amt{direction:ltr;unicode-bidi:isolate;white-space:nowrap}</style></head><body>
 <header class="mast">
     <div class="brand">
       <svg class="mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
@@ -360,7 +357,7 @@
     <article class="card">
       <div class="ph"><img src="img/roastline-flat-white-coffee-b54c5f60.jpg" alt="A flat white on the counter"></div>
       <div class="body">
-        <div class="row"><h2><span data-ar="فلات وايت" data-en="Flat white">فلات وايت</span></h2><span class="price"><span data-ar="95 ج.م" data-en="EGP 95">95 ج.م</span></span></div>
+        <div class="row"><h2><span data-ar="فلات وايت" data-en="Flat white">فلات وايت</span></h2><span class="price"><span data-ar="95 EGP" data-en="95 EGP">95 EGP</span></span></div>
         <p><span data-ar="قهوة محمّصة عندنا، وحليب مبخّر بقوام ناعم." data-en="Our own roast, with softly steamed milk.">قهوة محمّصة عندنا، وحليب مبخّر بقوام ناعم.</span></p>
         <a class="go" href="item.html?p=flatwhite"><span data-ar="تفاصيل الصنف ←" data-en="Item details →">تفاصيل الصنف ←</span></a>
       <div class="sh-card-actions"><button type="button" class="sh-add" data-id="flatwhite" data-price="95" data-img="img/roastline-flat-white-coffee-b54c5f60.jpg" data-nar="فلات وايت" data-nen="Flat white" data-note-ar="قهوة محمّصة عندنا" data-note-en="Our own roast"><span data-ar="أضف إلى السلة" data-en="Add to cart">أضف إلى السلة</span></button><button type="button" class="sh-buy" data-id="flatwhite" data-price="95" data-img="img/roastline-flat-white-coffee-b54c5f60.jpg" data-nar="فلات وايت" data-nen="Flat white" data-note-ar="قهوة محمّصة عندنا" data-note-en="Our own roast"><span data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</span></button></div></div>
@@ -368,7 +365,7 @@
     <article class="card">
       <div class="ph"><img src="img/roastline-croissant-closeup-9d4f5919.jpg" alt="A butter croissant up close"></div>
       <div class="body">
-        <div class="row"><h2><span data-ar="كرواسون بالزبدة" data-en="Butter croissant">كرواسون بالزبدة</span></h2><span class="price"><span data-ar="140 ج.م" data-en="EGP 140">140 ج.م</span></span></div>
+        <div class="row"><h2><span data-ar="كرواسون بالزبدة" data-en="Butter croissant">كرواسون بالزبدة</span></h2><span class="price"><span data-ar="140 EGP" data-en="140 EGP">140 EGP</span></span></div>
         <p><span data-ar="طبقات مورّقة، تُخبز كل صباح قبل السابعة." data-en="Laminated layers, baked every morning before seven.">طبقات مورّقة، تُخبز كل صباح قبل السابعة.</span></p>
         <a class="go" href="item.html?p=croissant"><span data-ar="تفاصيل الصنف ←" data-en="Item details →">تفاصيل الصنف ←</span></a>
       <div class="sh-card-actions"><button type="button" class="sh-add" data-id="croissant" data-price="140" data-img="img/roastline-croissant-closeup-9d4f5919.jpg" data-nar="كرواسون بالزبدة" data-nen="Butter croissant" data-note-ar="مخبوز هذا الصباح" data-note-en="Baked this morning"><span data-ar="أضف إلى السلة" data-en="Add to cart">أضف إلى السلة</span></button><button type="button" class="sh-buy" data-id="croissant" data-price="140" data-img="img/roastline-croissant-closeup-9d4f5919.jpg" data-nar="كرواسون بالزبدة" data-nen="Butter croissant" data-note-ar="مخبوز هذا الصباح" data-note-en="Baked this morning"><span data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</span></button></div></div>
@@ -376,7 +373,7 @@
     <article class="card">
       <div class="ph"><img src="img/roastline-croissant-board-coffee-1a0ed7ad.jpg" alt="Croissants on a wooden board with coffee"></div>
       <div class="body">
-        <div class="row"><h2><span data-ar="خبز بالشوكولاتة الداكنة" data-en="Dark chocolate bread">خبز بالشوكولاتة الداكنة</span></h2><span class="price"><span data-ar="180 ج.م" data-en="EGP 180">180 ج.م</span></span></div>
+        <div class="row"><h2><span data-ar="خبز بالشوكولاتة الداكنة" data-en="Dark chocolate bread">خبز بالشوكولاتة الداكنة</span></h2><span class="price"><span data-ar="180 EGP" data-en="180 EGP">180 EGP</span></span></div>
         <p><span data-ar="عجين مخمّر مع شوكولاتة داكنة، ويُقدَّم دافئًا." data-en="Leavened dough with dark chocolate, served warm.">عجين مخمّر مع شوكولاتة داكنة، ويُقدَّم دافئًا.</span></p>
         <a class="go" href="item.html?p=choc"><span data-ar="تفاصيل الصنف ←" data-en="Item details →">تفاصيل الصنف ←</span></a>
       <div class="sh-card-actions"><button type="button" class="sh-add" data-id="choc" data-price="180" data-img="img/roastline-croissant-board-coffee-1a0ed7ad.jpg" data-nar="خبز بالشوكولاتة الداكنة" data-nen="Dark chocolate bread" data-note-ar="يُقدَّم دافئًا" data-note-en="Served warm"><span data-ar="أضف إلى السلة" data-en="Add to cart">أضف إلى السلة</span></button><button type="button" class="sh-buy" data-id="choc" data-price="180" data-img="img/roastline-croissant-board-coffee-1a0ed7ad.jpg" data-nar="خبز بالشوكولاتة الداكنة" data-nen="Dark chocolate bread" data-note-ar="يُقدَّم دافئًا" data-note-en="Served warm"><span data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</span></button></div></div>
@@ -385,16 +382,6 @@
 </section>
 
 </main>
-<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
-  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
-  <a href="menu.html"><span data-ar="القائمة" data-en="Menu">القائمة</span></a>
-  <a href="item.html"><span data-ar="الصنف" data-en="Item detail">الصنف</span></a>
-  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
-  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
-
-</div>
-<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
-
 <footer class="foot" id="contact">
     <div>
       <div class="left">
@@ -413,30 +400,9 @@
 
 </div>
 
-<script>
-(function(){
-  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
-  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
-  var root = document.documentElement;
-  function set(lang){
-    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
-    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
-    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
-  }
-  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
-  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
-})();
-</script>
-<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
-  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
-  <a href="menu.html"><span data-ar="القائمة" data-en="Menu">القائمة</span></a>
-  <a href="item.html"><span data-ar="الصنف" data-en="Item detail">الصنف</span></a>
-  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
-  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
 
-</div>
-<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
+<script src="shop.js"></script>
+
 <nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="روستلاين." data-en="Roastline.">روستلاين.</span></a><div class="mact"><div class="lang mlang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="ar" aria-pressed="true">عربي</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="mcart" href="cart.html" aria-label="السلة / Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="mcount" hidden></span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-ar="القائمة" data-en="Menu">القائمة</span></button></div><div class="mpanel" id="mpanel" data-open="0"><a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="menu.html" aria-current="page"><span data-ar="المنيو" data-en="Menu">المنيو</span></a><a href="item.html"><span data-ar="الطبق" data-en="Dish">الطبق</span></a><a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
 <script id="mnav-js">(function(){
   var n=document.querySelector(".mnav"), b=n&&n.querySelector(".mbtn"), p=n&&n.querySelector(".mpanel");
@@ -451,24 +417,67 @@
     });
     document.addEventListener("keydown", function(e){ if(e.key==="Escape") set(false); });
   }
-  function apply(lang){
-    var root=document.documentElement;
-    root.lang=lang; root.dir=(lang==="ar")?"rtl":"ltr";
-    [].slice.call(document.querySelectorAll("[data-ar]")).forEach(function(el){
-      var v=el.getAttribute("data-"+lang); if(v!==null) el.textContent=v;
-    });
-    [].slice.call(document.querySelectorAll(".lang button")).forEach(function(x){
-      x.setAttribute("aria-pressed", String(x.getAttribute("data-lang")===lang));
-    });
-    if(root.getAttribute("data-title-"+lang)) document.title=root.getAttribute("data-title-"+lang);
-    try{ history.replaceState(null,"",location.pathname+location.search+((lang==="en")?"#en":"")); }catch(err){}
-  }
   [].slice.call(n.querySelectorAll(".mlang button")).forEach(function(x){
-    x.addEventListener("click", function(){ apply(x.getAttribute("data-lang")); });
+    x.addEventListener("click", function(e){
+      e.preventDefault();
+      var l = x.getAttribute("data-lang");
+      var hb = document.querySelector("header .lang button[data-lang="" + l + ""]") ||
+               document.querySelector(".lang button[data-lang="" + l + ""]");
+      if (hb && hb !== x) { hb.click(); return; }
+      var root = document.documentElement;
+      root.lang = l; root.dir = (l === "ar") ? "rtl" : "ltr";
+      [].slice.call(document.querySelectorAll("[data-ar]")).forEach(function(el){
+        var v = el.getAttribute("data-" + l); if (v !== null) el.textContent = v;
+      });
+      [].slice.call(document.querySelectorAll("[data-lang]")).forEach(function(bb){
+        bb.setAttribute("aria-pressed", String(bb.getAttribute("data-lang") === l));
+      });
+      try { localStorage.setItem("ac-lang", l); } catch (err) {}
+    });
   });
-  apply(location.hash.indexOf("en")>=0 ? "en" : "ar");
 })();</script>
-<script id="mnav-hash">(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href*=".html"]').forEach(function(a){var u=a.getAttribute("href").split("#")[0];a.setAttribute("href",u+h);});})();</script>
+
 <script src="shop.js"></script>
+<script id="lang-switch">
+(function(){
+  var KEY = 'ac-lang';
+  var root = document.documentElement;
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('[data-lang]'));
+  var links = [].slice.call(document.querySelectorAll('a[href]'));
+  function original(a){
+    if (!a.hasAttribute('data-href0')) a.setAttribute('data-href0', a.getAttribute('href'));
+    return a.getAttribute('data-href0');
+  }
+  function stamp(href, lang){
+    var parts = href.split('#'), hash = parts.length > 1 ? '#' + parts.slice(1).join('#') : '';
+    var path = parts[0].split('?'), qs = (path[1] || '').split('&').filter(function(kv){
+      return kv && !/^lang=/i.test(kv);
+    });
+    qs.push('lang=' + lang);
+    return path[0] + '?' + qs.join('&') + hash;
+  }
+  function set(lang){
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    var t = root.getAttribute('data-title-' + lang); if (t) document.title = t;
+    links.forEach(function(a){
+      var h = original(a);
+      if (!h || /^(https?:|mailto:|tel:|javascript:|data:|#)/i.test(h)) return;
+      if (!/\.html(\?|#|$)/i.test(h)) return;
+      a.setAttribute('href', stamp(h, lang));
+    });
+  }
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var l = b.getAttribute('data-lang');
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+      set(l);
+    });
+  });
+  set(root.lang === 'en' ? 'en' : 'ar');
+})();
+</script>
 </body>
 </html>

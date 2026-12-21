@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>t</title><style>html,body{margin:0}iframe{border:0;width:390px;height:760px}</style></head><body>
+<script>
+var T=[["cartpulse","home.html","aisles.html"],["roastline","menu.html","item.html"],["greenroot","shop.html","box.html"],["sizzle","menu.html","dish.html"],["maison-form","catalog.html","details.html"],["canvas-ed","catalog.html","details.html"],["pulse-lab","catalog.html","details.html"],["lumina-care","services.html","visit.html"],["atelier-estates","residences.html","residence.html"],["vectorflow","catalog.html","details.html"]];
+var out=[],k=0;
+function step(){
+  if(k>=T.length){document.title=JSON.stringify(out);return;}
+  var t=T[k];
+  var f=document.createElement('iframe');document.body.appendChild(f);
+  f.src='/templates/'+t[0]+'/'+t[1];
+  f.onload=function(){setTimeout(function(){
+    var d=f.contentDocument,w=f.contentWindow;
+    var en=d.querySelector('[data-lang="en"]'); if(en) en.click();
+    setTimeout(function(){
+      var stored=null; try{stored=w.localStorage.getItem('ac-lang')}catch(e){}
+      var href1=(d.querySelector('a[href*=".html"]')||{}).getAttribute?d.querySelector('a[href*=".html"]').getAttribute('href'):'';
+      f.src='/templates/'+t[0]+'/'+t[2];
+      f.onload=function(){setTimeout(function(){
+        var d2=f.contentDocument;
+        out.push({t:t[0],stored:stored,dir:d2.documentElement.dir,lang:d2.documentElement.lang,sample:(d2.querySelector('h1')||d2.querySelector('h2')||{}).textContent, href: href1});
+        f.remove();k++;step();
+      },500);};
+    },300);
+  },500);};
+}
+step();
+</script></body></html>

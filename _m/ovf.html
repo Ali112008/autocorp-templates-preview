@@ -1,0 +1,31 @@
+<!doctype html><html><head><meta charset="utf-8"><title>o</title><style>html,body{margin:0}iframe{border:0;position:absolute;left:0;top:0}</style></head><body>
+<script>
+var pages=["atelier-estates/about.html", "atelier-estates/cart.html", "atelier-estates/index.html", "atelier-estates/payment.html", "atelier-estates/receipt.html", "atelier-estates/residence.html", "atelier-estates/residences.html", "canvas-ed/about.html", "canvas-ed/cart.html", "canvas-ed/catalog.html", "canvas-ed/details.html", "canvas-ed/index.html", "canvas-ed/payment.html", "canvas-ed/receipt.html", "cartpulse/about.html", "cartpulse/aisles.html", "cartpulse/cart.html", "cartpulse/home.html", "cartpulse/index.html", "cartpulse/payment.html", "cartpulse/product.html", "cartpulse/receipt.html", "greenroot/about.html", "greenroot/box.html", "greenroot/cart.html", "greenroot/index.html", "greenroot/payment.html", "greenroot/receipt.html", "greenroot/shop.html", "lumina-care/about.html", "lumina-care/cart.html", "lumina-care/index.html", "lumina-care/payment.html", "lumina-care/receipt.html", "lumina-care/services.html", "lumina-care/visit.html", "maison-form/about.html", "maison-form/cart.html", "maison-form/catalog.html", "maison-form/details.html", "maison-form/index.html", "maison-form/payment.html", "maison-form/receipt.html", "pulse-lab/about.html", "pulse-lab/cart.html", "pulse-lab/catalog.html", "pulse-lab/details.html", "pulse-lab/index.html", "pulse-lab/payment.html", "pulse-lab/receipt.html", "roastline/about.html", "roastline/cart.html", "roastline/index.html", "roastline/item.html", "roastline/menu.html", "roastline/payment.html", "roastline/receipt.html", "sizzle/about.html", "sizzle/cart.html", "sizzle/dish.html", "sizzle/index.html", "sizzle/menu.html", "sizzle/payment.html", "sizzle/receipt.html", "vectorflow/about.html", "vectorflow/cart.html", "vectorflow/catalog.html", "vectorflow/details.html", "vectorflow/index.html", "vectorflow/payment.html", "vectorflow/receipt.html"], W=[1100,1440], out=[], i=0, j=0;
+function done(){document.title=JSON.stringify(out);}
+function next(){
+  if(i>=pages.length){done();return;}
+  if(j>=W.length){j=0;i++;}
+  if(i>=pages.length){done();return;}
+  var p=pages[i], w=W[j++];
+  var f=document.createElement('iframe'); f.style.width=w+'px'; f.style.height='900px'; f.src='/templates/'+p;
+  document.body.appendChild(f);
+  f.onload=function(){setTimeout(function(){
+    var d=f.contentDocument, win=f.contentWindow, bad=[];
+    var sw=d.documentElement.scrollWidth, iw=win.innerWidth;
+    if(sw>iw+1){
+      d.querySelectorAll('body *').forEach(function(e){
+        var r=e.getBoundingClientRect(), s=win.getComputedStyle(e);
+        if(s.position==='fixed') return;
+        if(r.width===0) return;
+        if(r.right>iw+1||r.left<-1){
+          var t=(e.tagName+'.'+(e.className||'')).slice(0,42);
+          if(bad.indexOf(t)<0) bad.push(t);
+        }
+      });
+    }
+    out.push([p,w,sw,iw,bad.slice(0,3)]);
+    f.remove(); next();
+  },320);};
+}
+next();
+</script></body></html>

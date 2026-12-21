@@ -86,7 +86,7 @@ CSS = '''<style id="mnav-css">
   .mnav{display:none}
   @media (max-width:759px){
     html,body{overflow-x:hidden}
-    body{padding-top:60px !important;padding-bottom:28px !important}
+    body{padding-top:60px !important;padding-bottom:0 !important}
     body > header, body > .page > header{display:none !important}
     .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;top:0;
       inset-inline:0;z-index:90;padding:9px 14px;background:%(card)s;border-bottom:1px solid %(line)s;
@@ -148,24 +148,26 @@ JS = '''<script id="mnav-js">(function(){
     });
     document.addEventListener("keydown", function(e){ if(e.key==="Escape") set(false); });
   }
-  function apply(lang){
-    var root=document.documentElement;
-    root.lang=lang; root.dir=(lang==="ar")?"rtl":"ltr";
-    [].slice.call(document.querySelectorAll("[data-ar]")).forEach(function(el){
-      var v=el.getAttribute("data-"+lang); if(v!==null) el.textContent=v;
-    });
-    [].slice.call(document.querySelectorAll(".lang button")).forEach(function(x){
-      x.setAttribute("aria-pressed", String(x.getAttribute("data-lang")===lang));
-    });
-    if(root.getAttribute("data-title-"+lang)) document.title=root.getAttribute("data-title-"+lang);
-    try{ history.replaceState(null,"",location.pathname+location.search+((lang==="en")?"#en":"")); }catch(err){}
-  }
   [].slice.call(n.querySelectorAll(".mlang button")).forEach(function(x){
-    x.addEventListener("click", function(){ apply(x.getAttribute("data-lang")); });
+    x.addEventListener("click", function(e){
+      e.preventDefault();
+      var l = x.getAttribute("data-lang");
+      var hb = document.querySelector("header .lang button[data-lang=\"" + l + "\"]") ||
+               document.querySelector(".lang button[data-lang=\"" + l + "\"]");
+      if (hb && hb !== x) { hb.click(); return; }
+      var root = document.documentElement;
+      root.lang = l; root.dir = (l === "ar") ? "rtl" : "ltr";
+      [].slice.call(document.querySelectorAll("[data-ar]")).forEach(function(el){
+        var v = el.getAttribute("data-" + l); if (v !== null) el.textContent = v;
+      });
+      [].slice.call(document.querySelectorAll("[data-lang]")).forEach(function(bb){
+        bb.setAttribute("aria-pressed", String(bb.getAttribute("data-lang") === l));
+      });
+      try { localStorage.setItem("ac-lang", l); } catch (err) {}
+    });
   });
-  apply(location.hash.indexOf("en")>=0 ? "en" : "ar");
 })();</script>
-<script id="mnav-hash">(function(){var h=location.hash;if(!h)return;document.querySelectorAll(\'a[href*=".html"]\').forEach(function(a){var u=a.getAttribute("href").split("#")[0];a.setAttribute("href",u+h);});})();</script>'''
+'''
 
 
 def links(cfg, cur):

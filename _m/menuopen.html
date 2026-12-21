@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>m</title><style>html,body{margin:0;background:#fff}iframe{border:0;width:390px;height:860px;display:block}</style></head><body>
+<iframe id="f"></iframe>
+<script>
+var q=location.search.slice(1).split('&'), p=q[0]||'cartpulse/home.html', l=(q[1]||'lang=en').split('=')[1];
+var f=document.getElementById('f');
+try{localStorage.setItem('ac-lang',l);}catch(e){}
+f.src='/templates/'+p;
+f.onload=function(){setTimeout(function(){var d=f.contentDocument;var b=d.querySelector('.mbtn');if(b)b.click();var pn=d.querySelector('.mpanel');if(pn)pn.setAttribute('data-open','1');},400);};
+</script></body></html>

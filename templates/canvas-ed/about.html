@@ -153,9 +153,7 @@
   --pg-display:var(--family-serif); --pg-ui:var(--family-ui); --pg-weight:400;
   --pg-radius:12px; --pg-radius-btn:999px;
   --pg-bar:#231F3D; --pg-barline:#231F3D; --pg-bartext:#FFFDF7;
-}</style>
-<style id="pgskin">
-  body{padding-bottom:64px}
+}
   .pg-sheet{max-width:1180px;margin:0 auto;padding:56px 48px 110px;font-family:var(--pg-ui)}
   .pg-kicker{font-family:var(--pg-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-accent);font-weight:600;margin:0}
   .pg-h1{font-family:var(--pg-display);font-weight:var(--pg-weight,400);font-size:clamp(38px,5.4vw,68px);line-height:1.1;margin:14px 0 0;color:var(--pg-ink)}
@@ -237,34 +235,53 @@
     .pg-cols{grid-template-columns:1fr}
   }
 </style>
-<style id="mnav-css">
-  .pg-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;flex-wrap:wrap;justify-content:center;
-    gap:4px;padding:9px 12px;background:#231F3D;border-top:1px solid #231F3D}
-  .pg-bar a{font-family:var(--ui, system-ui);font-weight:600;font-size:12px;color:#FFF;text-decoration:none;
-    padding:8px 13px;border:1px solid transparent;border-radius:999px;line-height:1.4}
-  .pg-bar a:hover,.pg-bar a[aria-current]{border-color:#403490;color:#403490}
+<style id="foot-fix">html{height:100%}body{min-height:100vh;display:flex;flex-direction:column}body>main{flex:1 0 auto}body>footer.foot{margin-top:auto}</style><script id="lang-boot">(function(){var m=location.search.match(/[?&]lang=(ar|en)/i),h=(location.hash||"").replace("#","").toLowerCase(),v=null;if(m)v=m[1].toLowerCase();else if(h==="ar"||h==="en")v=h;if(!v){try{v=localStorage.getItem("ac-lang")}catch(e){}}if(v!=="ar"&&v!=="en")v="ar";var r=document.documentElement;r.lang=v;r.dir=v==="ar"?"rtl":"ltr";})();</script><style id="mnav-css">
   .mnav{display:none}
-  @media (max-width:1100px){
-    body{padding-top:58px !important;padding-bottom:132px !important}
+  @media (max-width:759px){
+    html,body{overflow-x:hidden}
+    body{padding-top:60px !important;padding-bottom:0 !important}
+    body > header, body > .page > header{display:none !important}
     .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;top:0;
-      inset-inline:0;z-index:90;padding:11px 16px;background:#FFFDF7;border-bottom:1px solid #E4DEDB;
+      inset-inline:0;z-index:90;padding:9px 14px;background:#FFFDF7;border-bottom:1px solid #E4DEDB;
       font-family:var(--ui, system-ui);box-sizing:border-box}
     .mnav .mbrand{font-family:var(--serif, var(--ui, system-ui));font-weight:600;font-size:15px;
-      color:#231F3D;text-decoration:none;letter-spacing:.02em}
-    .mnav .mbtn{font-family:var(--ui, system-ui);font-weight:600;font-size:12px;color:#231F3D;background:#E7DEF8;
-      border:1px solid #E4DEDB;border-radius:999px;padding:8px 14px;cursor:pointer}
-    .mnav .mpanel{display:none;position:fixed;top:57px;inset-inline:0;z-index:89;background:#FFFDF7;
-      border-bottom:1px solid #E4DEDB;padding:8px 10px 12px;box-shadow:0 14px 28px rgba(0,0,0,.12)}
-    .mnav .mpanel[data-open="1"]{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-    .mnav .mpanel a{font-family:var(--ui, system-ui);font-weight:600;font-size:13px;color:#231F3D;
-      text-decoration:none;padding:11px 12px;border:1px solid #E4DEDB;border-radius:10px;background:#FFFDF7;
-      text-align:start}
-    .mnav .mpanel a[aria-current]{border-color:#403490;color:#403490}
-    .pg-bar{padding:7px 8px}
-    .pg-bar a{font-size:11px;padding:6px 9px}
-    html,body{overflow-x:hidden}
+      color:#231F3D;text-decoration:none;letter-spacing:.02em;line-height:1.2;max-width:38%;
+      overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .mnav .mact{display:flex;align-items:center;gap:7px}
+    .mnav .mlang{display:flex;align-items:center;border:1px solid #E4DEDB;border-radius:999px;overflow:hidden}
+    .mnav .mlang button{font-family:var(--ui, system-ui);font-weight:600;font-size:11px;line-height:1;
+      padding:8px 8px;border:0;background:transparent;color:#231F3D;cursor:pointer}
+    .mnav .mlang button[aria-pressed="true"]{background:#E7DEF8;color:#403490}
+    .mnav .mcart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+      border:1px solid #E4DEDB;border-radius:999px;background:#FFFDF7;color:#231F3D;text-decoration:none}
+    .mnav .mcart svg{width:17px;height:17px;display:block}
+    .mnav .mcount{position:absolute;top:-5px;inset-inline-end:-5px;min-width:17px;height:17px;padding:0 4px;
+      border-radius:999px;background:#403490;color:#FFFDF7;font-family:var(--ui, system-ui);
+      font-weight:600;font-size:10px;line-height:17px;text-align:center}
+    .mnav .mbtn{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui, system-ui);font-weight:600;
+      font-size:12px;color:#231F3D;background:#E7DEF8;border:1px solid #E4DEDB;border-radius:999px;
+      padding:8px 12px;cursor:pointer}
+    .mnav .mbtn svg{width:12px;height:12px;display:block}
+    .mnav .mpanel{display:none;position:fixed;top:52px;inset-inline:0;bottom:0;z-index:89;background:#FFFDF7;
+      border-top:1px solid #E4DEDB;padding:6px 14px 28px;overflow:auto;box-sizing:border-box}
+    .mnav .mpanel[data-open="1"]{display:block}
+    .mnav .mpanel a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 4px;
+      border-bottom:1px solid #E4DEDB;font-family:var(--ui, system-ui);font-weight:600;font-size:14px;
+      color:#231F3D;text-decoration:none}
+    .mnav .mpanel a:last-child{border-bottom:0}
+    .mnav .mpanel a[aria-current]{color:#403490}
+    .mnav .mpanel a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:#403490;display:inline-block;flex:0 0 auto}
   }
-</style></head><body>
+  @media (min-width:760px) and (max-width:1100px){
+    body > header .nav-in, body > .page > header .nav-in{padding-inline:24px !important;gap:14px !important}
+    body > header .logo, body > .page > header .logo, body > header .wordmark, body > .page > header .wordmark{
+      font-size:26px !important;line-height:1.1 !important;white-space:nowrap}
+    body > header .links, body > .page > header .links, body > .page > header .nav{
+      gap:14px !important;font-size:13px !important;flex-wrap:nowrap}
+    body > header .pill, body > .page > header .pill{height:36px !important;padding-inline:12px !important;font-size:12px !important}
+    body > header .lang button, body > .page > header .lang button{font-size:11px !important;padding-inline:6px !important}
+  }
+</style><style id="tab-fix">@media (min-width:760px) and (max-width:1100px){body>header,body>.page>header,header.mast,.mast{flex-wrap:wrap !important;row-gap:10px !important;max-width:100% !important}body>header>div,body>.page>header>div,header.mast>div,.mast>div{flex-wrap:wrap !important;row-gap:8px !important;gap:12px !important;max-width:100% !important}body>header a,body>.page>header a,header.mast a,.mast a{font-size:13px !important}body>header .lang button,body>.page>header .lang button,header.mast .lang button,.mast .lang button{font-size:11px !important;padding-inline:6px !important}body>header .btn,body>.page>header .btn,header.mast .btn,.mast .btn,body>header .pill,body>.page>header .pill,header.mast .pill,.mast .pill{font-size:12px !important;padding-inline:12px !important;height:36px !important}body>header nav,body>.page>header nav,header.mast nav,.mast nav{flex-wrap:wrap !important;gap:12px !important}}</style><style id="price-ltr">.price,.amt,.money,.line .amt,.sum .row span,.wallet span,.qty span,.card .price,.sh-price,.sh-total,.sh-line .amt{direction:ltr;unicode-bidi:isolate;white-space:nowrap}</style></head><body>
 <header class="mast">
     <a class="brand" href="index.html">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.6C10.4 3.2 8.3 2.6 5.2 2.6H2.4v15.1h3.2c2.6 0 4.6.5 6.4 1.9 1.8-1.4 3.8-1.9 6.4-1.9h3.2V2.6h-2.8c-3.1 0-5.2.6-6.8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 4.6v15" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -316,51 +333,84 @@
   </footer>
 
 </div>
-<script>
+
+<script src="shop.js"></script>
+
+<nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="كانفس إد" data-en="Canvas Ed">كانفس إد</span></a><div class="mact"><div class="lang mlang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="ar" aria-pressed="true">عربي</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="mcart" href="cart.html" aria-label="السلة / Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="mcount" hidden></span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-ar="القائمة" data-en="Menu">القائمة</span></button></div><div class="mpanel" id="mpanel" data-open="0"><a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="catalog.html"><span data-ar="الدورات" data-en="Courses">الدورات</span></a><a href="details.html"><span data-ar="الدورة" data-en="Course">الدورة</span></a><a href="about.html" aria-current="page"><span data-ar="طريقتنا" data-en="Our approach">طريقتنا</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
+<script id="mnav-js">(function(){
+  var n=document.querySelector(".mnav"), b=n&&n.querySelector(".mbtn"), p=n&&n.querySelector(".mpanel");
+  if(!n) return;
+  function set(open){ if(!b||!p) return; p.setAttribute("data-open", open?"1":"0"); b.setAttribute("aria-expanded", open?"true":"false"); }
+  if(b&&p){
+    b.addEventListener("click", function(){ set(p.getAttribute("data-open")!=="1"); });
+    p.addEventListener("click", function(e){
+      var a=e.target.closest&&e.target.closest("a"); if(!a) return;
+      if(a.getAttribute("aria-current")==="page"){ e.preventDefault(); }
+      set(false);
+    });
+    document.addEventListener("keydown", function(e){ if(e.key==="Escape") set(false); });
+  }
+  [].slice.call(n.querySelectorAll(".mlang button")).forEach(function(x){
+    x.addEventListener("click", function(e){
+      e.preventDefault();
+      var l = x.getAttribute("data-lang");
+      var hb = document.querySelector("header .lang button[data-lang="" + l + ""]") ||
+               document.querySelector(".lang button[data-lang="" + l + ""]");
+      if (hb && hb !== x) { hb.click(); return; }
+      var root = document.documentElement;
+      root.lang = l; root.dir = (l === "ar") ? "rtl" : "ltr";
+      [].slice.call(document.querySelectorAll("[data-ar]")).forEach(function(el){
+        var v = el.getAttribute("data-" + l); if (v !== null) el.textContent = v;
+      });
+      [].slice.call(document.querySelectorAll("[data-lang]")).forEach(function(bb){
+        bb.setAttribute("aria-pressed", String(bb.getAttribute("data-lang") === l));
+      });
+      try { localStorage.setItem("ac-lang", l); } catch (err) {}
+    });
+  });
+})();</script>
+
+<script src="shop.js"></script>
+<script id="lang-switch">
 (function(){
-  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
-  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var KEY = 'ac-lang';
   var root = document.documentElement;
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('[data-lang]'));
+  var links = [].slice.call(document.querySelectorAll('a[href]'));
+  function original(a){
+    if (!a.hasAttribute('data-href0')) a.setAttribute('data-href0', a.getAttribute('href'));
+    return a.getAttribute('data-href0');
+  }
+  function stamp(href, lang){
+    var parts = href.split('#'), hash = parts.length > 1 ? '#' + parts.slice(1).join('#') : '';
+    var path = parts[0].split('?'), qs = (path[1] || '').split('&').filter(function(kv){
+      return kv && !/^lang=/i.test(kv);
+    });
+    qs.push('lang=' + lang);
+    return path[0] + '?' + qs.join('&') + hash;
+  }
   function set(lang){
     root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
     buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
-    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+    var t = root.getAttribute('data-title-' + lang); if (t) document.title = t;
+    links.forEach(function(a){
+      var h = original(a);
+      if (!h || /^(https?:|mailto:|tel:|javascript:|data:|#)/i.test(h)) return;
+      if (!/\.html(\?|#|$)/i.test(h)) return;
+      a.setAttribute('href', stamp(h, lang));
+    });
   }
-  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
-  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var l = b.getAttribute('data-lang');
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+      set(l);
+    });
+  });
+  set(root.lang === 'en' ? 'en' : 'ar');
 })();
 </script>
-<script>(function(){
-  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
-  if(!b||!p) return;
-  b.addEventListener('click', function(){
-    var open = p.getAttribute('data-open')==='1';
-    p.setAttribute('data-open', open?'0':'1');
-    b.setAttribute('aria-expanded', open?'false':'true');
-  });
-  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
-})();</script>
-<nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="كانفس إد" data-en="كانفس إد">كانفس إد</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button><div class="mpanel" id="mpanel" data-open="0"><a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="catalog.html"><span data-ar="الدورات" data-en="Courses">الدورات</span></a><a href="details.html"><span data-ar="الدورة" data-en="Course">الدورة</span></a><a href="about.html" aria-current="page"><span data-ar="طريقتنا" data-en="Our approach">طريقتنا</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
-<div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
-  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
-  <a href="catalog.html"><span data-ar="الدورات" data-en="Courses">الدورات</span></a>
-  <a href="details.html"><span data-ar="الدورة" data-en="Course">الدورة</span></a>
-  <a href="about.html" aria-current="page"><span data-ar="طريقتنا" data-en="Our approach">طريقتنا</span></a>
-  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
-  <a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a>
-  <a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a>
-</div>
-<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
-<script>(function(){
-  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
-  if(!b||!p) return;
-  b.addEventListener('click', function(){
-    var open = p.getAttribute('data-open')==='1';
-    p.setAttribute('data-open', open?'0':'1');
-    b.setAttribute('aria-expanded', open?'false':'true');
-  });
-  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
-})();</script>
 </body>
 </html>

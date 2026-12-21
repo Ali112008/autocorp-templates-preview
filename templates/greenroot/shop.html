@@ -141,9 +141,9 @@
   --pg-bar:#173D30; --pg-barline:#173D30; --pg-bartext:#FFFCF5;
 }</style>
 <style id="pages">
-  html{padding-bottom:58px}
-  body{padding-bottom:58px}
-  .foot{margin-bottom:58px;height:auto}
+  
+  
+  .foot{height:auto}
   .sheet{max-width:1180px;margin:0 auto;padding:56px 48px 120px}
   .kicker{font-family:var(--pg-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-accent);font-weight:600}
   .sheet h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(38px,5.6vw,72px);line-height:1.06;margin:14px 0 0;color:var(--pg-ink)}
@@ -212,9 +212,6 @@
   .ltr{direction:ltr;unicode-bidi:isolate}
   .status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--pg-ui);font-weight:600;font-size:13px;color:var(--pg-ink);border:1px solid var(--pg-line);border-radius:999px;padding:8px 14px;background:var(--pg-soft)}
   .status i{width:9px;height:9px;border-radius:50%;background:var(--pg-accent);display:inline-block}
-  .pagebar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;justify-content:center;gap:4px;padding:9px 12px;background:var(--pg-bar);border-top:1px solid var(--pg-barline)}
-  .pagebar a{font-family:var(--pg-ui);font-weight:600;font-size:12px;color:var(--pg-bartext);text-decoration:none;padding:8px 13px;border:1px solid transparent;border-radius:999px}
-  .pagebar a:hover,.pagebar a[aria-current]{border-color:var(--pg-accent);color:var(--pg-accent)}
   @media (max-width:820px){
     .sheet{padding:32px 18px 110px}
     .cards{grid-template-columns:1fr;gap:20px}
@@ -224,34 +221,109 @@
     .cols{grid-template-columns:1fr}
   }
 </style>
-<style id="latin-digits">html[dir="rtl"] body,html[dir="rtl"] body *{font-feature-settings:"locl" 0;}.price,.amt,.step-k,.steps a,.steps span,.qty span,.wallet span,.sum .row span,.facts li span,.line .amt{white-space:nowrap;}</style><style id="mnav-css">
-  .pg-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;flex-wrap:wrap;justify-content:center;
-    gap:4px;padding:9px 12px;background:#173D30;border-top:1px solid #173D30}
-  .pg-bar a{font-family:var(--ui, system-ui);font-weight:600;font-size:12px;color:#FFF;text-decoration:none;
-    padding:8px 13px;border:1px solid transparent;border-radius:999px;line-height:1.4}
-  .pg-bar a:hover,.pg-bar a[aria-current]{border-color:#173D30;color:#173D30}
+<style id="latin-digits">html[dir="rtl"] body,html[dir="rtl"] body *{font-feature-settings:"locl" 0;}.price,.amt,.step-k,.steps a,.steps span,.qty span,.wallet span,.sum .row span,.facts li span,.line .amt{white-space:nowrap;}</style><style id="shop-css">
+  #sh-root{max-width:1180px;margin:0 auto;padding:34px 48px 120px;font-family:var(--pg-ui, system-ui);color:var(--pg-ink)}
+  #sh-root .sh-k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-accent);font-weight:600;margin:0}
+  #sh-root h1{font-family:var(--pg-display, var(--pg-ui));font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1.1;margin:10px 0 0}
+  #sh-root .sh-sub{margin:10px 0 0;font-size:16px;line-height:1.7;color:var(--pg-muted)}
+  #sh-root .sh-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:start;margin-top:28px}
+  #sh-root .sh-panel{background:var(--pg-card);border:1px solid var(--pg-line);border-radius:var(--pg-radius);padding:6px 22px}
+  #sh-root .sh-row{display:grid;grid-template-columns:88px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--pg-line)}
+  #sh-root .sh-row:last-child{border-bottom:0}
+  #sh-root .sh-thumb{width:88px;height:66px;border-radius:calc(var(--pg-radius) - 2px);overflow:hidden;background:var(--pg-soft);
+    display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--pg-muted)}
+  #sh-root .sh-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  #sh-root h3{font-family:var(--pg-display, var(--pg-ui));font-weight:400;font-size:19px;line-height:1.25;margin:0}
+  #sh-root .sh-note{margin:4px 0 0;font-size:13px;color:var(--pg-muted)}
+  #sh-root .sh-qty{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-weight:600;font-size:14px}
+  #sh-root .sh-qty button{width:28px;height:28px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);
+    background:var(--pg-soft);color:var(--pg-ink);font-size:15px;cursor:pointer}
+  #sh-root .sh-amt{font-weight:600;font-size:15px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+  #sh-root .sh-sum h2{font-family:var(--pg-display, var(--pg-ui));font-weight:400;font-size:24px;margin:14px 0 4px}
+  #sh-root .sh-line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;color:var(--pg-muted);border-bottom:1px solid var(--pg-line)}
+  #sh-root .sh-line.sh-total{font-weight:600;font-size:16px;color:var(--pg-ink);border-bottom:0;padding-top:12px}
+  #sh-root .sh-btn{display:block;width:100%;text-align:center;margin-top:14px;background:var(--pg-accent);color:var(--pg-on-accent);
+    font-family:var(--pg-ui);font-weight:600;font-size:15px;padding:14px 20px;border:0;border-radius:var(--pg-radius-btn);cursor:pointer;text-decoration:none}
+  #sh-root .sh-btn[disabled]{opacity:.45;cursor:not-allowed}
+  #sh-root .sh-demo{margin-top:18px;font-size:12px;line-height:1.7;color:var(--pg-muted);border-top:1px solid var(--pg-line);padding-top:12px}
+  #sh-root .sh-empty{text-align:center;padding:40px 10px}
+  #sh-root .sh-empty h2{font-family:var(--pg-display, var(--pg-ui));font-weight:400;font-size:26px;margin:0 0 8px}
+  #sh-root .sh-empty p{margin:0 0 18px;color:var(--pg-muted)}
+  #sh-root .sh-empty a{display:inline-block;background:var(--pg-accent);color:var(--pg-on-accent);font-weight:600;
+    padding:12px 22px;border-radius:var(--pg-radius-btn);text-decoration:none}
+  #sh-root .sh-field{display:block;margin-top:14px}
+  #sh-root .sh-field span{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  #sh-root .sh-field input{width:100%;box-sizing:border-box;padding:12px 14px;font-family:var(--pg-ui);font-size:15px;
+    color:var(--pg-ink);background:var(--pg-bg);border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn)}
+  #sh-root .sh-methods{display:grid;gap:8px;margin-top:10px}
+  #sh-root .sh-method{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;
+    border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-card);font-size:14px;cursor:pointer}
+  #sh-root .sh-method:has(input:checked){border-color:var(--pg-accent);color:var(--pg-accent)}
+  #sh-root .sh-formnote{margin:12px 0 0;font-size:13px;color:var(--pg-muted);min-height:20px}
+  #sh-root .sh-h2{font-family:var(--pg-display, var(--pg-ui));font-weight:400;font-size:22px;margin:16px 0 0}
+  #sh-root .sh-receipt{max-width:640px;margin:0 auto;background:var(--pg-card);border:1px solid var(--pg-line);
+    border-radius:var(--pg-radius);padding:26px 28px}
+  #sh-root .sh-receipt h1{font-size:clamp(26px,3.4vw,38px);margin:0}
+  #sh-root .sh-no{font-family:var(--pg-ui);font-weight:600;font-size:14px;color:var(--pg-accent);margin:6px 0 16px;direction:ltr;unicode-bidi:isolate}
+  #sh-root .sh-meta{margin:14px 0 0;font-size:13px;line-height:1.8;color:var(--pg-muted)}
+  .sh-card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .sh-card-actions button{font-family:var(--pg-ui);font-weight:600;font-size:13px;padding:10px 16px;cursor:pointer;
+    border-radius:var(--pg-radius-btn);border:1px solid var(--pg-accent)}
+  .sh-card-actions .sh-add{background:transparent;color:var(--pg-accent)}
+  .sh-card-actions .sh-buy{background:var(--pg-accent);color:var(--pg-on-accent)}
+  @media (max-width:759px){
+    #sh-root{padding:22px 18px 110px}
+    #sh-root .sh-grid{grid-template-columns:1fr;gap:18px}
+    #sh-root .sh-row{grid-template-columns:64px 1fr auto;gap:12px}
+    #sh-root .sh-thumb{width:64px;height:58px}
+  }
+</style><style id="foot-fix">html{height:100%}body{min-height:100vh;display:flex;flex-direction:column}body>main{flex:1 0 auto}body>footer.foot{margin-top:auto}</style><script id="lang-boot">(function(){var m=location.search.match(/[?&]lang=(ar|en)/i),h=(location.hash||"").replace("#","").toLowerCase(),v=null;if(m)v=m[1].toLowerCase();else if(h==="ar"||h==="en")v=h;if(!v){try{v=localStorage.getItem("ac-lang")}catch(e){}}if(v!=="ar"&&v!=="en")v="ar";var r=document.documentElement;r.lang=v;r.dir=v==="ar"?"rtl":"ltr";})();</script><style id="mnav-css">
   .mnav{display:none}
-  @media (max-width:1100px){
-    body{padding-top:58px !important;padding-bottom:132px !important}
+  @media (max-width:759px){
+    html,body{overflow-x:hidden}
+    body{padding-top:60px !important;padding-bottom:0 !important}
+    body > header, body > .page > header{display:none !important}
     .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;top:0;
-      inset-inline:0;z-index:90;padding:11px 16px;background:#FFFDF7;border-bottom:1px solid #DCD8C6;
+      inset-inline:0;z-index:90;padding:9px 14px;background:#FFFDF7;border-bottom:1px solid #DCD8C6;
       font-family:var(--ui, system-ui);box-sizing:border-box}
     .mnav .mbrand{font-family:var(--serif, var(--ui, system-ui));font-weight:600;font-size:15px;
-      color:#173D30;text-decoration:none;letter-spacing:.02em}
-    .mnav .mbtn{font-family:var(--ui, system-ui);font-weight:600;font-size:12px;color:#173D30;background:#DFE9D7;
-      border:1px solid #DCD8C6;border-radius:999px;padding:8px 14px;cursor:pointer}
-    .mnav .mpanel{display:none;position:fixed;top:57px;inset-inline:0;z-index:89;background:#FFFDF7;
-      border-bottom:1px solid #DCD8C6;padding:8px 10px 12px;box-shadow:0 14px 28px rgba(0,0,0,.12)}
-    .mnav .mpanel[data-open="1"]{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-    .mnav .mpanel a{font-family:var(--ui, system-ui);font-weight:600;font-size:13px;color:#173D30;
-      text-decoration:none;padding:11px 12px;border:1px solid #DCD8C6;border-radius:10px;background:#FFFDF7;
-      text-align:start}
-    .mnav .mpanel a[aria-current]{border-color:#173D30;color:#173D30}
-    .pg-bar{padding:7px 8px}
-    .pg-bar a{font-size:11px;padding:6px 9px}
-    html,body{overflow-x:hidden}
+      color:#173D30;text-decoration:none;letter-spacing:.02em;line-height:1.2;max-width:38%;
+      overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .mnav .mact{display:flex;align-items:center;gap:7px}
+    .mnav .mlang{display:flex;align-items:center;border:1px solid #DCD8C6;border-radius:999px;overflow:hidden}
+    .mnav .mlang button{font-family:var(--ui, system-ui);font-weight:600;font-size:11px;line-height:1;
+      padding:8px 8px;border:0;background:transparent;color:#173D30;cursor:pointer}
+    .mnav .mlang button[aria-pressed="true"]{background:#DFE9D7;color:#173D30}
+    .mnav .mcart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+      border:1px solid #DCD8C6;border-radius:999px;background:#FFFDF7;color:#173D30;text-decoration:none}
+    .mnav .mcart svg{width:17px;height:17px;display:block}
+    .mnav .mcount{position:absolute;top:-5px;inset-inline-end:-5px;min-width:17px;height:17px;padding:0 4px;
+      border-radius:999px;background:#173D30;color:#FFFCF5;font-family:var(--ui, system-ui);
+      font-weight:600;font-size:10px;line-height:17px;text-align:center}
+    .mnav .mbtn{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui, system-ui);font-weight:600;
+      font-size:12px;color:#173D30;background:#DFE9D7;border:1px solid #DCD8C6;border-radius:999px;
+      padding:8px 12px;cursor:pointer}
+    .mnav .mbtn svg{width:12px;height:12px;display:block}
+    .mnav .mpanel{display:none;position:fixed;top:52px;inset-inline:0;bottom:0;z-index:89;background:#FFFDF7;
+      border-top:1px solid #DCD8C6;padding:6px 14px 28px;overflow:auto;box-sizing:border-box}
+    .mnav .mpanel[data-open="1"]{display:block}
+    .mnav .mpanel a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 4px;
+      border-bottom:1px solid #DCD8C6;font-family:var(--ui, system-ui);font-weight:600;font-size:14px;
+      color:#173D30;text-decoration:none}
+    .mnav .mpanel a:last-child{border-bottom:0}
+    .mnav .mpanel a[aria-current]{color:#173D30}
+    .mnav .mpanel a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:#173D30;display:inline-block;flex:0 0 auto}
   }
-</style></head><body>
+  @media (min-width:760px) and (max-width:1100px){
+    body > header .nav-in, body > .page > header .nav-in{padding-inline:24px !important;gap:14px !important}
+    body > header .logo, body > .page > header .logo, body > header .wordmark, body > .page > header .wordmark{
+      font-size:26px !important;line-height:1.1 !important;white-space:nowrap}
+    body > header .links, body > .page > header .links, body > .page > header .nav{
+      gap:14px !important;font-size:13px !important;flex-wrap:nowrap}
+    body > header .pill, body > .page > header .pill{height:36px !important;padding-inline:12px !important;font-size:12px !important}
+    body > header .lang button, body > .page > header .lang button{font-size:11px !important;padding-inline:6px !important}
+  }
+</style><style id="tab-fix">@media (min-width:760px) and (max-width:1100px){body>header,body>.page>header,header.mast,.mast{flex-wrap:wrap !important;row-gap:10px !important;max-width:100% !important}body>header>div,body>.page>header>div,header.mast>div,.mast>div{flex-wrap:wrap !important;row-gap:8px !important;gap:12px !important;max-width:100% !important}body>header a,body>.page>header a,header.mast a,.mast a{font-size:13px !important}body>header .lang button,body>.page>header .lang button,header.mast .lang button,.mast .lang button{font-size:11px !important;padding-inline:6px !important}body>header .btn,body>.page>header .btn,header.mast .btn,.mast .btn,body>header .pill,body>.page>header .pill,header.mast .pill,.mast .pill{font-size:12px !important;padding-inline:12px !important;height:36px !important}body>header nav,body>.page>header nav,header.mast nav,.mast nav{flex-wrap:wrap !important;gap:12px !important}}</style><style id="price-ltr">.price,.amt,.money,.line .amt,.sum .row span,.wallet span,.qty span,.card .price,.sh-price,.sh-total,.sh-line .amt{direction:ltr;unicode-bidi:isolate;white-space:nowrap}</style></head><body>
 <header class="nav"><div class="nav-in">
     <div class="logo"><span data-ar="جرينروت" data-en="Greenroot">جرينروت</span></div>
     <nav class="links">
@@ -278,49 +350,39 @@
     <article class="card">
       <div class="ph"><img src="img/harvest-box.jpg" alt="A wooden box packed with the week harvest"></div>
       <div class="body">
-        <div class="row"><h2><span data-ar="صندوق المحصول" data-en="The Harvest Box">صندوق المحصول</span></h2><span class="price"><span data-ar="165 ج.م" data-en="EGP 165">165 ج.م</span></span></div>
+        <div class="row"><h2><span data-ar="صندوق المحصول" data-en="The Harvest Box">صندوق المحصول</span></h2><span class="price"><span data-ar="165 EGP" data-en="165 EGP">165 EGP</span></span></div>
         <p><span data-ar="من 7 إلى 9 أصناف موسمية، تكفي أسرة من 3 إلى 4 أفراد." data-en="Seven to nine seasonal kinds, enough for a household of three or four.">من 7 إلى 9 أصناف موسمية، تكفي أسرة من 3 إلى 4 أفراد.</span></p>
-        <a class="go" href="box.html"><span data-ar="عرض التفاصيل ←" data-en="See details →">عرض التفاصيل ←</span></a>
-      </div>
+        <a class="go" href="box.html?p=harvest"><span data-ar="عرض التفاصيل ←" data-en="See details →">عرض التفاصيل ←</span></a>
+      <div class="sh-card-actions"><button type="button" class="sh-add" data-id="harvest" data-price="165" data-img="img/harvest-box.jpg" data-nar="صندوق المحصول" data-nen="The Harvest Box" data-note-ar="من 7 إلى 9 أصناف موسمية" data-note-en="7 to 9 seasonal items"><span data-ar="أضف إلى السلة" data-en="Add to cart">أضف إلى السلة</span></button><button type="button" class="sh-buy" data-id="harvest" data-price="165" data-img="img/harvest-box.jpg" data-nar="صندوق المحصول" data-nen="The Harvest Box" data-note-ar="من 7 إلى 9 أصناف موسمية" data-note-en="7 to 9 seasonal items"><span data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</span></button></div></div>
     </article>
     <article class="card">
       <div class="ph"><img src="img/rainbow-carrots.jpg" alt="Rainbow carrots with their tops on"></div>
       <div class="body">
-        <div class="row"><h2><span data-ar="جزر بألوان قوس قزح" data-en="Rainbow carrots">جزر بألوان قوس قزح</span></h2><span class="price"><span data-ar="35 ج.م" data-en="EGP 35">35 ج.م</span></span></div>
+        <div class="row"><h2><span data-ar="جزر بألوان قوس قزح" data-en="Rainbow carrots">جزر بألوان قوس قزح</span></h2><span class="price"><span data-ar="35 EGP" data-en="35 EGP">35 EGP</span></span></div>
         <p><span data-ar="حلو المذاق، مقرمش، وبرائحة الأرض." data-en="Sweet, crisp, and still smelling of soil.">حلو المذاق، مقرمش، وبرائحة الأرض.</span></p>
-        <a class="go" href="box.html"><span data-ar="عرض التفاصيل ←" data-en="See details →">عرض التفاصيل ←</span></a>
-      </div>
+        <a class="go" href="box.html?p=carrots"><span data-ar="عرض التفاصيل ←" data-en="See details →">عرض التفاصيل ←</span></a>
+      <div class="sh-card-actions"><button type="button" class="sh-add" data-id="carrots" data-price="35" data-img="img/rainbow-carrots.jpg" data-nar="جزر بألوان قوس قزح" data-nen="Rainbow carrots" data-note-ar="حلو المذاق ومقرمش" data-note-en="Sweet and crisp"><span data-ar="أضف إلى السلة" data-en="Add to cart">أضف إلى السلة</span></button><button type="button" class="sh-buy" data-id="carrots" data-price="35" data-img="img/rainbow-carrots.jpg" data-nar="جزر بألوان قوس قزح" data-nen="Rainbow carrots" data-note-ar="حلو المذاق ومقرمش" data-note-en="Sweet and crisp"><span data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</span></button></div></div>
     </article>
     <article class="card">
       <div class="ph"><img src="img/garden-greens.jpg" alt="A bundle of garden greens"></div>
       <div class="body">
-        <div class="row"><h2><span data-ar="خضرة البستان" data-en="Garden greens">خضرة البستان</span></h2><span class="price"><span data-ar="30 ج.م" data-en="EGP 30">30 ج.م</span></span></div>
+        <div class="row"><h2><span data-ar="خضرة البستان" data-en="Garden greens">خضرة البستان</span></h2><span class="price"><span data-ar="30 EGP" data-en="30 EGP">30 EGP</span></span></div>
         <p><span data-ar="أوراق طرية تُقطف باكرًا قبل أن ترتفع الشمس." data-en="Tender leaves picked early, before the sun climbs.">أوراق طرية تُقطف باكرًا قبل أن ترتفع الشمس.</span></p>
-        <a class="go" href="box.html"><span data-ar="عرض التفاصيل ←" data-en="See details →">عرض التفاصيل ←</span></a>
-      </div>
+        <a class="go" href="box.html?p=greens"><span data-ar="عرض التفاصيل ←" data-en="See details →">عرض التفاصيل ←</span></a>
+      <div class="sh-card-actions"><button type="button" class="sh-add" data-id="greens" data-price="30" data-img="img/garden-greens.jpg" data-nar="خضرة البستان" data-nen="Garden greens" data-note-ar="تُقطف باكرًا" data-note-en="Picked early"><span data-ar="أضف إلى السلة" data-en="Add to cart">أضف إلى السلة</span></button><button type="button" class="sh-buy" data-id="greens" data-price="30" data-img="img/garden-greens.jpg" data-nar="خضرة البستان" data-nen="Garden greens" data-note-ar="تُقطف باكرًا" data-note-en="Picked early"><span data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</span></button></div></div>
     </article>
     <article class="card">
       <div class="ph"><img src="img/harvest-basket.jpg" alt="A basket of mixed harvest"></div>
       <div class="body">
-        <div class="row"><h2><span data-ar="سلة الحصاد" data-en="Harvest basket">سلة الحصاد</span></h2><span class="price"><span data-ar="95 ج.م" data-en="EGP 95">95 ج.م</span></span></div>
+        <div class="row"><h2><span data-ar="سلة الحصاد" data-en="Harvest basket">سلة الحصاد</span></h2><span class="price"><span data-ar="95 EGP" data-en="95 EGP">95 EGP</span></span></div>
         <p><span data-ar="تشكيلة أصغر، 5 أصناف، تناسب أسبوعًا خفيفًا." data-en="A smaller mix, five kinds, good for a light week.">تشكيلة أصغر، 5 أصناف، تناسب أسبوعًا خفيفًا.</span></p>
-        <a class="go" href="box.html"><span data-ar="عرض التفاصيل ←" data-en="See details →">عرض التفاصيل ←</span></a>
-      </div>
+        <a class="go" href="box.html?p=basket"><span data-ar="عرض التفاصيل ←" data-en="See details →">عرض التفاصيل ←</span></a>
+      <div class="sh-card-actions"><button type="button" class="sh-add" data-id="basket" data-price="95" data-img="img/harvest-basket.jpg" data-nar="سلة الحصاد" data-nen="Harvest basket" data-note-ar="5 أصناف" data-note-en="5 items"><span data-ar="أضف إلى السلة" data-en="Add to cart">أضف إلى السلة</span></button><button type="button" class="sh-buy" data-id="basket" data-price="95" data-img="img/harvest-basket.jpg" data-nar="سلة الحصاد" data-nen="Harvest basket" data-note-ar="5 أصناف" data-note-en="5 items"><span data-ar="اشترِ الآن" data-en="Buy now">اشترِ الآن</span></button></div></div>
     </article>
   </div>
 </section>
 
 </main>
-<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
-  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
-  <a href="shop.html"><span data-ar="متجر المزرعة" data-en="Farm shop">متجر المزرعة</span></a>
-  <a href="box.html"><span data-ar="صندوق المحصول" data-en="Harvest box">صندوق المحصول</span></a>
-  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
-  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
-
-</div>
-<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
-
 <footer class="foot">
     <div class="mark"><span data-ar="جرينروت" data-en="Greenroot">جرينروت</span></div>
     <div class="mid"><span data-ar="مزروع بعناية / وادي هدسون، نيويورك" data-en="FARMED WITH CARE / HUDSON VALLEY, NEW YORK">مزروع بعناية / وادي هدسون، نيويورك</span></div>
@@ -328,60 +390,84 @@
   </footer>
 
 </div>
-<script>
+
+<script src="shop.js"></script>
+
+<nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="جرينروت" data-en="Greenroot">جرينروت</span></a><div class="mact"><div class="lang mlang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="ar" aria-pressed="true">عربي</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><a class="mcart" href="cart.html" aria-label="السلة / Cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="mcount" hidden></span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-ar="القائمة" data-en="Menu">القائمة</span></button></div><div class="mpanel" id="mpanel" data-open="0"><a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="shop.html" aria-current="page"><span data-ar="المتجر" data-en="Shop">المتجر</span></a><a href="box.html"><span data-ar="الصندوق" data-en="Box">الصندوق</span></a><a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
+<script id="mnav-js">(function(){
+  var n=document.querySelector(".mnav"), b=n&&n.querySelector(".mbtn"), p=n&&n.querySelector(".mpanel");
+  if(!n) return;
+  function set(open){ if(!b||!p) return; p.setAttribute("data-open", open?"1":"0"); b.setAttribute("aria-expanded", open?"true":"false"); }
+  if(b&&p){
+    b.addEventListener("click", function(){ set(p.getAttribute("data-open")!=="1"); });
+    p.addEventListener("click", function(e){
+      var a=e.target.closest&&e.target.closest("a"); if(!a) return;
+      if(a.getAttribute("aria-current")==="page"){ e.preventDefault(); }
+      set(false);
+    });
+    document.addEventListener("keydown", function(e){ if(e.key==="Escape") set(false); });
+  }
+  [].slice.call(n.querySelectorAll(".mlang button")).forEach(function(x){
+    x.addEventListener("click", function(e){
+      e.preventDefault();
+      var l = x.getAttribute("data-lang");
+      var hb = document.querySelector("header .lang button[data-lang="" + l + ""]") ||
+               document.querySelector(".lang button[data-lang="" + l + ""]");
+      if (hb && hb !== x) { hb.click(); return; }
+      var root = document.documentElement;
+      root.lang = l; root.dir = (l === "ar") ? "rtl" : "ltr";
+      [].slice.call(document.querySelectorAll("[data-ar]")).forEach(function(el){
+        var v = el.getAttribute("data-" + l); if (v !== null) el.textContent = v;
+      });
+      [].slice.call(document.querySelectorAll("[data-lang]")).forEach(function(bb){
+        bb.setAttribute("aria-pressed", String(bb.getAttribute("data-lang") === l));
+      });
+      try { localStorage.setItem("ac-lang", l); } catch (err) {}
+    });
+  });
+})();</script>
+
+<script src="shop.js"></script>
+<script id="lang-switch">
 (function(){
-  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
-  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var KEY = 'ac-lang';
   var root = document.documentElement;
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('[data-lang]'));
+  var links = [].slice.call(document.querySelectorAll('a[href]'));
+  function original(a){
+    if (!a.hasAttribute('data-href0')) a.setAttribute('data-href0', a.getAttribute('href'));
+    return a.getAttribute('data-href0');
+  }
+  function stamp(href, lang){
+    var parts = href.split('#'), hash = parts.length > 1 ? '#' + parts.slice(1).join('#') : '';
+    var path = parts[0].split('?'), qs = (path[1] || '').split('&').filter(function(kv){
+      return kv && !/^lang=/i.test(kv);
+    });
+    qs.push('lang=' + lang);
+    return path[0] + '?' + qs.join('&') + hash;
+  }
   function set(lang){
     root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
     nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
     buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
-    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+    var t = root.getAttribute('data-title-' + lang); if (t) document.title = t;
+    links.forEach(function(a){
+      var h = original(a);
+      if (!h || /^(https?:|mailto:|tel:|javascript:|data:|#)/i.test(h)) return;
+      if (!/\.html(\?|#|$)/i.test(h)) return;
+      a.setAttribute('href', stamp(h, lang));
+    });
   }
-  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
-  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var l = b.getAttribute('data-lang');
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+      set(l);
+    });
+  });
+  set(root.lang === 'en' ? 'en' : 'ar');
 })();
 </script>
-<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
-  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
-  <a href="shop.html"><span data-ar="متجر المزرعة" data-en="Farm shop">متجر المزرعة</span></a>
-  <a href="box.html"><span data-ar="صندوق المحصول" data-en="Harvest box">صندوق المحصول</span></a>
-  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
-  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
-
-</div>
-<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
-<script>(function(){
-  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
-  if(!b||!p) return;
-  b.addEventListener('click', function(){
-    var open = p.getAttribute('data-open')==='1';
-    p.setAttribute('data-open', open?'0':'1');
-    b.setAttribute('aria-expanded', open?'false':'true');
-  });
-  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
-})();</script>
-<nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="جرينروت" data-en="جرينروت">جرينروت</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button><div class="mpanel" id="mpanel" data-open="0"><a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="shop.html" aria-current="page"><span data-ar="المتجر" data-en="Shop">المتجر</span></a><a href="box.html"><span data-ar="الصندوق" data-en="Box">الصندوق</span></a><a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
-<div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
-  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
-  <a href="shop.html" aria-current="page"><span data-ar="المتجر" data-en="Shop">المتجر</span></a>
-  <a href="box.html"><span data-ar="الصندوق" data-en="Box">الصندوق</span></a>
-  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
-  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
-  <a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a>
-  <a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a>
-</div>
-<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
-<script>(function(){
-  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
-  if(!b||!p) return;
-  b.addEventListener('click', function(){
-    var open = p.getAttribute('data-open')==='1';
-    p.setAttribute('data-open', open?'0':'1');
-    b.setAttribute('aria-expanded', open?'false':'true');
-  });
-  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
-})();</script>
 </body>
 </html>

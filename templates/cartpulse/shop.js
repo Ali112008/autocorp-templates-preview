@@ -209,9 +209,9 @@
       if (ms && mt) ms.textContent = mt;
     }
     var price = wrap.querySelector('.price span');
-    if (price) price.textContent = 'EGP ' + pr.price;
+    if (price) price.textContent = pr.price + ' EGP';
     var barPrice = document.querySelector('.shbuy .shbuy-price');
-    if (barPrice) barPrice.textContent = 'EGP ' + pr.price;
+    if (barPrice) barPrice.textContent = pr.price + ' EGP';
     var btns = wrap.querySelectorAll('.js-add,.js-buy');
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute('data-id', pr.id);

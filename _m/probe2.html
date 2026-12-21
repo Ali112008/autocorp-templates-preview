@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>run</title><style>html,body{margin:0}iframe{width:390px;height:844px;border:0;position:absolute;left:0;top:0}</style></head><body>
+<script>
+var pages=['home.html','aisles.html','product.html','about.html','cart.html','payment.html','receipt.html','index.html'];
+var out=[],i=0;
+function next(){
+ if(i>=pages.length){document.title=JSON.stringify(out);return;}
+ var pg=pages[i++];var f=document.createElement('iframe');f.src='/templates/cartpulse/'+pg;document.body.appendChild(f);
+ f.onload=function(){setTimeout(function(){var d=f.contentDocument;
+  out.push({p:pg,sw:d.documentElement.scrollWidth,cw:d.documentElement.clientWidth,
+   bar:!!d.querySelector('.pg-bar'),menu:d.querySelectorAll('.mnav .mpanel a').length,
+   cur:(d.querySelector('.mnav .mpanel a[aria-current]')||{}).getAttribute?d.querySelector('.mnav .mpanel a[aria-current]').getAttribute('href'):null,
+   head:d.querySelectorAll('body > header, body > .page > header').length});
+  f.remove();next();},800);};
+}
+next();
+</script></body></html>

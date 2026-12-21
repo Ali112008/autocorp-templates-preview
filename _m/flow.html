@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>f</title><style>html,body{margin:0}iframe{border:0;width:390px;height:900px}</style></head><body>
+<iframe id="f"></iframe><script>
+var q=location.search.slice(1).split('&'),t=q[0],f=document.getElementById('f'),log=[];
+try{localStorage.setItem('ac-lang',(q[1]||'ar').split('=')[1]||'ar');}catch(e){}
+f.src='/templates/'+t+'/'+(q[2]||'shop.html');
+f.onload=function(){setTimeout(function(){var d=f.contentDocument;
+ var b=d.querySelector('.sh-add'); if(b){b.click();} log.push('added:'+!!b);
+ setTimeout(function(){ f.src='/templates/'+t+'/cart.html'; f.onload=function(){setTimeout(function(){
+   var d2=f.contentDocument; log.push('cart items:'+d2.querySelectorAll('.sh-line,.sh-item,[data-line]').length);
+   log.push('cart text:'+(d2.querySelector('#sh-root')||d2.body).innerText.slice(0,120).replace(/\n/g,' | '));
+   document.title=JSON.stringify(log);
+ },600);}; },400);
+},500);};
+</script></body></html>

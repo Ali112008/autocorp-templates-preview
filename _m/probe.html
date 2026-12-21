@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>wait</title><style>html,body{margin:0}iframe{width:390px;height:880px;border:0}</style></head><body>
+<iframe id="f" src="http://localhost:8311/templates/cartpulse/product.html"></iframe>
+<script>
+window.addEventListener('load',function(){var f=document.getElementById('f');setTimeout(function(){
+var d=f.contentDocument,w=f.contentWindow;
+var bar=d.querySelector('.shbuy');
+var out={dir:getComputedStyle(bar).direction, htmlDir:d.documentElement.getAttribute('dir'),
+ kids:[].map.call(bar.children,function(c){var r=c.getBoundingClientRect();return c.className+':'+Math.round(r.left)+'-'+Math.round(r.right)})};
+document.title=JSON.stringify(out);
+},900);});
+</script></body></html>
