@@ -311,7 +311,20 @@
     }
   }
 
-  function boot() { seed(); badge(); renderCart(); renderPay(); renderReceipt(); productPage(); wire(); }
+
+  function syncBuyBarPrice() {
+    var bar = document.querySelector('.shbuy .shbuy-price');
+    if (!bar) return;
+    var have = (bar.textContent || '').replace(/[^0-9]/g, '');
+    if (have && parseInt(have, 10) > 0) return;
+    var src = document.querySelector('.money, .pg-money, .price, .detail .money, .pg-detail .money');
+    var raw = src ? (src.textContent || '') : '';
+    var n = (raw.match(/\d[\d,\s]*/) || [''])[0].replace(/[^0-9]/g, '');
+    if (n && parseInt(n, 10) > 0) { bar.textContent = parseInt(n, 10).toLocaleString('en-US') + ' EGP'; bar.style.display = ''; }
+    else { bar.style.display = 'none'; }
+  }
+
+  function boot() { seed(); badge(); renderCart(); renderPay(); renderReceipt(); productPage(); syncBuyBarPrice(); wire(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

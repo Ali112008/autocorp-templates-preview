@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>b</title></head><body>
+<script>
+var P=['atelier-estates/residence.html','canvas-ed/details.html','cartpulse/product.html','greenroot/box.html','lumina-care/visit.html','maison-form/details.html','pulse-lab/details.html','roastline/item.html','sizzle/dish.html','vectorflow/details.html'],out=[],i=0;
+function next(){
+ if(i>=P.length){document.title=JSON.stringify(out);return;}
+ var p=P[i], f=document.createElement('iframe'); f.style.width='390px'; f.style.height='760px'; f.src='/templates/'+p;
+ document.body.appendChild(f);
+ f.onload=function(){setTimeout(function(){
+   var d=f.contentDocument, b=d.querySelector('.shbuy .shbuy-price');
+   var cs=b?f.contentWindow.getComputedStyle(b):null;
+   out.push([p, b?(b.textContent||'').trim():'nobar', b?(cs.display):'-', (d.querySelector('.money,.pg-money,.price')||{}).textContent]);
+   f.remove(); i++; next();
+ },500);};
+}
+next();
+</script></body></html>
