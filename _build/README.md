@@ -25,12 +25,14 @@ python3 pages_sizzle.py               # sizzle pages
 python3 latin_all.py                  # Arabic-Indic digits -> Latin digits
 python3 digits_css.py                 # font-feature-settings "locl" 0 on RTL body
 
-python3 mobile_nav.py                 # mobile nav + 7-link review bar on EVERY page
+python3 mobile_nav.py                 # mobile header + full page menu on EVERY page
+python3 buybar.py                     # mobile buy bar on each template's product page
 ```
 
-`mobile_nav.py` must run last: the page builders rewrite `</body>`, so the
-mobile bar and the review bar have to be re-injected after every rebuild. It is
-idempotent — it strips its own previous output first.
+`mobile_nav.py` must run after the page builders: they rewrite `</body>`, so the
+mobile header and menu have to be re-injected after every rebuild. `buybar.py`
+runs after it (it only touches the product page). Both are idempotent — they
+strip their own previous output first.
 
 Run one template only:
 
@@ -62,9 +64,11 @@ captured inside a 390px iframe. `shoot390.py` writes the wrapper into
 
 - Arabic copy is MSA, Latin digits everywhere, currency EGP, prices never wrap.
 - No motion: pages render final on load, no transitions or reveals.
-- Under 1100px every page shows the mobile bar (brand + القائمة panel) and the
-  bottom review bar carries all seven screens: home, list, details, about,
-  cart, payment, receipt.
+- Under 1100px the desktop header is hidden and the mobile header takes over:
+  brand, a full page menu (every template page once, the current one marked),
+  the cart icon with its count, and the language toggle.
+- There is no bottom link bar. The only bottom bar is the buy bar on the
+  product page: price, add to cart, buy now.
 - `body` gets top/bottom padding at 1100px so the cart's pay button and the
   footer are never covered by the fixed bars.
 
@@ -99,6 +103,27 @@ The cart, checkout and receipt are live, client-side only:
 - `mobile_nav.py` injects the `shop.js` tag into every CARTPULSE page.
 - Demo seeding for screenshots: `?seed=cart` fills the cart, `?seed=order`
   creates a demo order. Nothing else depends on those params.
+
+### Mobile header and menu (Ali, 21 Dec 7:17 pm)
+
+Ali rejected the seven-link bottom bar. `mobile_nav.py` now emits one fixed
+mobile header per page and a full-screen menu behind its button:
+
+- header: brand, then the language toggle, the cart icon with a live count
+  (`.mnav .mcart .mcount`, filled by `shop.js`), and the menu button;
+- menu: every page in the template once, the current page marked with a dot;
+  tapping the current page just closes the menu;
+- the desktop header is hidden under 1100px, so there is never a double header;
+- the mobile language buttons carry the same `data-lang`/`aria-pressed` contract
+  as the desktop ones, so both toggles stay in sync and the choice survives
+  navigation through the `#en` hash.
+
+### Buy bar (`buybar.py`)
+
+On the product page only, under 1100px, a fixed bar with the price, «أضف إلى
+السلة» and «اشترِ الآن». It reuses the same `js-add` / `js-buy` hooks as the
+page buttons, so it follows the `?p=` variant. The in-page button row is hidden
+on mobile where the bar repeats it (`HIDE` in `buybar.py`).
 
 ### Per-template values (Ali, 21 Dec 7:03 pm)
 
