@@ -89,6 +89,10 @@
     .nav{display:none}
     .hero{height:auto;padding-bottom:28px}
     .hero-copy{padding:40px 20px 0;max-width:none}
+    /* on a phone the hero photo is cropped to its busy centre, so the copy gets a scrim to stay legible */
+    .hero::before{content:"";position:absolute;inset:0;z-index:1;
+      background:linear-gradient(180deg,rgba(26,15,10,.86),rgba(26,15,10,.55) 55%,rgba(26,15,10,.86))}
+    .hero-copy{position:relative;z-index:2}
     .hero-copy h1{font-size:44px;line-height:44px;margin-top:20px}
     .hero-copy p{font-size:15px;line-height:24px;margin-top:22px}
     .fig{right:20px;bottom:10px}

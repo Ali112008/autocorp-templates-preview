@@ -102,6 +102,14 @@
     .hero h1{font-size:48px;line-height:54px}
     .canvas-wrap{padding-top:28px}
     .canvas{height:420px}
+    /* the canvas is a drawn product surface: keep its proportions and scale it whole rather than
+       reflowing the nodes, which are placed at design coordinates */
+    .canvas-wrap{margin-top:0;height:238px;overflow:hidden}
+    .canvas{width:663px;height:450px;transform:scale(.528);transform-origin:top left}
+    .hero h1{font-size:38px;line-height:42px}
+    .hero .acts{flex-wrap:wrap;gap:10px}
+    .btn{min-height:44px}
+    .chip{height:26px;padding:0 14px}
     .section{padding:40px 20px 0}
     .section h2{font-size:30px;line-height:36px}
     .cards{grid-template-columns:1fr}
