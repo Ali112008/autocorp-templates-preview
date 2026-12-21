@@ -150,6 +150,73 @@
     return false;
   }
 
+
+  /* ---------- product page variants ---------- */
+  var PRODUCTS = {
+    fresh: { id: 'vegbox', img: 'img/harvest-box.jpg', price: 165,
+      ar: 'صندوق خضار السوق', en: 'Market veg box',
+      cat_ar: 'منتجات طازجة', cat_en: 'FRESH PRODUCE',
+      d_ar: 'تشكيلة موسمية من الطماطم والخضار الورقية والخيار والفلفل. تُفحص وتُعبأ في اليوم نفسه.',
+      d_en: 'A seasonal mix of tomatoes, leafy greens, cucumber and peppers. Hand-checked and packed the same day.',
+      m_ar: 'نحو 2 كجم · يكفي 3–4 أشخاص', m_en: 'Approx. 2 kg · Serves 3–4' },
+    pantry: { id: 'pantry', img: 'img/prod-pantry.png', price: 220,
+      ar: 'طقم مؤونة البداية', en: 'Pantry starter set',
+      cat_ar: 'مؤونة المطبخ', cat_en: 'PANTRY STAPLES',
+      d_ar: 'عدس ومكرونة وأرز وحبوب في برطمانات محكمة الغلق، تُعبأ من المخزن قبل التوصيل.',
+      d_en: 'Lentils, pasta, rice and grains in sealed jars, packed from the store before delivery.',
+      m_ar: '', m_en: '' },
+    bakery: { id: 'bakery', img: 'img/prod-bakery.png', price: 85,
+      ar: 'خبز الساوردو', en: 'Bakery sourdough',
+      cat_ar: 'المخبوزات', cat_en: 'THE BAKERY',
+      d_ar: 'خبز ساوردو يُخبز في اليوم نفسه، بقشرة مقرمشة ولب طري.',
+      d_en: 'Sourdough baked the same day, with a crisp crust and a soft crumb.',
+      m_ar: '', m_en: '' },
+    chilled: { id: 'chilled', img: 'img/prod-chilled.png', price: 145,
+      ar: 'تشكيلة ألبان مبردة', en: 'Chilled dairy selection',
+      cat_ar: 'مبردات وألبان', cat_en: 'CHILLED & DAIRY',
+      d_ar: 'لبن طازج وزبادي طبيعي، يُبرد من الحلب حتى التوصيل.',
+      d_en: 'Fresh milk and natural yoghurt, kept cold from milking to delivery.',
+      m_ar: '', m_en: '' }
+  };
+
+  function productPage() {
+    var wrap = document.querySelector('.cp-detail');
+    if (!wrap) return;
+    var m = location.search.match(/[?&]p=([a-z]+)/);
+    var key = m ? m[1] : 'fresh';
+    var pr = PRODUCTS[key] || PRODUCTS.fresh;
+    var en = isEN();
+    var shotBox = wrap.querySelector('.shot');
+    if (shotBox) shotBox.style.background = (key === 'fresh') ? '' : '#fff';
+    var shot = wrap.querySelector('.shot img');
+    if (shot) { shot.src = pr.img; shot.alt = pr.en; }
+    var kick = wrap.querySelector('.pg-kicker span');
+    if (kick) kick.textContent = en ? pr.cat_en : pr.cat_ar;
+    var h1 = wrap.querySelector('h1 span');
+    if (h1) h1.textContent = en ? pr.en : pr.ar;
+    var desc = wrap.querySelector('.txt > p:not(.pg-kicker):not(.meta):not(.price) span');
+    if (desc) desc.textContent = en ? pr.d_en : pr.d_ar;
+    var meta = wrap.querySelector('.meta');
+    if (meta) {
+      var mt = en ? pr.m_en : pr.m_ar;
+      meta.style.display = mt ? '' : 'none';
+      var ms = meta.querySelector('span');
+      if (ms && mt) ms.textContent = mt;
+    }
+    var price = wrap.querySelector('.price span');
+    if (price) price.textContent = 'EGP ' + pr.price;
+    var btns = wrap.querySelectorAll('.js-add,.js-buy');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('data-id', pr.id);
+      btns[i].setAttribute('data-ar-name', pr.ar);
+      btns[i].setAttribute('data-en-name', pr.en);
+      btns[i].setAttribute('data-price', pr.price);
+      btns[i].setAttribute('data-img', pr.img);
+    }
+    var empty = wrap.querySelector('.cp-empty p span');
+    if (empty) empty.textContent = L('أضف ' + pr.ar + ' للمتابعة إلى الدفع.', 'Add the ' + pr.en.toLowerCase() + ' to continue to checkout.');
+  }
+
   /* ---------- receipt page ---------- */
   function renderReceipt() {
     var box = document.getElementById('cp-receipt');
@@ -174,6 +241,8 @@
       '<h1>' + L('✓ تم إرسال الطلب', '✓ Order submitted') + '</h1>' +
       '<p class="rl">' + L('الإيصال', 'Receipt') + ' <bdi dir="ltr" class="cp-ltr">' + o.no + '</bdi> · ' + L('تجريبي', 'Demo') + '</p>' +
       '<div class="cp-receipt-items">' + items + '</div>' +
+      '<div class="cp-line"><span>' + L('المجموع الفرعي', 'Subtotal') + '</span><span>' + money(o.subtotal) + '</span></div>' +
+      '<div class="cp-line"><span>' + L('التوصيل', 'Delivery') + '</span><span>' + money(o.delivery) + '</span></div>' +
       '<div class="cp-line cp-total"><span>' + L('الإجمالي', 'Total') + '</span><span>' + money(o.total) + '</span></div>' +
       '<p class="rn">' + L('طريقة الدفع', 'Payment method') + ': ' + esc(isEN() ? o.method_en : o.method_ar) + ' · ' + dateTxt + '</p>' +
       '<p class="rn">' + L('التوصيل إلى', 'Deliver to') + ': ' + esc(o.name) + ' · <bdi dir="ltr" class="cp-ltr">' + esc(o.phone) + '</bdi> · ' + esc(o.address) + '</p>' +
@@ -216,7 +285,7 @@
     var langBtns = document.querySelectorAll('.lang button');
     for (var i = 0; i < langBtns.length; i++) {
       langBtns[i].addEventListener('click', function () {
-        setTimeout(function () { badge(); renderCart(); renderPay(); renderReceipt(); }, 0);
+        setTimeout(function () { badge(); renderCart(); renderPay(); renderReceipt(); productPage(); }, 0);
       });
     }
   }
@@ -237,5 +306,5 @@
   }
 
   seed();
-  badge(); renderCart(); renderPay(); renderReceipt(); wire();
+  badge(); renderCart(); renderPay(); renderReceipt(); productPage(); wire();
 })();

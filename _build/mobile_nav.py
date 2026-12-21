@@ -160,7 +160,7 @@ def build(slug, cfg):
                    cfg['pages'][0][0], brand, brand, brand, ''.join(links(cfg, f)))
         bar = ('<div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">\n  %s\n</div>\n'
                '<script>(function(){var h=location.hash;if(!h)return;'
-               'document.querySelectorAll(\'a[href$=".html"],a[href*=".html#"]\').forEach(function(a){'
+               'document.querySelectorAll(\'a[href*=".html"]\').forEach(function(a){'
                'var u=a.getAttribute(\'href\').split(\'#\')[0];a.setAttribute(\'href\',u+h);});})();</script>') % (
                    '\n  '.join(links(cfg, f))) + (
                    '<script>(function(){if(location.hash.indexOf("en")<0)return;'

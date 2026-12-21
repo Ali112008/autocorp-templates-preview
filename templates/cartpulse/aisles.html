@@ -564,7 +564,7 @@
           <p class="cat"><span data-ar="منتجات طازجة" data-en="Fresh produce">منتجات طازجة</span></p>
           <h3><span data-ar="صندوق خضار السوق" data-en="Market veg box">صندوق خضار السوق</span></h3>
           <p class="pr"><span data-ar="EGP 165" data-en="EGP 165">EGP 165</span></p>
-          <a class="go" href="product.html"><span data-ar="عرض المنتج ←" data-en="View product →">عرض المنتج ←</span></a>
+          <a class="go" href="product.html?p=fresh"><span data-ar="عرض المنتج ←" data-en="View product →">عرض المنتج ←</span></a>
         </div>
       </article>
       <article class="cp-prod">
@@ -573,7 +573,7 @@
           <p class="cat"><span data-ar="مؤونة المطبخ" data-en="Pantry staples">مؤونة المطبخ</span></p>
           <h3><span data-ar="طقم مؤونة البداية" data-en="Pantry starter set">طقم مؤونة البداية</span></h3>
           <p class="pr"><span data-ar="EGP 220" data-en="EGP 220">EGP 220</span></p>
-          <a class="prev" href="product.html"><span data-ar="معاينة القسم" data-en="Aisle preview">معاينة القسم</span></a>
+          <a class="go" href="product.html?p=pantry"><span data-ar="عرض المنتج ←" data-en="View product →">عرض المنتج ←</span></a>
         </div>
       </article>
       <article class="cp-prod">
@@ -582,7 +582,7 @@
           <p class="cat"><span data-ar="المخبوزات" data-en="The bakery">المخبوزات</span></p>
           <h3><span data-ar="خبز الساوردو" data-en="Bakery sourdough">خبز الساوردو</span></h3>
           <p class="pr"><span data-ar="EGP 85" data-en="EGP 85">EGP 85</span></p>
-          <a class="prev" href="product.html"><span data-ar="معاينة القسم" data-en="Aisle preview">معاينة القسم</span></a>
+          <a class="go" href="product.html?p=bakery"><span data-ar="عرض المنتج ←" data-en="View product →">عرض المنتج ←</span></a>
         </div>
       </article>
       <article class="cp-prod">
@@ -591,7 +591,7 @@
           <p class="cat"><span data-ar="مبردات وألبان" data-en="Chilled &amp; dairy">مبردات وألبان</span></p>
           <h3><span data-ar="تشكيلة ألبان مبردة" data-en="Chilled dairy selection">تشكيلة ألبان مبردة</span></h3>
           <p class="pr"><span data-ar="EGP 145" data-en="EGP 145">EGP 145</span></p>
-          <a class="prev" href="product.html"><span data-ar="معاينة القسم" data-en="Aisle preview">معاينة القسم</span></a>
+          <a class="go" href="product.html?p=chilled"><span data-ar="عرض المنتج ←" data-en="View product →">عرض المنتج ←</span></a>
         </div>
       </article>
   </div>
@@ -621,12 +621,6 @@
 <script src="shop.js"></script>
 <script src="shop.js"></script>
 <script src="shop.js"></script>
-<script src="shop.js"></script>
-<script src="shop.js"></script>
-<script src="shop.js"></script>
-<script src="shop.js"></script>
-<script src="shop.js"></script>
-<script src="shop.js"></script>
 <nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="home.html"><span data-ar="سلة نبض" data-en="سلة نبض">سلة نبض</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button><div class="mpanel" id="mpanel" data-open="0"><a href="home.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="aisles.html" aria-current="page"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a><a href="product.html"><span data-ar="المنتج" data-en="Product">المنتج</span></a><a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
 <div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
   <a href="home.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
@@ -637,7 +631,7 @@
   <a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a>
   <a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a>
 </div>
-<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script><script>(function(){if(location.hash.indexOf("en")<0)return;document.querySelectorAll(".pg-bar [data-en],.mnav [data-en]").forEach(function(s){s.textContent=s.getAttribute("data-en");});})();</script>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href*=".html"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script><script>(function(){if(location.hash.indexOf("en")<0)return;document.querySelectorAll(".pg-bar [data-en],.mnav [data-en]").forEach(function(s){s.textContent=s.getAttribute("data-en");});})();</script>
 <script>(function(){
   var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
   if(!b||!p) return;

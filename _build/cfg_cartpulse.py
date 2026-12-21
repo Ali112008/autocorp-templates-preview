@@ -194,10 +194,10 @@ AISLES = """
     T('جهّز المطبخ في زيارة واحدة.', 'Restock the kitchen in one trip.'),
     T('كل الأقسام', 'All aisles'), T('منتجات طازجة', 'Fresh produce'), T('مؤونة المطبخ', 'Pantry staples'),
     T('المخبوزات', 'The bakery'), T('مبردات وألبان', 'Chilled & dairy'),
-    prod('card-fresh.png', 'منتجات طازجة', 'Fresh produce', 'صندوق خضار السوق', 'Market veg box', 165, 'product.html', True)
-    + prod('card-pantry.png', 'مؤونة المطبخ', 'Pantry staples', 'طقم مؤونة البداية', 'Pantry starter set', 220, 'product.html')
-    + prod('card-bakery.png', 'المخبوزات', 'The bakery', 'خبز الساوردو', 'Bakery sourdough', 85, 'product.html')
-    + prod('card-chilled.png', 'مبردات وألبان', 'Chilled & dairy', 'تشكيلة ألبان مبردة', 'Chilled dairy selection', 145, 'product.html'),
+    prod('card-fresh.png', 'منتجات طازجة', 'Fresh produce', 'صندوق خضار السوق', 'Market veg box', 165, 'product.html?p=fresh', True)
+    + prod('card-pantry.png', 'مؤونة المطبخ', 'Pantry staples', 'طقم مؤونة البداية', 'Pantry starter set', 220, 'product.html?p=pantry', True)
+    + prod('card-bakery.png', 'المخبوزات', 'The bakery', 'خبز الساوردو', 'Bakery sourdough', 85, 'product.html?p=bakery', True)
+    + prod('card-chilled.png', 'مبردات وألبان', 'Chilled & dairy', 'تشكيلة ألبان مبردة', 'Chilled dairy selection', 145, 'product.html?p=chilled', True),
 )
 
 DETAIL = """
