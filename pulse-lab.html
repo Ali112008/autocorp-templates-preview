@@ -9,7 +9,7 @@
   html,body{margin:0;background:#0D1020}
   .stage{position:relative;overflow:hidden;width:100%;direction:ltr;background:#fff}
   .canvas{position:relative;width:1440px;transform-origin:top left;direction:ltr;margin:0}
-  .canvas iframe{display:block;width:1440px;height:2108px;border:0;background:#fff}
+  .canvas iframe{display:block;width:1440px;height:1517px;border:0;background:#fff}
   .back{position:fixed;left:14px;bottom:14px;z-index:50;font:500 13px/1 Inter,system-ui,sans-serif;
     color:#F3ECDD;background:#292821;border-radius:10px;padding:10px 14px;text-decoration:none}
 </style>
@@ -27,14 +27,21 @@
 (function(){
   var stage=document.getElementById('stage'), canvas=document.getElementById('canvas'),
       frame=document.getElementById('frame');
+  // the height always comes from the template itself: shrink the frame first, then read its content
   function fit(){
-    // phone: render the template at its own mobile width instead of shrinking the desktop page
     var vw = Math.max(320, document.documentElement.clientWidth || window.innerWidth || 390);
     var w = vw < 700 ? Math.min(vw, 480) : 1440;
     canvas.style.width = w + 'px';
     frame.style.width = w + 'px';
-    var h = 2108;
-    try { if (frame.contentDocument && frame.contentDocument.documentElement.scrollHeight > 400) h = frame.contentDocument.documentElement.scrollHeight; } catch(e) {}
+    var h = 1517;
+    try {
+      var doc = frame.contentDocument;
+      if (doc && doc.body) {
+        frame.style.height = '100px';
+        var measured = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+        if (measured > 300) h = measured;
+      }
+    } catch(e) {}
     frame.style.height = h + 'px';
     var s = Math.min(1, stage.clientWidth / w);
     canvas.style.transform = 'scale(' + s + ')';
