@@ -27,6 +27,8 @@
 (function(){
   var stage=document.getElementById('stage'), canvas=document.getElementById('canvas'),
       frame=document.getElementById('frame');
+  // the language lives in the hash, so a link can open the preview straight in English
+  if (location.hash === '#en' || location.hash === '#ar') frame.src = 'templates/greenroot/index.html' + location.hash;
   // the height always comes from the template itself: shrink the frame first, then read its content
   var DESIGN = 1440;
   // The stage fills the viewport width exactly: the design width is scaled to the screen edge on

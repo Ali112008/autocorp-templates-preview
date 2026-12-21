@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Greenroot — Hudson Valley vegetables</title>
-<meta name="description" content="Vegetables picked with the season, gathered into a box, and delivered close to home.">
+<title>جرينروت — خضار هدسون فالي</title>
+<meta name="description" content="خضار مقطوعة مع الموسم، تتجمع في صندوق، وتوصل قريب من البيت.">
 <link rel="stylesheet" href="../tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Readex+Pro:wght@400;600;700&display=swap">
 <style>
   :root{
     --green:#173D30; --cream:#FAF6EB; --sage:#DFE9D7; --sage2:#E6EDDC;
@@ -103,83 +106,131 @@
   .hero-art img{height:540px}
   header.nav{position:relative;z-index:6;background:#FAF6EB}
 
+
+  /* typography: the stack the live AutoCorp site uses — Cairo 900 for headings,
+     Readex Pro for body and secondary copy. Arabic is the base language and the
+     page runs RTL; the AR/EN control swaps the copy and the direction. */
+  :root{--head:'Cairo',system-ui,sans-serif;--body:'Readex Pro',system-ui,sans-serif;
+    --serif:'Cairo',system-ui,sans-serif;--serif-italic:'Cairo',system-ui,sans-serif;
+    --sans:'Readex Pro',system-ui,sans-serif;--ui:'Readex Pro',system-ui,sans-serif}
+  body{font-family:var(--body)}
+  .serif,.logo,.mark,.hero-copy h1,.stand-head h2,.strip h2,.card .name{font-family:var(--head);font-weight:900;letter-spacing:0;line-height:1.16}
+  .eyebrow,.pill,.fig,.ticker,.links,.cta-row .link,.card .price,.card .note,.strip p,.foot .mid,.foot .right,.announce{font-family:var(--body)}
+  .eyebrow,.fig,.announce,.foot .mid{letter-spacing:0}
+  .links a{font-weight:600}
+  html[dir="rtl"] .hero-copy h1{font-size:84px;line-height:1.24}
+  .hero-copy h1 em{font-family:var(--head);font-style:normal;font-weight:900;font-size:96px;line-height:1.16;letter-spacing:0;color:var(--green)}
+  html[dir="rtl"] .hero-copy h1 em{font-size:84px;line-height:1.24}
+  html[dir="rtl"] .stand-head h2{font-size:46px}
+  html[dir="rtl"] .strip p{text-align:start}
+  html[dir="rtl"] .strip h2{font-size:36px}
+  .arrow{display:inline-block}
+  html[dir="rtl"] .arrow{transform:scaleX(-1)}
+  .lang{display:inline-flex;align-items:center;gap:2px;height:36px;padding:3px;border-radius:999px;
+    border:1px solid #C9D3C3;background:#F2EDE0;font-family:var(--body);font-size:13px;font-weight:600}
+  .lang button{appearance:none;border:0;background:none;font:inherit;color:#567260;padding:0 11px;height:28px;
+    border-radius:999px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--green);color:#FFFCF5}
+  @media (max-width:1100px){ .lang{height:32px;font-size:12px} .lang button{height:24px;padding:0 8px} }
 </style>
 </head>
 <body data-template="greenroot" data-niche="vegetables">
 <div class="page">
 
-  <div class="announce">DISTRICT DELIVERY THURSDAY-SATURDAY · HUDSON VALLEY, NY</div>
+  <div class="announce" data-ar="توصيل للمنطقة من الخميس للسبت · هدسون فالي، نيويورك" data-en="DISTRICT DELIVERY THURSDAY-SATURDAY · HUDSON VALLEY, NY">توصيل للمنطقة من الخميس للسبت · هدسون فالي، نيويورك</div>
 
   <header class="nav"><div class="nav-in">
-    <div class="logo">Greenroot</div>
+    <div class="logo" data-ar="جرينروت" data-en="Greenroot">جرينروت</div>
     <nav class="links">
-      <a href="#" aria-current="page">Home</a>
-      <a href="#items">Farm shop</a>
-      <a href="#story">Our farm</a>
+      <a href="#" aria-current="page" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <a href="#items" data-ar="متجر المزرعة" data-en="Farm shop">متجر المزرعة</a>
+      <a href="#story" data-ar="مزرعتنا" data-en="Our farm">مزرعتنا</a>
     </nav>
     <div class="nav-actions">
-      <a class="pill" href="#items">Use App</a>
-      <a class="pill solid" href="#items">Shop harvests →</a>
+      <div class="lang" role="group" aria-label="Language / اللغة">
+        <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="pill" href="#items" data-ar="التطبيق" data-en="Use App">التطبيق</a>
+      <a class="pill solid" href="#items"><span data-ar="تسوّق المحصول" data-en="Shop harvests">تسوّق المحصول</span> <span class="arrow">→</span></a>
     </div>
   </div></header>
 
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow" style="margin:0">HUDSON VALLEY / WEEK 24</p>
-      <h1 class="serif">Good things<em>grow here.</em></h1>
-      <p class="body">Vegetables picked with the season, gathered into a box, and delivered close to home.</p>
+      <p class="eyebrow" style="margin:0" data-ar="هدسون فالي / الأسبوع ٢٤" data-en="HUDSON VALLEY / WEEK 24">هدسون فالي / الأسبوع ٢٤</p>
+      <h1 class="serif"><span data-ar="أشياء طيبة" data-en="Good things">أشياء طيبة</span><em data-ar="تنمو هنا." data-en="grow here.">تنمو هنا.</em></h1>
+      <p class="body" data-ar="خضار مقطوعة مع الموسم، تتجمع في صندوق، وتوصل قريب من البيت." data-en="Vegetables picked with the season, gathered into a box, and delivered close to home.">خضار مقطوعة مع الموسم، تتجمع في صندوق، وتوصل قريب من البيت.</p>
       <div class="cta-row">
-        <a class="pill solid" href="#items">Shop the harvest →</a>
-        <a class="link" href="#story">Meet our growers</a>
+        <a class="pill solid" href="#items"><span data-ar="اطلب المحصول" data-en="Shop the harvest">اطلب المحصول</span> <span class="arrow">→</span></a>
+        <a class="link" href="#story" data-ar="تعرّف على مزارعينا" data-en="Meet our growers">تعرّف على مزارعينا</a>
       </div>
     </div>
     <div class="hero-art">
       <div class="arch"><img src="img/harvest-basket.jpg" alt="A wicker basket of just-picked vegetables"></div>
-      <div class="fig">FIG. 01 • EARLY SUMMER AT GREENROOT</div>
+      <div class="fig" data-ar="صورة ٠١ • بداية الصيف في جرينروت" data-en="FIG. 01 • EARLY SUMMER AT GREENROOT">صورة ٠١ • بداية الصيف في جرينروت</div>
     </div>
   </section>
 
   <div class="ticker">
-    <span>• Picked at peak ripeness</span>
-    <span>• Grown by Hudson Valley neighbors</span>
-    <span>• Packed once a week</span>
+    <span data-ar="• مقطوعة في قمة نضجها" data-en="• Picked at peak ripeness">• مقطوعة في قمة نضجها</span>
+    <span data-ar="• من مزارعين جيراننا في هدسون فالي" data-en="• Grown by Hudson Valley neighbors">• من مزارعين جيراننا في هدسون فالي</span>
+    <span data-ar="• تُعبّأ مرة كل أسبوع" data-en="• Packed once a week">• تُعبّأ مرة كل أسبوع</span>
   </div>
 
   <section class="stand" id="items">
     <div class="stand-head">
-      <h2 class="serif">From the farm stand</h2>
-      <a class="pill" href="#items">See what's in season →</a>
+      <h2 class="serif" data-ar="من بسطة المزرعة" data-en="From the farm stand">من بسطة المزرعة</h2>
+      <a class="pill" href="#items"><span data-ar="شوف اللي في الموسم" data-en="See what's in season">شوف اللي في الموسم</span> <span class="arrow">→</span></a>
     </div>
     <div class="cards">
       <article class="card">
         <div class="arch"><img src="img/harvest-box.jpg" alt="The Harvest Box"></div>
-        <div class="row"><span class="name">The Harvest Box</span><span class="price">$36</span></div>
-        <p class="note">A generous mix of 7–9 seasonal picks.</p>
+        <div class="row"><span class="name" data-ar="صندوق المحصول" data-en="The Harvest Box">صندوق المحصول</span><span class="price">$36</span></div>
+        <p class="note" data-ar="خليط كريمي من ٧–٩ أصناف موسمية." data-en="A generous mix of 7–9 seasonal picks.">خليط كريمي من ٧–٩ أصناف موسمية.</p>
       </article>
       <article class="card">
         <div class="arch"><img src="img/rainbow-carrots.jpg" alt="Rainbow Carrots"></div>
-        <div class="row"><span class="name">Rainbow Carrots</span><span class="price">$6</span></div>
-        <p class="note">Sweet, crunchy and earthy.</p>
+        <div class="row"><span class="name" data-ar="جزر ملوّن" data-en="Rainbow Carrots">جزر ملوّن</span><span class="price">$6</span></div>
+        <p class="note" data-ar="حلو ومقرمش وبرائحة التراب." data-en="Sweet, crunchy and earthy.">حلو ومقرمش وبرائحة التراب.</p>
       </article>
       <article class="card">
         <div class="arch"><img src="img/garden-greens.jpg" alt="Garden Greens"></div>
-        <div class="row"><span class="name">Garden Greens</span><span class="price">$8</span></div>
-        <p class="note">Tender leaves, cut early.</p>
+        <div class="row"><span class="name" data-ar="خضرة البستان" data-en="Garden Greens">خضرة البستان</span><span class="price">$8</span></div>
+        <p class="note" data-ar="ورق طري، مقطوع بدري." data-en="Tender leaves, cut early.">ورق طري، مقطوع بدري.</p>
       </article>
     </div>
   </section>
 
   <section class="strip" id="story">
-    <h2 class="serif">The harvest, at hand.</h2>
-    <p>Track your pickup and get a Friday harvest reminder in the Greenroot app.</p>
+    <h2 class="serif" data-ar="المحصول، في متناول يدك." data-en="The harvest, at hand.">المحصول، في متناول يدك.</h2>
+    <p data-ar="تابع موعد الاستلام وخد تنبيه محصول يوم الجمعة في تطبيق جرينروت." data-en="Track your pickup and get a Friday harvest reminder in the Greenroot app.">تابع موعد الاستلام وخد تنبيه محصول يوم الجمعة في تطبيق جرينروت.</p>
   </section>
 
   <footer class="foot">
-    <div class="mark">Greenroot</div>
-    <div class="mid">FARMED WITH CARE / HUDSON VALLEY, NEW YORK</div>
-    <div class="right">© GREENROOT FARM</div>
+    <div class="mark" data-ar="جرينروت" data-en="Greenroot">جرينروت</div>
+    <div class="mid" data-ar="مزروع بعناية / هدسون فالي، نيويورك" data-en="FARMED WITH CARE / HUDSON VALLEY, NEW YORK">مزروع بعناية / هدسون فالي، نيويورك</div>
+    <div class="right" data-ar="© مزرعة جرينروت" data-en="© GREENROOT FARM">© مزرعة جرينروت</div>
   </footer>
 
 </div>
+<script>
+(function(){
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  function set(lang){
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if (v !== null) el.textContent = v;
+    });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    document.title = lang === 'ar' ? 'جرينروت — خضار هدسون فالي' : 'Greenroot — Hudson Valley vegetables';
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
+  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+})();
+</script>
 </body>
 </html>
