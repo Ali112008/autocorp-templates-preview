@@ -375,6 +375,21 @@
   .cp-chip{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;border:1px solid #CBDCCB;
     background:#fff;font-family:var(--pg-ui);font-weight:600;font-size:13px;color:var(--pg-ink);text-decoration:none}
   .cp-chip.on{background:var(--pg-ink);border-color:var(--pg-ink);color:#fff}
+  .cp-home{display:grid;grid-template-columns:1fr 520px;gap:40px;align-items:center}
+  .cp-home-txt h1{font-size:clamp(34px,4.6vw,56px)}
+  .cp-home-btns{display:flex;flex-wrap:wrap;margin-top:18px}
+  .cp-home-shot{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:14px;background:#DDEBDD}
+  .cp-home-shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .cp-badge{position:absolute;top:14px;inset-inline-end:14px;background:#FFC93C;color:#173D30;
+    font-family:var(--pg-ui);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    border-radius:999px;padding:7px 12px}
+  .cp-h2{font-family:var(--pg-display);font-weight:400;font-size:clamp(24px,3vw,34px);margin:0;color:var(--pg-ink)}
+  .cp-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .cp-strip{background:var(--pg-ink);color:#fff;display:flex;align-items:center;justify-content:space-between;
+    gap:16px;padding:18px 72px;font-family:var(--pg-ui);font-size:14px;font-weight:600}
+  .cp-strip p{margin:0;display:flex;align-items:center;gap:8px}
+  .cp-strip-btn{background:#FFC93C;color:#173D30;border-radius:999px;padding:11px 18px;font-weight:700;
+    font-size:13px;text-decoration:none;white-space:nowrap}
   .cp-wrap{padding:26px 72px 40px}
   .cp-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .cp-prod{background:#fff;border:1px solid var(--pg-line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
@@ -456,7 +471,7 @@
     html,body{overflow-x:hidden}
   }
 </style></head><body>
-<div class="announce"><span data-ar="بورد مرجعي · 12 شاشة · عربي وإنجليزي" data-en="Reference board · 12 screens · EN + AR">بورد مرجعي · 12 شاشة · عربي وإنجليزي</span></div>
+<div class="announce"><span data-ar="بورد مرجعي · 14 شاشة · عربي وإنجليزي" data-en="Reference board · 14 screens · EN + AR">بورد مرجعي · 14 شاشة · عربي وإنجليزي</span></div>
 <header class="nav"><div class="nav-in">
     <div class="logo"><span data-ar="سلة نبض" data-en="CARTPULSE">سلة نبض</span></div>
     <nav class="links">
@@ -477,12 +492,40 @@
   <div class="bhead">
     <div>
       <h1><span data-ar="سلة نبض" data-en="CARTPULSE">سلة نبض</span></h1>
-      <p class="sub"><span data-ar="بورد السلة والدفع المرجعي. أربع شاشات، كل واحدة بالعربي والإنجليزي، على ستايل جرينروت، مع شبكة حالات طرق الدفع." data-en="The cart and checkout reference board. Four screens, each in Arabic and English, on the Greenroot style, plus the payment-method state grid.">بورد السلة والدفع المرجعي. أربع شاشات، كل واحدة بالعربي والإنجليزي، على ستايل جرينروت، مع شبكة حالات طرق الدفع.</span></p>
+      <p class="sub"><span data-ar="بورد السلة والدفع المرجعي. ست شاشات، كل واحدة بالعربي والإنجليزي، على ستايل جرينروت، مع شبكة حالات طرق الدفع." data-en="The cart and checkout reference board. Six screens, each in Arabic and English, on the Greenroot style, plus the payment-method state grid.">بورد السلة والدفع المرجعي. ست شاشات، كل واحدة بالعربي والإنجليزي، على ستايل جرينروت، مع شبكة حالات طرق الدفع.</span></p>
     </div>
     <div class="stamp"><span data-ar="مرجع داخلي · لا تُحوَّل مبالغ" data-en="Internal reference · no money moves">مرجع داخلي · لا تُحوَّل مبالغ</span></div>
   </div>
   <section class="grp">
-    <div class="grp-h"><span class="num">01</span><h2><span data-ar="تفاصيل المنتج والسلة" data-en="Product details & cart">تفاصيل المنتج والسلة</span></h2>
+    <div class="grp-h"><span class="num">01</span><h2><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></h2>
+      <span class="note"><span data-ar="شاشتان · EN + AR" data-en="Two frames · EN + AR">شاشتان · EN + AR</span></span></div>
+    <div class="frames">
+      <figure class="frame">
+        <div class="cap"><span>HOME · EN</span><span>الرئيسية · AR</span></div>
+        <div class="vp"><img src="board/home-en.jpg" alt="HOME · EN"></div>
+      </figure>
+      <figure class="frame">
+        <div class="cap"><span>HOME · AR</span><span>الرئيسية · AR</span></div>
+        <div class="vp"><img src="board/home-ar.jpg" alt="HOME · AR"></div>
+      </figure>
+    </div>
+  </section>
+  <section class="grp">
+    <div class="grp-h"><span class="num">02</span><h2><span data-ar="الأقسام والمنتجات" data-en="Aisles &amp; catalog">الأقسام والمنتجات</span></h2>
+      <span class="note"><span data-ar="شاشتان · EN + AR" data-en="Two frames · EN + AR">شاشتان · EN + AR</span></span></div>
+    <div class="frames">
+      <figure class="frame">
+        <div class="cap"><span>AISLES &amp; CATALOG · EN</span><span>الأقسام والمنتجات · AR</span></div>
+        <div class="vp"><img src="board/aisles-en.jpg" alt="AISLES &amp; CATALOG · EN"></div>
+      </figure>
+      <figure class="frame">
+        <div class="cap"><span>AISLES &amp; CATALOG · AR</span><span>الأقسام والمنتجات · AR</span></div>
+        <div class="vp"><img src="board/aisles-ar.jpg" alt="AISLES &amp; CATALOG · AR"></div>
+      </figure>
+    </div>
+  </section>
+  <section class="grp">
+    <div class="grp-h"><span class="num">03</span><h2><span data-ar="تفاصيل المنتج والسلة" data-en="Product details & cart">تفاصيل المنتج والسلة</span></h2>
       <span class="note"><span data-ar="شاشتان · EN + AR" data-en="Two frames · EN + AR">شاشتان · EN + AR</span></span></div>
     <div class="frames">
       <figure class="frame">
@@ -496,7 +539,7 @@
     </div>
   </section>
   <section class="grp">
-    <div class="grp-h"><span class="num">02</span><h2><span data-ar="من نحن ومناطق التوصيل" data-en="About & delivery zones">من نحن ومناطق التوصيل</span></h2>
+    <div class="grp-h"><span class="num">04</span><h2><span data-ar="من نحن ومناطق التوصيل" data-en="About & delivery zones">من نحن ومناطق التوصيل</span></h2>
       <span class="note"><span data-ar="شاشتان · EN + AR" data-en="Two frames · EN + AR">شاشتان · EN + AR</span></span></div>
     <div class="frames">
       <figure class="frame">
@@ -510,7 +553,7 @@
     </div>
   </section>
   <section class="grp">
-    <div class="grp-h"><span class="num">03</span><h2><span data-ar="الدفع وإتمام الطلب" data-en="Payment & checkout">الدفع وإتمام الطلب</span></h2>
+    <div class="grp-h"><span class="num">05</span><h2><span data-ar="الدفع وإتمام الطلب" data-en="Payment & checkout">الدفع وإتمام الطلب</span></h2>
       <span class="note"><span data-ar="شاشتان · EN + AR" data-en="Two frames · EN + AR">شاشتان · EN + AR</span></span></div>
     <div class="frames">
       <figure class="frame">
@@ -524,7 +567,7 @@
     </div>
   </section>
   <section class="grp">
-    <div class="grp-h"><span class="num">04</span><h2><span data-ar="نجاح الطلب والإيصال" data-en="Order success & receipt">نجاح الطلب والإيصال</span></h2>
+    <div class="grp-h"><span class="num">06</span><h2><span data-ar="نجاح الطلب والإيصال" data-en="Order success & receipt">نجاح الطلب والإيصال</span></h2>
       <span class="note"><span data-ar="شاشتان · EN + AR" data-en="Two frames · EN + AR">شاشتان · EN + AR</span></span></div>
     <div class="frames">
       <figure class="frame">
@@ -538,7 +581,7 @@
     </div>
   </section>
   <section class="grp">
-    <div class="grp-h"><span class="num">05</span><h2><span data-ar="حالات طرق الدفع" data-en="Payment method states">حالات طرق الدفع</span></h2>
+    <div class="grp-h"><span class="num">07</span><h2><span data-ar="حالات طرق الدفع" data-en="Payment method states">حالات طرق الدفع</span></h2>
       <span class="note"><span data-ar="9 إنجليزي + 9 عربي = 18 بلاطة" data-en="Nine EN + nine AR = 18 tiles">9 إنجليزي + 9 عربي = 18 بلاطة</span></span></div>
     <div class="states">
       <div class="st">
@@ -670,7 +713,7 @@
     </div>
   </section>
   <section class="grp">
-    <div class="grp-h"><span class="num">06</span><h2><span data-ar="معاينات التطبيق وتأكيدات السلة" data-en="App previews & cart confirmations">معاينات التطبيق وتأكيدات السلة</span></h2>
+    <div class="grp-h"><span class="num">08</span><h2><span data-ar="معاينات التطبيق وتأكيدات السلة" data-en="App previews & cart confirmations">معاينات التطبيق وتأكيدات السلة</span></h2>
       <span class="note"><span data-ar="أربع شاشات موبايل" data-en="Four mobile screens">أربع شاشات موبايل</span></span></div>
     <div class="phones">
       <figure class="phone"><div class="vp"><img src="board/m-product-ar.jpg" alt="App preview 1"></div><div class="cap">App preview 1 · AR</div></figure>
@@ -680,7 +723,7 @@
     </div>
   </section>
   <section class="grp">
-    <div class="grp-h"><span class="num">07</span><h2><span data-ar="مواصفة الحركة" data-en="Motion spec">مواصفة الحركة</span></h2>
+    <div class="grp-h"><span class="num">09</span><h2><span data-ar="مواصفة الحركة" data-en="Motion spec">مواصفة الحركة</span></h2>
       <span class="note"><span data-ar="للمرجع فقط · الواجهة ثابتة" data-en="Reference only · the build does not animate">للمرجع فقط · الواجهة ثابتة</span></span></div>
     <div class="spec"><ul>
       <li><b><span data-ar="مدة الانتقال" data-en="Transition">مدة الانتقال</span></b> — <span data-ar="220 مللي ثانية · منحنى cubic-bezier(.22,.82,.18,1)" data-en="220ms · cubic-bezier(.22,.82,.18,1)">220 مللي ثانية · منحنى cubic-bezier(.22,.82,.18,1)</span></li>
@@ -710,9 +753,9 @@
   set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
 })();
 </script>
-<nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="سلة نبض" data-en="سلة نبض">سلة نبض</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button><div class="mpanel" id="mpanel" data-open="0"><a href="index.html" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a><a href="product.html"><span data-ar="المنتج" data-en="Product">المنتج</span></a><a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
+<nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="سلة نبض" data-en="سلة نبض">سلة نبض</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button><div class="mpanel" id="mpanel" data-open="0"><a href="home.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a><a href="product.html"><span data-ar="المنتج" data-en="Product">المنتج</span></a><a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
 <div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
-  <a href="index.html" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="home.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
   <a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a>
   <a href="product.html"><span data-ar="المنتج" data-en="Product">المنتج</span></a>
   <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
