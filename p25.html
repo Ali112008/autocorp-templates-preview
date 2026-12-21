@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><title>w</title><body style="margin:0"><script>
+const names=['sizzle','greenroot','atelier-estates','lumina-care','roastline','pulse-lab','canvas-ed','maison-form','vectorflow'];
+const out=[];let i=0;
+const ov=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
+function next(){if(i>=names.length){document.title=JSON.stringify(out);return;}
+ const n=names[i++];const f=document.createElement('iframe');f.style.cssText='width:1440px;height:1200px;border:0;position:absolute;left:0;top:0';
+ f.src='/templates/'+n+'/index.html#ar';
+ f.onload=()=>{const d=f.contentDocument,w=f.contentWindow;
+  Promise.all([d.fonts.ready, new Promise(r=>setTimeout(r,2500))]).then(()=>{
+  const h=d.querySelector('h1');
+  const hr=h.getBoundingClientRect();
+  const spans=[...h.querySelectorAll('span')].map(s=>{const r=s.getBoundingClientRect();return {l:Math.round(r.left),r:Math.round(r.right),w:Math.round(r.width)}});
+  const hOver=Math.max(...spans.map(s=>s.r))-Math.round(hr.right);
+  const lang=d.querySelector('.lang');const lr=lang?lang.getBoundingClientRect():null;
+  const hits=[];
+  if(lr)for(const a of d.querySelectorAll('header a, header nav a, header button')){
+    if(lang.contains(a))continue;const r=a.getBoundingClientRect();if(r.width<2)continue;
+    const o=ov(lr,r);if(o>4)hits.push({t:(a.textContent||'').trim().slice(0,12),o:Math.round(o)});}
+  const hdr=d.querySelector('header');const hr2=hdr.getBoundingClientRect();
+  const kids=[...hdr.querySelectorAll(':scope > *, :scope > * > *')].map(e=>{const r=e.getBoundingClientRect();return {t:e.tagName,c:(e.className||'').toString().slice(0,14),l:Math.round(r.left),r:Math.round(r.right)}}).filter(x=>x.r-x.l>2);
+  out.push({n,h1:{l:Math.round(hr.left),r:Math.round(hr.right),w:Math.round(hr.width),sw:h.scrollWidth,cw:h.clientWidth,of:w.getComputedStyle(h).overflow},spanMaxRight:Math.max(...spans.map(s=>s.r)),overflowBy:hOver,lang:lr?[Math.round(lr.left),Math.round(lr.right)]:null,hits,kids:kids.slice(0,8)});
+  f.remove();next();});
+ };
+ document.body.appendChild(f);}
+next();
+</script>
