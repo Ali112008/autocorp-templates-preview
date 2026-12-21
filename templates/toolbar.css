@@ -117,7 +117,7 @@
 /* phone: the bar keeps its two actions and drops the page labels (the template's own
    nav is right underneath), so nothing is clipped or scrolled sideways at 390 */
 @media (max-width:760px){
-  .ac-bar{flex-wrap:wrap;row-gap:6px;padding-bottom:6px}
+  .ac-bar{height:auto;min-height:var(--bar-h);flex-wrap:wrap;row-gap:6px;padding-bottom:6px}
   .ac-bar .ac-bar-nav{display:none}
   .ac-bar .ac-bar-actions{margin-left:0;width:100%;gap:6px}
   .ac-bar .ac-bar-use,.ac-bar .ac-bar-bot{width:auto;padding:0 14px}
