@@ -121,5 +121,31 @@
   </div>
 </main>
 <footer><div class="shell">AutoCorp · nine templates · preview only</div></footer>
-</body>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run(el, frames, opts){
+    if(!el || !el.animate) return;
+    try { var a = el.animate(frames, opts); setTimeout(function(){ if (a && a.playState !== 'finished') a.cancel(); }, 1500); } catch(e) {}
+  }
+  var head = [document.querySelector('.kicker'), document.querySelector('h1'), document.querySelector('.sub')].filter(Boolean);
+  head.forEach(function(el,i){
+    run(el, reduce ? [{opacity:0},{opacity:1}] : [{opacity:0, transform:'translateY(8px)'},{opacity:1, transform:'none'}],
+        {duration: reduce ? 160 : 320, delay: reduce ? 0 : i*60, easing:'cubic-bezier(.24,.80,.43,1)', fill:'none'});
+  });
+  var cards = [].slice.call(document.querySelectorAll('.card'));
+  cards.forEach(function(el,i){
+    run(el, reduce ? [{opacity:0},{opacity:1}] : [{opacity:0, transform:'translateY(6px)'},{opacity:1, transform:'none'}],
+        {duration: reduce ? 160 : 300, delay: reduce ? 0 : 120 + i*45, easing:'cubic-bezier(.24,.80,.43,1)', fill:'none'});
+  });
+  // leaving the gallery fades out rather than cutting
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a.card'); if(!a || reduce) return;
+    e.preventDefault();
+    var page = document.body;
+    run(page, [{opacity:1},{opacity:0}], {duration:160, easing:'cubic-bezier(.24,.80,.43,1)', fill:'forwards'});
+    setTimeout(function(){ location.href = a.href; }, 150);
+  });
+})();
+</script></body>
 </html>

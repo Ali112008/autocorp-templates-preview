@@ -102,6 +102,9 @@
 
   .hero-art img{height:540px}
   header.nav{position:relative;z-index:6;background:#FAF6EB}
+
+  /* motion: 80 ms editorial stagger, 420 ms arc reveal cubic-bezier(.28,.72,.34,1), cards rise 4 px,
+     reduced motion uses opacity only. Runs through the Web Animations API so nothing rests hidden. */
 </style>
 </head>
 <body data-template="greenroot" data-niche="vegetables">
@@ -180,5 +183,21 @@
   </footer>
 
 </div>
-</body>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('.card'));
+  function rise(el, delay){
+    if(!el || !el.animate) return;
+    var opts = {duration: reduce ? 200 : 420, delay: reduce ? 0 : delay, easing: 'cubic-bezier(.28,.72,.34,1)', fill: 'none'};
+    var frames = reduce ? [{opacity:0},{opacity:1}] : [{opacity:0, transform:'translateY(4px)'},{opacity:1, transform:'none'}];
+    try { var a = el.animate(frames, opts); setTimeout(function(){ if (a && a.playState !== 'finished') a.cancel(); }, 1800); } catch(e) {}
+  }
+  if(!('IntersectionObserver' in window)){ items.forEach(function(i,n){ rise(i, n*80); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ rise(e.target, Math.max(0,items.indexOf(e.target))*80); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -10% 0px'});
+  items.forEach(function(i){ io.observe(i); });
+})();
+</script></body>
 </html>

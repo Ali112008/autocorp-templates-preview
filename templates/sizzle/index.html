@@ -127,6 +127,11 @@
   /* the header is an opaque band of the page colour: the photo runs behind it and its visible
      top edge is the band's bottom edge, which is where the frame has it */
   header.nav{position:relative;z-index:6;background:#FFF1D5}
+
+  /* motion: 55 ms ticket stagger, 280 ms overshoot cubic-bezier(.24,1.35,.4,1);
+     buttons press 4 px into their hard shadow (already on :active).
+     The stagger runs through the Web Animations API so nothing can be left hidden. */
+  @media (prefers-reduced-motion: reduce){ .btn{transition:none} }
 </style>
 </head>
 <body data-template="sizzle" data-niche="food">
@@ -202,5 +207,21 @@
   </footer>
 
 </div>
-</body>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = [].slice.call(document.querySelectorAll('.card'));
+  function ticket(el, delay){
+    if(!el || !el.animate) return;
+    var opts = {duration: reduce ? 140 : 280, delay: reduce ? 0 : delay, easing: 'cubic-bezier(.24,1.35,.4,1)', fill: 'none'};
+    var frames = reduce ? [{opacity:0},{opacity:1}] : [{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'none'}];
+    try { var a = el.animate(frames, opts); setTimeout(function(){ if (a && a.playState !== 'finished') a.cancel(); }, 1600); } catch(e) {}
+  }
+  if(!('IntersectionObserver' in window)){ items.forEach(function(i,n){ ticket(i, n*55); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ ticket(e.target, Math.max(0,items.indexOf(e.target))*55); io.unobserve(e.target); } });
+  }, {rootMargin:'0px 0px -10% 0px'});
+  items.forEach(function(i){ io.observe(i); });
+})();
+</script></body>
 </html>
