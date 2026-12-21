@@ -37,7 +37,7 @@
   }
   function setQty(id, d) {
     var c = cart();
-    for (var i = 0; i < c.length; i++) if (c[i].id === id) { c[i].qty += d; if (c[i].qty < 1) c.splice(i, 1); break; }
+    for (var i = 0; i < c.length; i++) if (c[i].id === id) { c[i].qty = Math.max(1, c[i].qty + d); break; }
     write(KEY, c); badge(); renderCart();
   }
   function del(id) { write(KEY, cart().filter(function (i) { return i.id !== id; })); badge(); renderCart(); }

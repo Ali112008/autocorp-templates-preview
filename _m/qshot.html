@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff}iframe{border:0;display:block;width:390px;height:430px}</style></head><body>
+<iframe id="f"></iframe>
+<script>
+var s=new URLSearchParams(location.search), src=s.get('src'), n=parseInt(s.get('n')||'1',10);
+var f=document.getElementById('f');
+f.src='/'+src;
+f.onload=function(){ try{f.contentWindow.localStorage.clear();}catch(e){}
+  f.onload=function(){ setTimeout(function(){
+    var d=f.contentDocument,w=f.contentWindow;
+    function clickPlus(){
+      var p=d.querySelector('[data-act="plus"]');
+      if(p) p.click();
+    }
+    for(var i=0;i<n;i++) setTimeout(clickPlus, 300+i*400);
+  }, 500); };
+  f.src='/'+src+(src.indexOf('?')>=0?'&':'?')+'seed=cart';
+};
+</script></body></html>

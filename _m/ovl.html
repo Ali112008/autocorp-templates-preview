@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><title>v</title><style>html,body{margin:0}iframe{border:0;position:absolute;left:0;top:0}</style></head><body>
+<script>
+var pages=["atelier-estates/about.html","atelier-estates/cart.html","atelier-estates/index.html","atelier-estates/payment.html","atelier-estates/receipt.html","atelier-estates/residence.html","atelier-estates/residences.html","canvas-ed/about.html","canvas-ed/cart.html","canvas-ed/catalog.html","canvas-ed/details.html","canvas-ed/index.html","canvas-ed/payment.html","canvas-ed/receipt.html","cartpulse/about.html","cartpulse/aisles.html","cartpulse/cart.html","cartpulse/home.html","cartpulse/index.html","cartpulse/payment.html","cartpulse/product.html","cartpulse/receipt.html","greenroot/about.html","greenroot/box.html","greenroot/cart.html","greenroot/index.html","greenroot/payment.html","greenroot/receipt.html","greenroot/shop.html","lumina-care/about.html","lumina-care/cart.html","lumina-care/index.html","lumina-care/payment.html","lumina-care/receipt.html","lumina-care/services.html","lumina-care/visit.html","maison-form/about.html","maison-form/cart.html","maison-form/catalog.html","maison-form/details.html","maison-form/index.html","maison-form/payment.html","maison-form/receipt.html","pulse-lab/about.html","pulse-lab/cart.html","pulse-lab/catalog.html","pulse-lab/details.html","pulse-lab/index.html","pulse-lab/payment.html","pulse-lab/receipt.html","roastline/about.html","roastline/cart.html","roastline/index.html","roastline/item.html","roastline/menu.html","roastline/payment.html","roastline/receipt.html","sizzle/about.html","sizzle/cart.html","sizzle/dish.html","sizzle/index.html","sizzle/menu.html","sizzle/payment.html","sizzle/receipt.html","vectorflow/about.html","vectorflow/cart.html","vectorflow/catalog.html","vectorflow/details.html","vectorflow/index.html","vectorflow/payment.html","vectorflow/receipt.html"],
+W=[390,1440], out=[], i=0, j=0;
+function txt(e){return (e.textContent||'').replace(/\s+/g,' ').trim().slice(0,22);}
+function inter(a,b){var x=Math.min(a.right,b.right)-Math.max(a.left,b.left), y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top); return x>2&&y>2?x*y:0;}
+function next(){
+  if(i>=pages.length){document.title=JSON.stringify(out);return;}
+  if(j>=W.length){j=0;i++;}
+  if(i>=pages.length){document.title=JSON.stringify(out);return;}
+  var p=pages[i], w=W[j++];
+  var f=document.createElement('iframe'); f.style.width=w+'px'; f.style.height='1000px'; f.src='/templates/'+p;
+  document.body.appendChild(f);
+  f.onload=function(){setTimeout(function(){
+    var d=f.contentDocument, win=f.contentWindow, bad=[];
+    var els=d.querySelectorAll('h1,h2,h3,h4,p,span,div,a,button,li,td,strong,b');
+    for(var k=0;k<els.length;k++){
+      var e=els[k]; if(!txt(e)) continue;
+      var kids=[], ch=e.children;
+      for(var q=0;q<ch.length;q++){
+        var c=ch[q], cs=win.getComputedStyle(c);
+        if(cs.display==='none'||cs.position==='absolute'||cs.position==='fixed') continue;
+        if(!txt(c)) continue;
+        kids.push(c);
+      }
+      for(var a=0;a<kids.length;a++) for(var b=a+1;b<kids.length;b++){
+        var ra=kids[a].getBoundingClientRect(), rb=kids[b].getBoundingClientRect();
+        if(ra.width<4||rb.width<4) continue;
+        var ar=inter(ra,rb);
+        if(!ar) continue;
+        var small=Math.min(ra.width*ra.height, rb.width*rb.height);
+        if(ar > small*0.18) bad.push([('<'+(e.tagName+'.'+((e.className||'')+'').toString())+'>').slice(0,46), txt(kids[a]), txt(kids[b]), Math.round(ar/Math.max(1,small)*100)]);
+      }
+    }
+    if(bad.length) out.push([p,w,bad.slice(0,5),bad.length]);
+    f.remove(); next();
+  },320);};
+}
+next();
+</script></body></html>

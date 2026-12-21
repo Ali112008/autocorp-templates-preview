@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><title>c</title><style>html,body{margin:0}iframe{border:0;position:absolute;left:0;top:0}</style></head><body>
+<script>
+var pages=["atelier-estates/about.html","atelier-estates/cart.html","atelier-estates/index.html","atelier-estates/payment.html","atelier-estates/receipt.html","atelier-estates/residence.html","atelier-estates/residences.html","canvas-ed/about.html","canvas-ed/cart.html","canvas-ed/catalog.html","canvas-ed/details.html","canvas-ed/index.html","canvas-ed/payment.html","canvas-ed/receipt.html","cartpulse/about.html","cartpulse/aisles.html","cartpulse/cart.html","cartpulse/home.html","cartpulse/index.html","cartpulse/payment.html","cartpulse/product.html","cartpulse/receipt.html","greenroot/about.html","greenroot/box.html","greenroot/cart.html","greenroot/index.html","greenroot/payment.html","greenroot/receipt.html","greenroot/shop.html","lumina-care/about.html","lumina-care/cart.html","lumina-care/index.html","lumina-care/payment.html","lumina-care/receipt.html","lumina-care/services.html","lumina-care/visit.html","maison-form/about.html","maison-form/cart.html","maison-form/catalog.html","maison-form/details.html","maison-form/index.html","maison-form/payment.html","maison-form/receipt.html","pulse-lab/about.html","pulse-lab/cart.html","pulse-lab/catalog.html","pulse-lab/details.html","pulse-lab/index.html","pulse-lab/payment.html","pulse-lab/receipt.html","roastline/about.html","roastline/cart.html","roastline/index.html","roastline/item.html","roastline/menu.html","roastline/payment.html","roastline/receipt.html","sizzle/about.html","sizzle/cart.html","sizzle/dish.html","sizzle/index.html","sizzle/menu.html","sizzle/payment.html","sizzle/receipt.html","vectorflow/about.html","vectorflow/cart.html","vectorflow/catalog.html","vectorflow/details.html","vectorflow/index.html","vectorflow/payment.html","vectorflow/receipt.html"],
+W=[390,760,1440], out=[], i=0, j=0;
+function next(){
+  if(i>=pages.length){document.title=JSON.stringify(out);return;}
+  if(j>=W.length){j=0;i++;}
+  if(i>=pages.length){document.title=JSON.stringify(out);return;}
+  var p=pages[i], w=W[j++];
+  var f=document.createElement('iframe'); f.style.width=w+'px'; f.style.height='1000px'; f.src='/templates/'+p;
+  document.body.appendChild(f);
+  f.onload=function(){setTimeout(function(){
+    var d=f.contentDocument, win=f.contentWindow, bad=[];
+    var els=d.querySelectorAll('button,a[class*=btn],a[class*=pill],a[class*=cta],.mbtn,.mcart,.sh-add,.sh-buy,.cp-add,.cp-buy,.sh-qty button,.cp-qty button,.mpanel a,.mpanel button');
+    for(var k=0;k<els.length;k++){
+      var e=els[k], s=win.getComputedStyle(e), r=e.getBoundingClientRect();
+      if(s.display==='none'||s.visibility==='hidden'||r.width===0||r.height===0) continue;
+      var cls=(e.className&&e.className.toString())||'';
+      if(e.closest('.mpanel')&&e.closest('.mpanel').getAttribute('data-open')!=='1') continue;
+      var issues=[];
+      var hid=(s.overflow==='hidden'||s.overflowX==='hidden'||s.overflowY==='hidden'||s.overflow==='clip');
+      if(hid&&e.scrollWidth>e.clientWidth+1) issues.push('clipX'+(e.scrollWidth-e.clientWidth));
+      if(hid&&e.scrollHeight>e.clientHeight+1) issues.push('clipY'+(e.scrollHeight-e.clientHeight));
+      if(!hid&&s.whiteSpace==='nowrap'&&e.scrollWidth>e.clientWidth+1) issues.push('trunc'+(e.scrollWidth-e.clientWidth));
+      var icons=e.querySelectorAll('svg,img');
+      for(var z=0;z<icons.length;z++){var ir=icons[z].getBoundingClientRect(); if(ir.width<6||ir.height<6) issues.push('icon0:'+icons[z].tagName);
+        if(ir.right>r.right+2||ir.left<r.left-2||ir.bottom>r.bottom+2||ir.top<r.top-2) issues.push('iconOut:'+icons[z].tagName);}
+      if(r.height<24&&(e.textContent||'').trim()) issues.push('short'+Math.round(r.height));
+      if(e.scrollWidth>e.clientWidth+1) issues.push('sw'+(e.scrollWidth-e.clientWidth));
+      if(e.scrollHeight>e.clientHeight+1) issues.push('sh'+(e.scrollHeight-e.clientHeight));
+
+      if(issues.length){
+        var txt=(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,24);
+        bad.push([(e.tagName+'.'+cls).slice(0,44), txt, issues.slice(0,3).join(',')]);
+      }
+    }
+    if(bad.length) out.push([p,w,bad.slice(0,6),bad.length]);
+    f.remove(); next();
+  },320);};
+}
+next();
+</script></body></html>

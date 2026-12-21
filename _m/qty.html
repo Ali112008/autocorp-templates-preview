@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><title>q</title></head><body>
+<script>
+var T=['atelier-estates','canvas-ed','cartpulse','greenroot','lumina-care','maison-form','pulse-lab','roastline','sizzle','vectorflow'];
+var out=[], i=0;
+function step(){
+  if(i>=T.length){document.title=JSON.stringify(out);return;}
+  var t=T[i];
+  var f=document.createElement('iframe'); f.style.width='1200px'; f.style.height='900px'; f.src='/templates/'+t+'/cart.html';
+  document.body.appendChild(f);
+  f.onload=function(){
+    try{f.contentWindow.localStorage.clear();}catch(e){}
+    f.onload=function(){ setTimeout(function(){ test(f.contentWindow,f.contentDocument,t); }, 600); };
+    f.src='/templates/'+t+'/cart.html?seed=cart';
+  };
+}
+function qty(d){ var r=d.querySelector('.sh-qty span,.cp-qty span'); return r?r.textContent.trim():'none'; }
+function btns(d,act){ return d.querySelectorAll('[data-act="'+act+'"]'); }
+function test(w,d,t){
+  var row=d.querySelector('.sh-row,.cp-row');
+  var res={t:t,row:!!row};
+  if(!row){ out.push(res); i++; step(); return; }
+  res.q0=qty(row);
+  var p=btns(d,'plus'), m=btns(d,'minus');
+  res.nplus=p.length; res.nminus=m.length;
+  if(p[0]) p[0].click();
+  setTimeout(function(){
+    res.q1=qty(d.querySelector('.sh-row,.cp-row'));
+    if(p[0]) p[0].click();
+    setTimeout(function(){
+      res.q2=qty(d.querySelector('.sh-row,.cp-row'));
+      var m2=btns(d,'minus');
+      if(m2[0]) m2[0].click();
+      setTimeout(function(){
+        res.q3=qty(d.querySelector('.sh-row,.cp-row'));
+        var m3=btns(d,'minus');
+        if(m3[0]) m3[0].click();
+        setTimeout(function(){
+          res.q4=qty(d.querySelector('.sh-row,.cp-row'));
+          res.rows=d.querySelectorAll('.sh-row,.cp-row').length;
+          out.push(res); i++; step();
+        },250);
+      },250);
+    },250);
+  },250);
+}
+step();
+</script></body></html>

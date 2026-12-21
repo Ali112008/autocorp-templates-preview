@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0}iframe{border:0}</style></head><body>
+<iframe id="f" style="width:1440px;height:900px" src="/templates/sizzle/menu.html?lang=ar"></iframe>
+<pre id="out"></pre>
+<script>
+document.getElementById('f').onload=function(){setTimeout(function(){
+ var f=document.getElementById('f'),d=f.contentDocument,w=f.contentWindow,o=[];
+ function info(el,label){if(!el){o.push(label+': none');return;}var r=el.getBoundingClientRect(),s=w.getComputedStyle(el);
+  o.push(label+' rect='+[r.left,r.top,r.width,r.height].map(Math.round).join(',')+' disp='+s.display+' pos='+s.position+' ws='+s.whiteSpace+' fs='+s.fontSize+' lh='+s.lineHeight+' mi='+s.marginInlineStart+' ov='+s.overflow);}
+ var h2=d.querySelector('.dishcard h2'); info(h2,'h2');
+ if(h2){var ks=h2.children; info(ks[0],'name'); info(ks[1],'price');}
+ document.getElementById('out').textContent=o.join('\n');
+},1500);};
+</script></body></html>

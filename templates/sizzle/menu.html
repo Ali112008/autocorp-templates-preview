@@ -148,6 +148,11 @@
   html[dir="rtl"] .card .label{height:auto!important;min-height:54px;padding-block:7px}
   html[dir="rtl"] .card .name,html[dir="rtl"] .card h3,html[dir="rtl"] .card .title{line-height:1.4!important;
     white-space:normal!important;overflow:visible!important;text-overflow:clip!important;padding-block:2px}
+  html[dir="rtl"] .card .label{flex-direction:column;align-items:flex-start;justify-content:center;
+    gap:2px;height:auto!important;min-height:54px;padding-block:8px}
+  html[dir="rtl"] .card .price{order:2}
+  html[dir="rtl"] .dishcard h2,html[dir="rtl"] .card h2{display:flex;flex-direction:column;align-items:flex-start;gap:2px;white-space:normal}
+  html[dir="rtl"] .dishcard .price,html[dir="rtl"] .card .price{margin-inline-start:0}
   html[dir="rtl"] .arw,html[dir="rtl"] svg.arw,html[dir="rtl"] .arrow{transform:scaleX(-1)}
   .lang{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;
     border:1px solid currentColor;font:600 12px/1 'Readex Pro',system-ui,sans-serif;flex:0 0 auto}
@@ -400,7 +405,7 @@
   });
 })();</script>
 
-<script src="shop.js"></script>
+
 <script id="lang-switch">
 (function(){
   var KEY = 'ac-lang';

@@ -40,8 +40,7 @@
     var c = cart();
     for (var i = 0; i < c.length; i++) {
       if (c[i].id === id) {
-        c[i].qty += delta;
-        if (c[i].qty < 1) c.splice(i, 1);
+        c[i].qty = Math.max(1, c[i].qty + delta);
         break;
       }
     }
