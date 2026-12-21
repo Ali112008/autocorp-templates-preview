@@ -21,6 +21,12 @@ PAGEBAR = """  <a href="index.html"><span data-ar="البورد" data-en="Board"
 
 EXTRA = """
   html body{background:var(--pg-bg)}
+  @media (min-width:1101px){
+    html{padding-bottom:0}
+    html body{display:flex;flex-direction:column;min-height:100vh;padding-bottom:0;box-sizing:border-box}
+    html main{flex:1 0 auto}
+    html body .foot{margin-bottom:58px}
+  }
   html body .foot{height:auto;min-height:96px;margin-bottom:64px;padding-block:26px}
   .cp-hero{background:#E7F3E7;padding:34px 72px 30px}
   .cp-hero .pg-kicker{color:#173D30}
@@ -99,12 +105,14 @@ EXTRA = """
   .cp-prod .go{display:inline-block;margin-top:10px;font-family:var(--pg-ui);font-weight:600;font-size:12px;
     background:var(--pg-ink);color:#fff;border-radius:999px;padding:8px 14px;text-decoration:none}
   .cp-prod .prev{display:inline-block;margin-top:10px;font-family:var(--pg-ui);font-size:12px;color:#567260;text-decoration:none}
-  .cp-detail{display:grid;grid-template-columns:340px 1fr 320px;gap:40px;align-items:start;padding:26px 72px 40px}
+  .cp-detail{display:grid;grid-template-columns:470px minmax(0,1fr) 285px;gap:44px;align-items:start;
+    padding:26px 66px 30px}
+  .cp-detail .txt{max-width:420px;justify-self:start}
   .cp-detail .txt h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1.1;margin:8px 0 0;color:var(--pg-ink)}
   .cp-detail .txt p{font-family:var(--pg-ui);font-size:15px;line-height:1.7;color:#3D5A4C;margin:12px 0 0}
   .cp-detail .meta{font-family:var(--pg-ui);font-size:13px;color:#567260;margin:12px 0 0}
   .cp-detail .price{font-family:var(--pg-ui);font-weight:600;font-size:18px;color:var(--pg-ink);margin:10px 0 0}
-  .cp-detail .shot{aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:#EAF4EA}
+  .cp-detail .shot{aspect-ratio:1/1;overflow:hidden;border-radius:12px;background:#EAF4EA}
   .cp-detail .shot img{width:100%;height:100%;object-fit:cover;display:block}
   .cp-empty{background:#EAF4EA;border:1px solid #D6E7D6;border-radius:12px;padding:22px 24px}
   .cp-empty h3{font-family:var(--pg-ui);font-weight:600;font-size:15px;margin:0;color:var(--pg-ink)}
@@ -186,10 +194,10 @@ AISLES = """
     T('جهّز المطبخ في زيارة واحدة.', 'Restock the kitchen in one trip.'),
     T('كل الأقسام', 'All aisles'), T('منتجات طازجة', 'Fresh produce'), T('مؤونة المطبخ', 'Pantry staples'),
     T('المخبوزات', 'The bakery'), T('مبردات وألبان', 'Chilled & dairy'),
-    prod('harvest-box.jpg', 'منتجات طازجة', 'Fresh produce', 'صندوق خضار السوق', 'Market veg box', 165, 'product.html', True)
-    + prod('harvest-basket.jpg', 'مؤونة المطبخ', 'Pantry staples', 'طقم مؤونة البداية', 'Pantry starter set', 220, 'product.html')
-    + prod('garden-greens.jpg', 'المخبوزات', 'The bakery', 'خبز الساوردو', 'Bakery sourdough', 85, 'product.html')
-    + prod('rainbow-carrots.jpg', 'مبردات وألبان', 'Chilled & dairy', 'تشكيلة ألبان مبردة', 'Chilled dairy selection', 145, 'product.html'),
+    prod('card-fresh.png', 'منتجات طازجة', 'Fresh produce', 'صندوق خضار السوق', 'Market veg box', 165, 'product.html', True)
+    + prod('card-pantry.png', 'مؤونة المطبخ', 'Pantry staples', 'طقم مؤونة البداية', 'Pantry starter set', 220, 'product.html')
+    + prod('card-bakery.png', 'المخبوزات', 'The bakery', 'خبز الساوردو', 'Bakery sourdough', 85, 'product.html')
+    + prod('card-chilled.png', 'مبردات وألبان', 'Chilled & dairy', 'تشكيلة ألبان مبردة', 'Chilled dairy selection', 145, 'product.html'),
 )
 
 DETAIL = """
@@ -348,15 +356,15 @@ HOME = """
   <h2 class="cp-h2">%s</h2>
   <div class="cp-grid3">
     <article class="cp-prod">
-      <div class="ph"><img src="img/harvest-box.jpg" alt="Fresh produce"></div>
+      <div class="ph"><img src="img/card-fresh.png" alt="Fresh produce"></div>
       <div class="b"><h3>%s</h3><a class="go" href="aisles.html">%s</a></div>
     </article>
     <article class="cp-prod">
-      <div class="ph"><img src="img/harvest-basket.jpg" alt="Pantry staples"></div>
+      <div class="ph"><img src="img/card-pantry.png" alt="Pantry staples"></div>
       <div class="b"><h3>%s</h3><a class="go" href="aisles.html">%s</a></div>
     </article>
     <article class="cp-prod">
-      <div class="ph"><img src="img/garden-greens.jpg" alt="The bakery"></div>
+      <div class="ph"><img src="img/card-bakery.png" alt="The bakery"></div>
       <div class="b"><h3>%s</h3><a class="go" href="aisles.html">%s</a></div>
     </article>
   </div>

@@ -77,8 +77,13 @@ captured inside a 390px iframe. `shoot390.py` writes the wrapper into
 - `make_index.py` builds the CARTPULSE reference board: 18-tile payment state
   grid, frame images in `templates/cartpulse/board/*.jpg` (regenerate those by
   capturing the live pages, then trimming).
-- Four product photos in the CARTPULSE aisles grid are still placeholders taken
-  from the GREENROOT produce set; the Figma product photos are not exported yet.
+- CARTPULSE aisle cards use the four Figma exports: `img/card-fresh.png`,
+  `card-pantry.png`, `card-bakery.png`, `card-chilled.png` (303-314px wide; the
+  larger Figma exports would sharpen them on retina screens).
+- `_frames_all.py` regenerates every board frame: it screenshots each live page
+  inside a same-origin 1440x1000 (or 390x820) iframe with the review bar and the
+  mobile nav hidden, trims the tail, and writes `templates/cartpulse/board/*.jpg`.
+  Run it after any page change, then `make_index.py`.
 
 ## CARTPULSE shop flow (`templates/cartpulse/shop.js`)
 
@@ -94,3 +99,16 @@ The cart, checkout and receipt are live, client-side only:
 - `mobile_nav.py` injects the `shop.js` tag into every CARTPULSE page.
 - Demo seeding for screenshots: `?seed=cart` fills the cart, `?seed=order`
   creates a demo order. Nothing else depends on those params.
+
+### Per-template values (Ali, 21 Dec 7:03 pm)
+
+Each template keeps its own order prefix and its own delivery fee; neither is
+shared:
+
+| template | order prefix | delivery (EGP) |
+| --- | --- | --- |
+| CARTPULSE | `CP-2026-0001` | 25 |
+
+Set both as constants at the top of the template's `shop.js` (`PREFIX`,
+`DELIVERY`) when the flow is copied to the other nine. The receipt prints the
+customer name, mobile and address of the order it renders.

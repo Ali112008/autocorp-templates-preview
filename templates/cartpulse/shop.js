@@ -176,6 +176,7 @@
       '<div class="cp-receipt-items">' + items + '</div>' +
       '<div class="cp-line cp-total"><span>' + L('الإجمالي', 'Total') + '</span><span>' + money(o.total) + '</span></div>' +
       '<p class="rn">' + L('طريقة الدفع', 'Payment method') + ': ' + esc(isEN() ? o.method_en : o.method_ar) + ' · ' + dateTxt + '</p>' +
+      '<p class="rn">' + L('التوصيل إلى', 'Deliver to') + ': ' + esc(o.name) + ' · <bdi dir="ltr" class="cp-ltr">' + esc(o.phone) + '</bdi> · ' + esc(o.address) + '</p>' +
       '<p class="rn">' + L('تم تجهيز الدفعة، وفي انتظار تأكيد الطلب من المتجر.',
         'Wallet transfers are verified before dispatch. Cash orders are paid at delivery.') + '</p>' +
       '<a class="rb" href="aisles.html">' + L('العودة إلى السوق', 'Back to the market') + '</a></div>';

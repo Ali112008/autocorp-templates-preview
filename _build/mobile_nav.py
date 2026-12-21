@@ -137,7 +137,8 @@ def strip_old(html):
     html = re.sub(r'<style id="mnav-css">[\s\S]*?</style>\s*', '', html)
     html = re.sub(r'<nav class="mnav"[\s\S]*?</nav>\s*', '', html)
     html = re.sub(r'<div class="pg-bar"[\s\S]*?</div>\s*(?:<script>[\s\S]*?</script>)?\s*', '', html)
-    html = re.sub(r'<script>\(function\(\)\{var b=document\.querySelector\(\'\.mnav[\s\S]*?</script>\s*', '', html)
+    html = re.sub(r"<script>\(function\(\)\{\s*var b=document\.querySelector\([\'\"]\.mnav[\s\S]*?</script>\s*", "", html)
+    html = re.sub(r'<script>\(function\(\)\{if\(location\.hash[\s\S]*?</script>\s*', '', html)
     return html
 
 
@@ -153,18 +154,22 @@ def build(slug, cfg):
         html = strip_old(html)
         css = CSS % cfg
         nav = ('<nav class="mnav" aria-label="Mobile / الموبايل">'
-               '<a class="mbrand" href="index.html"><span data-ar="%s" data-en="%s">%s</span></a>'
+               '<a class="mbrand" href="%s"><span data-ar="%s" data-en="%s">%s</span></a>'
                '<button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button>'
                '<div class="mpanel" id="mpanel" data-open="0">%s</div></nav>') % (
-                   brand, brand, brand, ''.join(links(cfg, f)))
+                   cfg['pages'][0][0], brand, brand, brand, ''.join(links(cfg, f)))
         bar = ('<div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">\n  %s\n</div>\n'
                '<script>(function(){var h=location.hash;if(!h)return;'
                'document.querySelectorAll(\'a[href$=".html"],a[href*=".html#"]\').forEach(function(a){'
                'var u=a.getAttribute(\'href\').split(\'#\')[0];a.setAttribute(\'href\',u+h);});})();</script>') % (
-                   '\n  '.join(links(cfg, f)))
+                   '\n  '.join(links(cfg, f))) + (
+                   '<script>(function(){if(location.hash.indexOf("en")<0)return;'
+                   'document.querySelectorAll(".pg-bar [data-en],.mnav [data-en]").forEach(function(s){'
+                   's.textContent=s.getAttribute("data-en");});})();</script>')
         html = html.replace('</head>', css + '</head>', 1) if '</head>' in html else css + html
+        extra = '<script src="shop.js"></script>\n' if slug == 'cartpulse' else ''
         if '</body>' in html:
-            html = html.replace('</body>', nav + '\n' + bar + '\n' + JS + '\n</body>')
+            html = html.replace('</body>', nav + '\n' + bar + '\n' + JS + '\n' + extra + '</body>')
         else:
             html += nav + bar + JS
         io.open(p, 'w', encoding='utf-8').write(html)
