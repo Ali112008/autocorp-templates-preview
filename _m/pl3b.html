@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><pre id="o" style="font:12px monospace">…</pre>
+<iframe id="f" style="width:320px;height:3000px;border:0" src="/templates/pulse-lab/index.html"></iframe>
+<script>
+setTimeout(function(){
+ var f=document.getElementById('f'),d=f.contentDocument,w=f.contentWindow;
+ var o=[];o.push('scrollWidth='+d.documentElement.scrollWidth+' clientWidth='+d.documentElement.clientWidth);
+ var b=d.querySelector('.tracks .head .btn'), r=b.getBoundingClientRect();
+ o.push('btn left='+Math.round(r.left)+' right='+Math.round(r.right)+' w='+Math.round(r.width)+' top='+Math.round(r.top+w.scrollY));
+ var hh=d.querySelector('.tracks .head h2').getBoundingClientRect();
+ o.push('h2 left='+Math.round(hh.left)+' right='+Math.round(hh.right));
+ document.getElementById('o').textContent=o.join('\n');
+},1500);
+</script>
