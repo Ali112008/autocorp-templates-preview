@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-title-ar="روستلاين — من نحن والتواصل" data-title-en="ROASTLINE — About &amp; contact">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROASTLINE — About &amp; contact</title>
+<meta name="description" content="Small-batch coffee, laminated pastry and a corner of Brooklyn to make your own.">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:var(--ui);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .page{max-width:1440px;margin:0 auto;overflow:hidden;position:relative}
+
+  /* masthead */
+  .mast{background:var(--night);color:var(--cream);height:86px;padding:0 64px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand .mark{width:26px;height:26px;flex:none;color:var(--cream)}
+  .brand .name{font-family:var(--serif);font-weight:400;font-size:var(--wordmark-size);
+    line-height:var(--wordmark-lh);color:var(--cream)}
+  .nav{display:flex;align-items:center;gap:66px;margin-left:auto;margin-right:103px;font-family:var(--nav);
+    font-weight:500;font-size:var(--nav-size);line-height:var(--nav-lh);letter-spacing:var(--nav-track);color:var(--cream)}
+  .nav a{color:var(--cream)}
+  .nav a[aria-current]{color:var(--amber);border-bottom:1px solid var(--amber);padding-bottom:6px}
+  .btn{display:inline-flex;align-items:center;gap:10px;height:34px;padding:0 16px;
+    background:var(--amber);color:var(--night);font-family:var(--nav);font-weight:500;
+    font-size:var(--btn-size);line-height:var(--btn-lh);letter-spacing:var(--btn-track);white-space:nowrap}
+
+  /* hero */
+  .hero{position:relative;height:601px;overflow:hidden;background:var(--night)}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .hero-copy{position:relative;z-index:2;padding:88px 0 0 64px;max-width:760px;
+    display:flex;flex-direction:column;align-items:flex-start}
+  .tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;background:var(--amber);
+    color:var(--night);font-family:var(--ui);font-size:var(--tag-size);line-height:var(--tag-lh);
+    letter-spacing:var(--tag-track);text-transform:uppercase}
+  .hero-copy h1{margin:55px 0 0;font-family:var(--serif);font-weight:400;font-size:var(--h1-size);
+    line-height:var(--h1-lh);letter-spacing:var(--h1-track);color:var(--cream)}
+  .hero-copy p{margin:58px 0 0;font-family:var(--ui);font-weight:400;font-size:var(--lead-size);
+    line-height:var(--lead-lh);color:var(--cream);max-width:486px}
+  .hero-copy .btn{margin-top:39px;height:46px;padding:0 20px}
+  .fig{position:absolute;right:64px;bottom:52px;z-index:2;font-family:var(--ui);font-size:var(--fig-size);
+    line-height:var(--fig-lh);letter-spacing:var(--fig-track);text-transform:uppercase;color:var(--cream)}
+
+  /* rust band */
+  .band{background:var(--rust);color:var(--cream);height:53px;padding:0 64px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px;
+    font-family:var(--ui);font-size:var(--band-size);line-height:var(--band-lh);
+    letter-spacing:var(--band-track);text-transform:uppercase}
+
+  /* the counter */
+  .counter{padding:18px 64px 0}
+  .eyebrow{margin:0;font-family:var(--ui);font-size:var(--eyebrow-size);line-height:var(--eyebrow-lh);
+    letter-spacing:var(--eyebrow-track);text-transform:uppercase;color:var(--rust)}
+  .counter h2{margin:21px 0 0;font-family:var(--serif);font-weight:400;font-size:var(--h2-size);
+    line-height:var(--h2-lh);color:var(--night)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:34px}
+  .card{background:var(--card);padding:8px 8px 12px}
+  .card .shot{height:213px;overflow:hidden;background:#E4D9C6}
+  .card .shot img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .card .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:15px;padding:0 10px}
+  .card .name{font-family:var(--serif);font-weight:400;font-size:var(--card-name-size);
+    line-height:var(--card-name-lh);color:var(--night)}
+  .card .price{font-family:var(--ui);font-size:var(--card-price-size);line-height:var(--card-price-lh);color:var(--rust)}
+  .card .rule{height:1px;background:var(--rule);margin:12px 10px 0}
+  .card .link{display:inline-flex;align-items:center;gap:8px;margin:14px 10px 0;
+    font-family:var(--ui);font-size:var(--card-link-size);line-height:var(--card-link-lh);
+    letter-spacing:var(--card-link-track);text-transform:uppercase;color:var(--rust)}
+
+  /* footer */
+  .foot{background:var(--night);color:var(--cream);height:139px;padding:0 64px;margin-top:90px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .foot .left{display:flex;align-items:center;gap:14px}
+  .foot .mark{width:26px;height:26px;flex:none;color:var(--cream)}
+  .foot .markname{font-family:var(--serif);font-weight:400;font-size:var(--foot-mark-size);
+    line-height:var(--foot-mark-lh);color:var(--cream)}
+  .foot .tagline{margin:8px 0 0 40px;font-family:var(--ui);font-size:var(--foot-tag-size);
+    line-height:var(--foot-tag-lh);letter-spacing:var(--foot-tag-track);text-transform:uppercase;color:var(--amber-deep)}
+  .foot .right{text-align:end;font-family:var(--ui);font-size:var(--foot-line-size);
+    line-height:var(--foot-line-lh);color:var(--amber-deep)}
+
+  @media (max-width:1100px){
+    .mast{height:auto;padding:16px 20px;flex-wrap:wrap;gap:12px}
+    .brand .name{font-size:28px;line-height:28px}
+    .nav{display:none}
+    .hero{height:auto;padding-bottom:28px}
+    .hero-copy{padding:40px 20px 0;max-width:none}
+    /* on a phone the hero photo is cropped to its busy centre, so the copy gets a scrim to stay legible */
+    .hero::before{content:"";position:absolute;inset:0;z-index:1;
+      background:linear-gradient(180deg,rgba(26,15,10,.86),rgba(26,15,10,.55) 55%,rgba(26,15,10,.86))}
+    .hero-copy{position:relative;z-index:2}
+    .hero-copy h1{font-size:44px;line-height:44px;margin-top:20px}
+    .hero-copy p{font-size:15px;line-height:24px;margin-top:22px}
+    .fig{right:20px;bottom:10px}
+    .band{height:auto;padding:14px 20px;flex-direction:column;align-items:flex-start;gap:8px}
+    .counter{padding:34px 20px 0}
+    .counter h2{font-size:34px;line-height:38px}
+    .cards{grid-template-columns:1fr;gap:22px;margin-top:24px}
+    .card .shot{height:200px}
+    .foot{height:auto;padding:24px 20px;flex-direction:column;align-items:flex-start;gap:12px;margin-top:36px}
+    .foot .right{text-align:start}
+  }
+
+  .card:hover{box-shadow:0 0 0 1px var(--amber)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Markazi+Text:wght@500;600;700&family=Readex+Pro:wght@400;600&display=swap">
+<style id="ar-en">
+  /* typography: this template's own pair — Markazi Text for headings, Readex Pro for body and secondary
+     copy. Arabic is the base language; the AR/EN control swaps the copy and the page direction. */
+  :root{--ar-head:'Markazi Text',system-ui,sans-serif;--ar-body:'Readex Pro',system-ui,sans-serif}
+  body,p,span,a,div,li,blockquote,button,small,b,i,strong,em,sup,td,th,label,input{font-family:var(--ar-body)!important}
+  h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h1 em,h2 em,h3 em,h1 b,h2 b,h3 b,
+  .display,.serif,.wordmark,.mark,.logo,.brand,.name,.markname,.brand-name{font-family:var(--ar-head)!important;font-weight:700!important}
+  html[dir="rtl"] body,html[dir="rtl"] p,html[dir="rtl"] span,html[dir="rtl"] a,html[dir="rtl"] div,
+  html[dir="rtl"] li,html[dir="rtl"] blockquote,html[dir="rtl"] button,html[dir="rtl"] h1,html[dir="rtl"] h2,
+  html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0!important;text-transform:none!important}
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.35!important;white-space:normal!important;max-width:100%!important}
+  @media (min-width:701px){
+    html[dir="rtl"] h1,html[dir="rtl"] h1 em,html[dir="rtl"] h1 span{font-size:56px!important;line-height:1.32!important}
+    html[dir="rtl"] h2,html[dir="rtl"] h2 span{font-size:40px!important;line-height:1.34!important}
+  }
+  html[dir="rtl"] .card .label{height:auto!important;min-height:54px;padding-block:7px}
+  html[dir="rtl"] .card .name,html[dir="rtl"] .card h3,html[dir="rtl"] .card .title{line-height:1.4!important;
+    white-space:normal!important;overflow:visible!important;text-overflow:clip!important;padding-block:2px}
+  html[dir="rtl"] .arw,html[dir="rtl"] svg.arw,html[dir="rtl"] .arrow{transform:scaleX(-1)}
+  .lang{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;
+    border:1px solid currentColor;font:600 12px/1 'Readex Pro',system-ui,sans-serif;flex:0 0 auto}
+  .lang button{appearance:none;background:none;border:0;font:inherit;color:inherit;padding:0 9px;height:26px;
+    border-radius:999px;cursor:pointer;opacity:.5}
+  .lang button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
+  @media (max-width:700px){ .lang{height:28px;font-size:11px} .lang button{height:22px;padding:0 6px} }
+  html[dir="rtl"] .hero > img{transform:scaleX(-1)}
+  @media (min-width:701px){html[dir="rtl"] .hero-copy{padding-right:64px!important;padding-left:0!important}}
+</style>
+<style id="latin-digits">html[dir="rtl"] body,html[dir="rtl"] body *{font-feature-settings:"locl" 0;}.price,.amt,.step-k,.steps a,.steps span,.qty span,.wallet span,.sum .row span,.facts li span,.line .amt{white-space:nowrap;}</style><style id="pgvars">:root{
+  --pg-ink:#2A1A12; --pg-bg:#FFF5E5; --pg-card:#FAEFDB; --pg-soft:#F2E4CC; --pg-line:#DCCDB6;
+  --pg-accent:#833D29; --pg-on-accent:#FFF5E5; --pg-muted:#603C2C;
+  --pg-display:var(--family-display); --pg-ui:var(--family-ui);
+  --pg-radius:2px; --pg-radius-btn:2px;
+  --pg-bar:#321E16; --pg-barline:#321E16; --pg-bartext:#FFF5E5;
+}</style>
+<style id="pages">
+  html{padding-bottom:58px}
+  body{padding-bottom:58px}
+  .foot{margin-bottom:58px;height:auto}
+  .sheet{max-width:1180px;margin:0 auto;padding:56px 48px 120px}
+  .kicker{font-family:var(--pg-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-accent);font-weight:600}
+  .sheet h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(38px,5.6vw,72px);line-height:1.06;margin:14px 0 0;color:var(--pg-ink)}
+  .sheet .lead{max-width:64ch;margin:18px 0 0;font-family:var(--pg-ui);font-size:17px;line-height:1.7;color:var(--pg-muted)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:44px}
+  .card{display:flex;flex-direction:column;background:var(--pg-card);border:1px solid var(--pg-line);border-radius:var(--pg-radius);overflow:hidden}
+  .card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--pg-soft)}
+  .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .body{padding:18px 20px 22px}
+  .card .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .card h2{font-family:var(--pg-display);font-weight:400;font-size:26px;line-height:1.2;margin:0;color:var(--pg-ink)}
+  .card .price{font-family:var(--pg-ui);font-weight:600;font-size:15px;color:var(--pg-accent);white-space:nowrap}
+  .card p{margin:10px 0 0;font-family:var(--pg-ui);font-size:14px;line-height:1.7;color:var(--pg-muted)}
+  .card .go{margin-top:14px;display:inline-block;font-family:var(--pg-ui);font-weight:600;font-size:13px;color:var(--pg-ink);text-decoration:none;border-bottom:1px solid var(--pg-accent);padding-bottom:2px}
+  .detail{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;margin-top:40px}
+  .detail .shot{border-radius:var(--pg-radius);overflow:hidden;background:var(--pg-soft);aspect-ratio:1/1}
+  .detail .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .detail h2{font-family:var(--pg-display);font-weight:400;font-size:clamp(32px,4vw,54px);line-height:1.1;margin:0;color:var(--pg-ink)}
+  .detail .money{font-family:var(--pg-ui);font-weight:600;font-size:20px;color:var(--pg-accent);margin-top:10px}
+  .detail p{font-family:var(--pg-ui);font-size:16px;line-height:1.8;color:var(--pg-muted);margin:18px 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none;padding:0}
+  .chips li{font-family:var(--pg-ui);font-weight:600;font-size:12px;border:1px solid var(--pg-line);border-radius:999px;padding:7px 13px;background:var(--pg-soft);color:var(--pg-ink)}
+  .facts{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--pg-line)}
+  .facts li{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:13px 0;border-bottom:1px solid var(--pg-line);font-family:var(--pg-ui);font-size:14px}
+  .facts li > span:first-child{text-align:start;font-weight:600;color:var(--pg-ink)}
+  .facts li > span:last-child{text-align:end;color:var(--pg-muted)}
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--pg-accent);color:var(--pg-on-accent);font-family:var(--pg-ui);font-weight:600;font-size:14px;padding:14px 24px;text-decoration:none;border-radius:var(--pg-radius-btn)}
+  .ghost{display:inline-flex;align-items:center;gap:8px;margin-top:26px;margin-inline-start:14px;background:transparent;color:var(--pg-ink);font-family:var(--pg-ui);font-weight:600;font-size:14px;padding:14px 24px;text-decoration:none;border:1px solid var(--pg-ink);border-radius:var(--pg-radius-btn)}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+  .box{background:var(--pg-card);border:1px solid var(--pg-line);border-radius:var(--pg-radius);padding:26px 28px}
+  .box h3{font-family:var(--pg-display);font-weight:400;font-size:24px;margin:0 0 12px;color:var(--pg-ink)}
+  .box p{margin:0;font-family:var(--pg-ui);font-size:15px;line-height:1.8;color:var(--pg-muted)}
+  /* checkout */
+  .flow{max-width:1320px;margin:0 auto;padding:34px 56px 120px}
+  .steps{display:flex;align-items:center;gap:8px;font-family:var(--pg-ui);font-weight:600;font-size:12px}
+  .steps a,.steps span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);color:var(--pg-muted);text-decoration:none;background:var(--pg-card)}
+  .steps .on{border-color:var(--pg-accent);color:var(--pg-accent);background:transparent}
+  .step-k{font-family:var(--pg-ui);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-accent);margin:34px 0 0}
+  .flow h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.08;margin:12px 0 0;color:var(--pg-ink)}
+  .flow .sub{margin:10px 0 0;font-family:var(--pg-ui);font-size:16px;line-height:1.7;color:var(--pg-muted)}
+  .back{display:inline-block;margin-top:18px;font-family:var(--pg-ui);font-weight:600;font-size:14px;color:var(--pg-ink);text-decoration:none;border-bottom:1px solid var(--pg-accent);padding-bottom:2px}
+  .cols{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:start;margin-top:32px}
+  .panel{background:var(--pg-card);border:1px solid var(--pg-line);border-radius:var(--pg-radius);padding:8px 24px}
+  .line{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--pg-line)}
+  .line:last-child{border-bottom:0}
+  .line .ph{width:96px;height:72px;border-radius:calc(var(--pg-radius) - 2px);overflow:hidden;background:var(--pg-soft)}
+  .line .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .line h3{font-family:var(--pg-display);font-weight:400;font-size:21px;line-height:1.2;margin:0;color:var(--pg-ink)}
+  .line p{margin:4px 0 0;font-family:var(--pg-ui);font-size:13px;line-height:1.6;color:var(--pg-muted)}
+  .qty{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--pg-ui);font-weight:600;font-size:14px}
+  .qty button{width:30px;height:30px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-soft);color:var(--pg-ink);font-size:16px;cursor:pointer}
+  .line .amt{font-family:var(--pg-ui);font-weight:600;font-size:16px;color:var(--pg-ink)}
+  .sum h2{font-family:var(--pg-display);font-weight:400;font-size:26px;margin:0 0 6px;color:var(--pg-ink)}
+  .sum .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-family:var(--pg-ui);font-size:14px;color:var(--pg-muted);border-bottom:1px solid var(--pg-line)}
+  .sum .row.total{font-weight:600;font-size:16px;color:var(--pg-ink);border-bottom:0;padding-top:14px}
+  .pay-btn{display:block;text-align:center;margin-top:16px;background:var(--pg-accent);color:var(--pg-on-accent);font-family:var(--pg-ui);font-weight:600;font-size:15px;padding:15px 22px;text-decoration:none;border:0;border-radius:var(--pg-radius-btn);width:100%}
+  .demo{margin-top:26px;font-family:var(--pg-ui);font-size:12px;line-height:1.7;color:var(--pg-muted);border-top:1px solid var(--pg-line);padding-top:14px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .tabs button{font-family:var(--pg-ui);font-weight:600;font-size:13px;padding:10px 16px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-card);color:var(--pg-muted);cursor:pointer}
+  .tabs button[aria-selected="true"]{border-color:var(--pg-accent);color:var(--pg-accent)}
+  .howto{margin:16px 0 0;padding-inline-start:20px;font-family:var(--pg-ui);font-size:14px;line-height:1.9;color:var(--pg-muted)}
+  .wallet{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;border:1px dashed var(--pg-line);border-radius:var(--pg-radius);padding:14px 16px;font-family:var(--pg-ui);font-weight:600;font-size:17px;color:var(--pg-ink)}
+  .wallet button{font-family:var(--pg-ui);font-weight:600;font-size:12px;padding:8px 12px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-soft);color:var(--pg-ink);cursor:pointer}
+  .attach{margin-top:14px;display:inline-block;font-family:var(--pg-ui);font-weight:600;font-size:13px;padding:11px 16px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-card);color:var(--pg-ink)}
+  .note{margin-top:14px;font-family:var(--pg-ui);font-size:12px;line-height:1.7;color:var(--pg-muted)}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+  .status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--pg-ui);font-weight:600;font-size:13px;color:var(--pg-ink);border:1px solid var(--pg-line);border-radius:999px;padding:8px 14px;background:var(--pg-soft)}
+  .status i{width:9px;height:9px;border-radius:50%;background:var(--pg-accent);display:inline-block}
+  .pagebar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;justify-content:center;gap:4px;padding:9px 12px;background:var(--pg-bar);border-top:1px solid var(--pg-barline)}
+  .pagebar a{font-family:var(--pg-ui);font-weight:600;font-size:12px;color:var(--pg-bartext);text-decoration:none;padding:8px 13px;border:1px solid transparent;border-radius:999px}
+  .pagebar a:hover,.pagebar a[aria-current]{border-color:var(--pg-accent);color:var(--pg-accent)}
+  @media (max-width:820px){
+    .sheet{padding:32px 18px 110px}
+    .cards{grid-template-columns:1fr;gap:20px}
+    .detail{grid-template-columns:1fr;gap:24px}
+    .twocol{grid-template-columns:1fr;gap:18px}
+    .flow{padding:24px 18px 110px}
+    .cols{grid-template-columns:1fr}
+  }
+</style>
+</head><body>
+<header class="mast">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <circle cx="13" cy="13" r="10.5"/><path d="M7 20L20 6"/>
+      </svg>
+      <span class="name"><span data-ar="روستلاين." data-en="Roastline.">روستلاين.</span></span>
+    </div>
+    <nav class="nav">
+      <a href="index.html" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+      <a href="menu.html"><span data-ar="القائمة" data-en="Menu">القائمة</span></a>
+      <a href="about.html"><span data-ar="من نحن والتواصل" data-en="About &amp; contact">من نحن والتواصل</span></a>
+    </nav>
+      <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  <a class="btn" href="menu.html"><span data-ar="اطلب للاستلام" data-en="Order for pickup">اطلب للاستلام</span> <span aria-hidden="true">&#8599;</span></a>
+  </header>
+<main>
+
+<section class="sheet">
+  <p class="kicker"><span data-ar="من نحن والتواصل" data-en="About &amp; contact">من نحن والتواصل</span></p>
+  <h1><span data-ar="محصول صغير، وأفران لا تهدأ." data-en="A small roastery, and ovens that do not rest.">محصول صغير، وأفران لا تهدأ.</span></h1>
+  <p class="lead"><span data-ar="بدأ روستلاين في بروكلين سنة 2016 بمحمصة صغيرة على رفّ واحد. اليوم نحمّص على دفعات صغيرة كل أسبوع، ونخبز المعجنات في المكان نفسه قبل الفتح." data-en="Roastline began in Brooklyn in 2016 with a small roaster on a single shelf. Today we roast in small batches every week and bake the pastry in the same room before we open.">بدأ روستلاين في بروكلين سنة 2016 بمحمصة صغيرة على رفّ واحد. اليوم نحمّص على دفعات صغيرة كل أسبوع، ونخبز المعجنات في المكان نفسه قبل الفتح.</span></p>
+  <div class="twocol">
+    <div class="box">
+      <h3><span data-ar="التحميص" data-en="The roast">التحميص</span></h3>
+      <p><span data-ar="نشتري المحصول من مزارعين نعرفهم، ونحمّص كل أسبوع على دفعات لا تزيد عن اثني عشر كيلوغرامًا، ونكتب تاريخ التحميص على الكيس." data-en="We buy from farmers we know, roast every week in batches of no more than twelve kilos, and print the roast date on the bag.">نشتري المحصول من مزارعين نعرفهم، ونحمّص كل أسبوع على دفعات لا تزيد عن اثني عشر كيلوغرامًا، ونكتب تاريخ التحميص على الكيس.</span></p>
+      <p style="margin-top:12px"><span data-ar="المعجنات تُخبز صباحًا، وما يتبقى آخر النهار يُخصَّص للمخبوزات المالحة في اليوم التالي. المنضدة مفتوحة من السابعة حتى الرابعة." data-en="Pastry is baked in the morning, and what is left at the end of the day goes into the next day savoury bakes. The counter is open from seven until four.">المعجنات تُخبز صباحًا، وما يتبقى آخر النهار يُخصَّص للمخبوزات المالحة في اليوم التالي. المنضدة مفتوحة من السابعة حتى الرابعة.</span></p>
+    </div>
+    <div class="box">
+      <h3><span data-ar="تواصل معنا" data-en="Get in touch">تواصل معنا</span></h3>
+      <p><span data-ar="للاستفسار عن القهوة أو طلبات الكافيه، راسلنا وسنرد في يوم العمل نفسه. الاستلام من المنضدة متاح كل يوم." data-en="For anything about the coffee or cafe orders, write to us and we answer the same working day. Pickup at the counter is available every day.">للاستفسار عن القهوة أو طلبات الكافيه، راسلنا وسنرد في يوم العمل نفسه. الاستلام من المنضدة متاح كل يوم.</span></p>
+      <ul class="facts" style="margin-top:18px">
+        <li><span><span data-ar="المنضدة" data-en="The counter">المنضدة</span></span><span><span data-ar="بروكلين، نيويورك" data-en="Brooklyn, New York">بروكلين، نيويورك</span></span></li>
+        <li><span><span data-ar="المواعيد" data-en="Hours">المواعيد</span></span><span><span data-ar="يوميًا 7–4" data-en="Daily 7–4">يوميًا 7–4</span></span></li>
+        <li><span><span data-ar="التحميص" data-en="Roasting">التحميص</span></span><span><span data-ar="دفعات أسبوعية" data-en="Weekly batches">دفعات أسبوعية</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
+  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="menu.html"><span data-ar="القائمة" data-en="Menu">القائمة</span></a>
+  <a href="item.html"><span data-ar="الصنف" data-en="Item detail">الصنف</span></a>
+  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
+  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
+
+</div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
+
+<footer class="foot" id="contact">
+    <div>
+      <div class="left">
+        <svg class="mark" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="13" cy="13" r="10.5"/><path d="M7 20L20 6"/>
+        </svg>
+        <span class="markname"><span data-ar="روستلاين." data-en="Roastline.">روستلاين.</span></span>
+      </div>
+      <p class="tagline"><span data-ar="محمصة / مخبز / بروكلين" data-en="Roastery / Bakehouse / Brooklyn">محمصة / مخبز / بروكلين</span></p>
+    </div>
+    <div class="right">
+      <div><span data-ar="46 وايث أفينيو، بروكلين" data-en="46 Wythe Avenue, Brooklyn">46 وايث أفينيو، بروكلين</span></div>
+      <div><span data-ar="أيام الأسبوع ⁦7–4⁩ · عطلة الأسبوع ⁦8–4⁩" data-en="Weekdays ⁦7–4⁩ · Weekends ⁦8–4⁩">أيام الأسبوع ⁦7–4⁩ · عطلة الأسبوع ⁦8–4⁩</span></div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var root = document.documentElement;
+  function set(lang){
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
+  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+})();
+</script>
+<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
+  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="menu.html"><span data-ar="القائمة" data-en="Menu">القائمة</span></a>
+  <a href="item.html"><span data-ar="الصنف" data-en="Item detail">الصنف</span></a>
+  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
+  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
+
+</div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
+</body>
+</html>
