@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-title-ar="بولس لاب — الدفع" data-title-en="PULSE LAB — Payment">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PULSE LAB — Payment</title>
+<meta name="description" content="Coach-led strength and conditioning. Clear metrics, focused sessions, and a crew that shows up.">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .page{max-width:1440px;margin:0 auto;overflow:hidden}
+
+  /* masthead */
+  .mast{height:var(--mast-h);border-bottom:2px solid var(--line);padding:0 79px 0 80px;
+    display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--bg)}
+  .brand{display:flex;align-items:center;gap:9px;color:var(--green)}
+  .brand svg{width:27px;height:27px;flex:none}
+  .brand .name{font-family:var(--display);font-weight:var(--display-weight);font-size:var(--wordmark-size);
+    line-height:var(--wordmark-lh);letter-spacing:var(--wordmark-track);color:var(--ink);text-transform:uppercase}
+  .nav{display:flex;align-items:center;gap:36px;font-size:var(--nav-size);line-height:var(--nav-lh);font-weight:600}
+  .nav a{color:var(--ink)}
+  .nav a.on{color:var(--green)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 18px;
+    background:var(--green);color:#151719;font-family:var(--ui);font-weight:600;
+    font-size:var(--btn-size);line-height:var(--btn-lh);letter-spacing:var(--btn-track);
+    white-space:nowrap}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);height:40px}
+
+  /* hero */
+  .hero{display:grid;grid-template-columns:1fr 812px;background:var(--bg);height:635px}
+  .hero-copy{padding:99px 0 0 80px;max-width:620px}
+  .eyebrow{margin:0;font-family:var(--label);font-weight:var(--label-weight);font-size:var(--eyebrow-size);line-height:var(--eyebrow-lh);
+    letter-spacing:var(--eyebrow-track);text-transform:uppercase;color:var(--green)}
+  .hero h1{margin:29px 0 0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--h1-size);
+    line-height:var(--h1-lh);letter-spacing:var(--h1-track);color:var(--ink);text-transform:uppercase}
+  .hero .lead{margin:22px 0 0;font-size:var(--lead-size);line-height:var(--lead-lh);color:var(--muted);
+    max-width:var(--lead-measure)}
+  .hero .btn{margin-top:25px;height:45px;padding:0 20px}
+  .shot{position:relative;margin:-31px 81px 0 0;height:calc(551px * var(--vs));overflow:hidden}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .chip{position:absolute;left:27px;bottom:39px;display:inline-flex;align-items:center;gap:8px;
+    height:36px;padding:0 12px;background:var(--bg-3);
+    font-family:var(--label);font-size:var(--chip-size);line-height:var(--chip-lh);
+    letter-spacing:var(--chip-track);text-transform:uppercase}
+  .chip b{font-weight:500;color:var(--green)}
+  .chip span{color:var(--ink)}
+
+  /* stats band */
+  .stats{height:146px;background:var(--green);color:#0E1109;padding:0 80px;
+    display:flex;align-items:center;justify-content:space-between;gap:40px}
+  .stat .n{margin:0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--stat-size);
+    line-height:var(--stat-lh);text-transform:uppercase}
+  .stat .l{margin:8px 0 0;font-family:var(--label);font-weight:var(--label-weight);font-size:var(--stat-label-size);
+    line-height:var(--stat-label-lh);letter-spacing:var(--stat-label-track);text-transform:uppercase}
+  .ecg{width:144px;height:26px;flex:none;color:#0E1109}
+
+  /* tracks */
+  .tracks{background:var(--bg);padding:47px 80px 0;height:394px}
+  .tracks .head{display:flex;align-items:center;justify-content:space-between;gap:32px}
+  .tracks h2{margin:0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--h2-size);
+    line-height:var(--h2-lh);text-transform:uppercase}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:29px}
+  .card{border:1px solid var(--card-line);height:169px;padding:5px 20px 20px}
+  .card .tag{margin:0;font-family:var(--label);font-weight:var(--label-weight);font-size:var(--card-label-size);
+    line-height:var(--card-label-lh);letter-spacing:var(--card-label-track);
+    text-transform:uppercase;color:var(--green)}
+  .card h3{margin:12px 0 0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--card-name-size);
+    line-height:var(--card-name-lh);text-transform:uppercase}
+  .card p{margin:6px 0 0;font-size:var(--card-copy-size);line-height:var(--card-copy-lh);color:var(--muted)}
+  .btn.ghost .arw{font-family:var(--label);font-weight:var(--label-weight);font-size:15px;color:var(--green)}
+
+  /* closing call */
+  .cta{height:165px;background:var(--bg-2);padding:0 80px;display:flex;align-items:center;
+    justify-content:space-between;gap:32px}
+  .cta h2{margin:4px 0 0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--cta-h2-size);
+    line-height:var(--cta-h2-lh);text-transform:uppercase}
+
+  /* footer */
+  .foot{height:104px;background:var(--bg-3);padding:0 79px 0 80px;display:flex;align-items:center;
+    justify-content:space-between;gap:32px}
+  .foot .mark{margin:0;font-family:var(--display);font-weight:var(--display-weight);font-size:var(--foot-mark-size);
+    line-height:var(--foot-mark-lh);text-transform:uppercase;color:var(--ink)}
+  .foot .addr{margin:0;font-size:var(--foot-line-size);line-height:var(--foot-line-lh);color:var(--muted-3)}
+  .foot .legal{margin:0;font-family:var(--label);font-weight:var(--label-weight);font-size:var(--foot-legal-size);
+    line-height:var(--foot-legal-lh);letter-spacing:var(--foot-legal-track);text-transform:uppercase;color:var(--muted-3)}
+
+  @media (max-width:1100px){
+    .mast{padding:0 20px;height:auto;min-height:64px;gap:16px}
+    .nav{display:none}
+    .hero{grid-template-columns:1fr;height:auto}
+    .shot{margin:24px 20px 0}
+    .hero-copy{padding:40px 20px 0;max-width:none}
+    .hero h1{font-size:64px;line-height:64px}
+    .shot{margin:24px 20px 0;height:320px}
+    .stats{height:auto;padding:24px 20px;flex-wrap:wrap;gap:24px}
+    .ecg{display:none}
+    .tracks{height:auto;padding:36px 20px}
+    .cards{grid-template-columns:1fr}
+    .card{height:auto}
+    .cta{height:auto;padding:32px 20px;flex-direction:column;align-items:flex-start}
+    .cta h2{font-size:38px;line-height:40px}
+    .foot{height:auto;padding:24px 20px;flex-direction:column;align-items:flex-start;gap:8px}
+  }
+
+  .card:hover,.stat:hover{outline:1px solid rgba(210,255,72,.55);outline-offset:0}
+
+  .mast{position:relative;z-index:6;background:linear-gradient(180deg,#151719 0%,#151719 58%,rgba(21,23,25,0) 100%)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800&family=Almarai:wght@400;700&display=swap">
+<style id="ar-en">
+  /* typography: this template's own pair — Rubik for headings, Almarai for body and secondary
+     copy. Arabic is the base language; the AR/EN control swaps the copy and the page direction. */
+  :root{--ar-head:'Rubik',system-ui,sans-serif;--ar-body:'Almarai',system-ui,sans-serif}
+  body,p,span,a,div,li,blockquote,button,small,b,i,strong,em,sup,td,th,label,input{font-family:var(--ar-body)!important}
+  h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h1 em,h2 em,h3 em,h1 b,h2 b,h3 b,
+  .display,.serif,.wordmark,.mark,.logo,.brand,.name,.markname,.brand-name{font-family:var(--ar-head)!important;font-weight:800!important}
+  html[dir="rtl"] body,html[dir="rtl"] p,html[dir="rtl"] span,html[dir="rtl"] a,html[dir="rtl"] div,
+  html[dir="rtl"] li,html[dir="rtl"] blockquote,html[dir="rtl"] button,html[dir="rtl"] h1,html[dir="rtl"] h2,
+  html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0!important;text-transform:none!important}
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.35!important;white-space:normal!important;max-width:100%!important}
+  @media (min-width:701px){
+    html[dir="rtl"] h1,html[dir="rtl"] h1 em,html[dir="rtl"] h1 span{font-size:68px!important;line-height:1.32!important}
+    html[dir="rtl"] h2,html[dir="rtl"] h2 span{font-size:38px!important;line-height:1.34!important}
+  }
+  html[dir="rtl"] .card .label{height:auto!important;min-height:54px;padding-block:7px}
+  html[dir="rtl"] .card .name,html[dir="rtl"] .card h3,html[dir="rtl"] .card .title{line-height:1.4!important;
+    white-space:normal!important;overflow:visible!important;text-overflow:clip!important;padding-block:2px}
+  html[dir="rtl"] .arw,html[dir="rtl"] svg.arw,html[dir="rtl"] .arrow{transform:scaleX(-1)}
+  .lang{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;
+    border:1px solid currentColor;font:600 12px/1 'Almarai',system-ui,sans-serif;flex:0 0 auto}
+  .lang button{appearance:none;background:none;border:0;font:inherit;color:inherit;padding:0 9px;height:26px;
+    border-radius:999px;cursor:pointer;opacity:.5}
+  .lang button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
+  @media (max-width:700px){ .lang{height:28px;font-size:11px} .lang button{height:22px;padding:0 6px} }
+  @media (min-width:701px){html[dir="rtl"] .hero-copy{padding-left:0!important;padding-right:80px!important}}
+</style>
+<style id="latin-digits">html[dir="rtl"] body,html[dir="rtl"] body *{font-feature-settings:"locl" 0;}.price,.amt,.step-k,.steps a,.steps span,.qty span,.wallet span,.sum .row span,.facts li span,.line .amt{white-space:nowrap;}</style><style id="pgvars">:root{
+  --pg-ink:#F3F7F1; --pg-bg:#151719; --pg-card:#1B1E1C; --pg-soft:#202321; --pg-line:#303431;
+  --pg-accent:#D2FF48; --pg-on-accent:#151719; --pg-muted:#B8C0B9;
+  --pg-display:var(--family-display); --pg-ui:var(--family-ui);
+  --pg-radius:0px; --pg-radius-btn:0px;
+  --pg-bar:#101211; --pg-barline:#303431; --pg-bartext:#F3F7F1;
+}</style>
+<style id="pages">
+  html{padding-bottom:58px}
+  body{padding-bottom:58px}
+  .foot{margin-bottom:58px;height:auto}
+  .sheet{max-width:1180px;margin:0 auto;padding:56px 48px 120px}
+  .kicker{font-family:var(--pg-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-accent);font-weight:600}
+  .sheet h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(38px,5.6vw,72px);line-height:1.06;margin:14px 0 0;color:var(--pg-ink)}
+  .sheet .lead{max-width:64ch;margin:18px 0 0;font-family:var(--pg-ui);font-size:17px;line-height:1.7;color:var(--pg-muted)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:44px}
+  .card{display:flex;flex-direction:column;background:var(--pg-card);border:1px solid var(--pg-line);border-radius:var(--pg-radius);overflow:hidden}
+  .card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--pg-soft)}
+  .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .body{padding:18px 20px 22px}
+  .card .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .card h2{font-family:var(--pg-display);font-weight:400;font-size:26px;line-height:1.2;margin:0;color:var(--pg-ink)}
+  .card .price{font-family:var(--pg-ui);font-weight:600;font-size:15px;color:var(--pg-accent);white-space:nowrap}
+  .card p{margin:10px 0 0;font-family:var(--pg-ui);font-size:14px;line-height:1.7;color:var(--pg-muted)}
+  .card .go{margin-top:14px;display:inline-block;font-family:var(--pg-ui);font-weight:600;font-size:13px;color:var(--pg-ink);text-decoration:none;border-bottom:1px solid var(--pg-accent);padding-bottom:2px}
+  .detail{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;margin-top:40px}
+  .detail .shot{border-radius:var(--pg-radius);overflow:hidden;background:var(--pg-soft);aspect-ratio:1/1}
+  .detail .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .detail h2{font-family:var(--pg-display);font-weight:400;font-size:clamp(32px,4vw,54px);line-height:1.1;margin:0;color:var(--pg-ink)}
+  .detail .money{font-family:var(--pg-ui);font-weight:600;font-size:20px;color:var(--pg-accent);margin-top:10px}
+  .detail p{font-family:var(--pg-ui);font-size:16px;line-height:1.8;color:var(--pg-muted);margin:18px 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none;padding:0}
+  .chips li{font-family:var(--pg-ui);font-weight:600;font-size:12px;border:1px solid var(--pg-line);border-radius:999px;padding:7px 13px;background:var(--pg-soft);color:var(--pg-ink)}
+  .facts{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--pg-line)}
+  .facts li{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:13px 0;border-bottom:1px solid var(--pg-line);font-family:var(--pg-ui);font-size:14px}
+  .facts li > span:first-child{text-align:start;font-weight:600;color:var(--pg-ink)}
+  .facts li > span:last-child{text-align:end;color:var(--pg-muted)}
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--pg-accent);color:var(--pg-on-accent);font-family:var(--pg-ui);font-weight:600;font-size:14px;padding:14px 24px;text-decoration:none;border-radius:var(--pg-radius-btn)}
+  .ghost{display:inline-flex;align-items:center;gap:8px;margin-top:26px;margin-inline-start:14px;background:transparent;color:var(--pg-ink);font-family:var(--pg-ui);font-weight:600;font-size:14px;padding:14px 24px;text-decoration:none;border:1px solid var(--pg-ink);border-radius:var(--pg-radius-btn)}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+  .box{background:var(--pg-card);border:1px solid var(--pg-line);border-radius:var(--pg-radius);padding:26px 28px}
+  .box h3{font-family:var(--pg-display);font-weight:400;font-size:24px;margin:0 0 12px;color:var(--pg-ink)}
+  .box p{margin:0;font-family:var(--pg-ui);font-size:15px;line-height:1.8;color:var(--pg-muted)}
+  /* checkout */
+  .flow{max-width:1320px;margin:0 auto;padding:34px 56px 120px}
+  .steps{display:flex;align-items:center;gap:8px;font-family:var(--pg-ui);font-weight:600;font-size:12px}
+  .steps a,.steps span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);color:var(--pg-muted);text-decoration:none;background:var(--pg-card)}
+  .steps .on{border-color:var(--pg-accent);color:var(--pg-accent);background:transparent}
+  .step-k{font-family:var(--pg-ui);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-accent);margin:34px 0 0}
+  .flow h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.08;margin:12px 0 0;color:var(--pg-ink)}
+  .flow .sub{margin:10px 0 0;font-family:var(--pg-ui);font-size:16px;line-height:1.7;color:var(--pg-muted)}
+  .back{display:inline-block;margin-top:18px;font-family:var(--pg-ui);font-weight:600;font-size:14px;color:var(--pg-ink);text-decoration:none;border-bottom:1px solid var(--pg-accent);padding-bottom:2px}
+  .cols{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:start;margin-top:32px}
+  .panel{background:var(--pg-card);border:1px solid var(--pg-line);border-radius:var(--pg-radius);padding:8px 24px}
+  .line{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--pg-line)}
+  .line:last-child{border-bottom:0}
+  .line .ph{width:96px;height:72px;border-radius:calc(var(--pg-radius) - 2px);overflow:hidden;background:var(--pg-soft)}
+  .line .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .line h3{font-family:var(--pg-display);font-weight:400;font-size:21px;line-height:1.2;margin:0;color:var(--pg-ink)}
+  .line p{margin:4px 0 0;font-family:var(--pg-ui);font-size:13px;line-height:1.6;color:var(--pg-muted)}
+  .qty{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--pg-ui);font-weight:600;font-size:14px}
+  .qty button{width:30px;height:30px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-soft);color:var(--pg-ink);font-size:16px;cursor:pointer}
+  .line .amt{font-family:var(--pg-ui);font-weight:600;font-size:16px;color:var(--pg-ink)}
+  .sum h2{font-family:var(--pg-display);font-weight:400;font-size:26px;margin:0 0 6px;color:var(--pg-ink)}
+  .sum .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-family:var(--pg-ui);font-size:14px;color:var(--pg-muted);border-bottom:1px solid var(--pg-line)}
+  .sum .row.total{font-weight:600;font-size:16px;color:var(--pg-ink);border-bottom:0;padding-top:14px}
+  .pay-btn{display:block;text-align:center;margin-top:16px;background:var(--pg-accent);color:var(--pg-on-accent);font-family:var(--pg-ui);font-weight:600;font-size:15px;padding:15px 22px;text-decoration:none;border:0;border-radius:var(--pg-radius-btn);width:100%}
+  .demo{margin-top:26px;font-family:var(--pg-ui);font-size:12px;line-height:1.7;color:var(--pg-muted);border-top:1px solid var(--pg-line);padding-top:14px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .tabs button{font-family:var(--pg-ui);font-weight:600;font-size:13px;padding:10px 16px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-card);color:var(--pg-muted);cursor:pointer}
+  .tabs button[aria-selected="true"]{border-color:var(--pg-accent);color:var(--pg-accent)}
+  .howto{margin:16px 0 0;padding-inline-start:20px;font-family:var(--pg-ui);font-size:14px;line-height:1.9;color:var(--pg-muted)}
+  .wallet{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;border:1px dashed var(--pg-line);border-radius:var(--pg-radius);padding:14px 16px;font-family:var(--pg-ui);font-weight:600;font-size:17px;color:var(--pg-ink)}
+  .wallet button{font-family:var(--pg-ui);font-weight:600;font-size:12px;padding:8px 12px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-soft);color:var(--pg-ink);cursor:pointer}
+  .attach{margin-top:14px;display:inline-block;font-family:var(--pg-ui);font-weight:600;font-size:13px;padding:11px 16px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-card);color:var(--pg-ink)}
+  .note{margin-top:14px;font-family:var(--pg-ui);font-size:12px;line-height:1.7;color:var(--pg-muted)}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+  .status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--pg-ui);font-weight:600;font-size:13px;color:var(--pg-ink);border:1px solid var(--pg-line);border-radius:999px;padding:8px 14px;background:var(--pg-soft)}
+  .status i{width:9px;height:9px;border-radius:50%;background:var(--pg-accent);display:inline-block}
+  .pagebar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;justify-content:center;gap:4px;padding:9px 12px;background:var(--pg-bar);border-top:1px solid var(--pg-barline)}
+  .pagebar a{font-family:var(--pg-ui);font-weight:600;font-size:12px;color:var(--pg-bartext);text-decoration:none;padding:8px 13px;border:1px solid transparent;border-radius:999px}
+  .pagebar a:hover,.pagebar a[aria-current]{border-color:var(--pg-accent);color:var(--pg-accent)}
+  @media (max-width:820px){
+    .sheet{padding:32px 18px 110px}
+    .cards{grid-template-columns:1fr;gap:20px}
+    .detail{grid-template-columns:1fr;gap:24px}
+    .twocol{grid-template-columns:1fr;gap:18px}
+    .flow{padding:24px 18px 110px}
+    .cols{grid-template-columns:1fr}
+  }
+</style>
+<style id="pgfix">
+  /* the home page styles .card as a fixed-height track tile; the generated pages need a real card */
+  html body .sheet .cards .card{height:auto;padding:0;display:flex;flex-direction:column}
+  html body .sheet .cards .card .ph{aspect-ratio:4/3;min-height:0}
+  /* .cta is the home page lime band; here it is a button */
+  html body .sheet .cta{display:inline-flex;align-items:center;gap:10px;width:auto;height:auto;min-height:0;
+    padding:14px 24px;background:var(--pg-accent);color:var(--pg-on-accent);justify-content:center}
+  html body .sheet .cta h2{display:none}
+  /* the home page styles .shot as the hero figure with negative margins; the detail page needs a plain square */
+  html body .sheet .detail .shot{margin:0;height:auto;aspect-ratio:1/1;overflow:hidden}
+  html body .sheet .cards .card .tag{font-family:var(--pg-ui);font-weight:600;font-size:11px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--pg-accent);margin:0 0 8px}
+  html body .sheet .cards .card .row{flex-wrap:nowrap;align-items:baseline}
+  html body .sheet .cards .card h2{white-space:nowrap;font-size:24px}
+</style></head><body>
+<header class="mast">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M16.2 1.4 6.4 15.1h5.9L10.2 26.6 21.6 12.2h-6.1l.7-10.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M1.4 14.6h5.2l1.9-3.4 2.3 6.9 2.1-3.5h3.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round"/></svg>
+      <span class="name"><span data-ar="بولس لاب" data-en="Pulse Lab">بولس لاب</span></span>
+    </a>
+    <div class="steps"><a href="cart.html"><span class="ltr">01</span> <span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html" class="on" aria-current="step"><span class="ltr">02</span> <span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span class="ltr">03</span> <span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div>
+      <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  <a class="btn" href="catalog.html"><span data-ar="اعثر على حصة" data-en="Find a class">اعثر على حصة</span> <span aria-hidden="true">&#8599;</span></a>
+  </header>
+<main>
+
+<section class="flow">
+  <p class="step-k"><span data-ar="الخطوة 02 / 03" data-en="STEP 02 / 03">الخطوة 02 / 03</span></p>
+  <h1><span data-ar="اختر طريقة الدفع" data-en="Choose how to pay">اختر طريقة الدفع</span></h1>
+  <p class="sub"><span data-ar="اختر الطريقة التي تناسبك، ثم ارفع صورة التحويل إن دفعت من محفظة." data-en="Pick whichever suits you, then upload a screenshot of the transfer if you paid from a wallet.">اختر الطريقة التي تناسبك، ثم ارفع صورة التحويل إن دفعت من محفظة.</span></p>
+  <a class="back" href="cart.html"><span data-ar="العودة إلى السلة" data-en="← Back to cart">العودة إلى السلة</span></a>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true"><span data-ar="فودافون كاش" data-en="Vodafone Cash">فودافون كاش</span></button>
+    <button type="button" role="tab" aria-selected="false"><span data-ar="إنستاباي" data-en="InstaPay">إنستاباي</span></button>
+    <button type="button" role="tab" aria-selected="false"><span data-ar="بطاقة" data-en="Card">بطاقة</span></button>
+    <button type="button" role="tab" aria-selected="false">Apple / Google Pay</button>
+    <button type="button" role="tab" aria-selected="false"><span data-ar="الدفع عند الاستلام" data-en="Cash on delivery">الدفع عند الاستلام</span></button>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <ol class="howto">
+        <li><span data-ar="افتح تطبيق المحفظة واختر «تحويل إلى رقم»." data-en="Open the wallet app and choose transfer to a number.">افتح تطبيق المحفظة واختر «تحويل إلى رقم».</span></li>
+        <li><span data-ar="أرسل المبلغ إلى الرقم أدناه، واحتفظ بصورة التحويل." data-en="Send the amount to the number below and keep the transfer receipt.">أرسل المبلغ إلى الرقم أدناه، واحتفظ بصورة التحويل.</span></li>
+        <li><span data-ar="ارفع الصورة هنا، واضغط «ادفع». يُؤكَّد الطلب يدويًا خلال دقائق." data-en="Upload the picture here and press pay. The order is confirmed by hand within minutes.">ارفع الصورة هنا، واضغط «ادفع». يُؤكَّد الطلب يدويًا خلال دقائق.</span></li>
+      </ol>
+      <div class="wallet"><span class="ltr">0100 123 4567</span><button type="button"><span data-ar="نسخ الرقم" data-en="Copy number">نسخ الرقم</span></button></div>
+      <button class="attach" type="button"><span data-ar="ارفع صورة التحويل" data-en="Attach sample receipt">ارفع صورة التحويل</span></button>
+      <p class="note"><span data-ar="الدفع لا يتأكد فورًا؛ إن كانت الصورة غير واضحة نتواصل معك على رقم الطلب." data-en="Payment is not instant; if the picture is unclear we call the number on your order.">الدفع لا يتأكد فورًا؛ إن كانت الصورة غير واضحة نتواصل معك على رقم الطلب.</span></p>
+      <a class="pay-btn" href="receipt.html"><span data-ar="ادفع ⁦1,150 ج.م⁩" data-en="Pay EGP 1,150">ادفع ⁦1,150 ج.م⁩</span></a>
+    </div>
+    <div class="panel sum">
+      <h2><span data-ar="ملخص الطلب" data-en="Order summary">ملخص الطلب</span></h2>
+      <div class="row"><span><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span></span><span>⁦1,150 ج.م⁩</span></div>
+      <div class="row"><span><span data-ar="التوصيل" data-en="Delivery">التوصيل</span></span><span>⁦0 ج.م⁩</span></div>
+      <div class="row total"><span><span data-ar="الإجمالي" data-en="Total due">الإجمالي</span></span><span>⁦1,150 ج.م⁩</span></div>
+      <p class="demo"><span data-ar="دفع تجريبي مصري — لا تُحوَّل أي مبالغ." data-en="Egyptian checkout demo · No money moves.">دفع تجريبي مصري — لا تُحوَّل أي مبالغ.</span><br><span data-ar="الأسعار بالجنيه المصري، والضريبة تُحسب عند الدفع." data-en="Listed prices in Egyptian pounds, tax added at checkout.">الأسعار بالجنيه المصري، والضريبة تُحسب عند الدفع.</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
+  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="catalog.html"><span data-ar="الحصص" data-en="Catalog">الحصص</span></a>
+  <a href="details.html"><span data-ar="الحصة" data-en="Session">الحصة</span></a>
+  <a href="about.html"><span data-ar="الاستوديو" data-en="About">الاستوديو</span></a>
+  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
+
+</div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
+
+<footer class="foot">
+    <p class="mark"><span data-ar="بولس لاب" data-en="Pulse Lab">بولس لاب</span></p>
+    <p class="addr"><span data-ar="64 وايث أفينيو، بروكلين · hello@pulselab.example" data-en="64 Wythe Ave, Brooklyn · hello@pulselab.example">64 وايث أفينيو، بروكلين · hello@pulselab.example</span></p>
+    <p class="legal"><span data-ar="© بولس لاب / 2026" data-en="© Pulse Lab / 2026">© بولس لاب / 2026</span></p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var root = document.documentElement;
+  function set(lang){
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
+  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+})();
+</script>
+<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
+  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="catalog.html"><span data-ar="الحصص" data-en="Catalog">الحصص</span></a>
+  <a href="details.html"><span data-ar="الحصة" data-en="Session">الحصة</span></a>
+  <a href="about.html"><span data-ar="الاستوديو" data-en="About">الاستوديو</span></a>
+  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
+
+</div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
+</body>
+</html>
