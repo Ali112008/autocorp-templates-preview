@@ -54,20 +54,6 @@
     onBack: function(){ location.href='index.html'; }
   });
   fit();
-  // arrival and departure are fades, not cuts
-  (function(){
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduce) return;
-    try { stage.animate([{opacity:0},{opacity:1}], {duration:200, easing:'cubic-bezier(.24,.80,.43,1)', fill:'none'}); } catch(e) {}
-    var back = document.querySelector('.back');
-    if(back) back.addEventListener('click', function(e){
-      e.preventDefault(); var href = this.getAttribute('href');
-      try {
-        stage.animate([{opacity:1},{opacity:0}], {duration:150, easing:'cubic-bezier(.24,.80,.43,1)', fill:'forwards'});
-        setTimeout(function(){ location.href = href; }, 140);
-      } catch(err) { location.href = href; }
-    });
-  })();
 })();
 </script>
 </body>

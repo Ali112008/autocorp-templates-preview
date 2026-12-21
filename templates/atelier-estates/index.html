@@ -107,16 +107,6 @@
     .foot{height:auto;padding:26px 20px;grid-template-columns:1fr;gap:18px;margin-top:44px}
   }
 
-  /* motion: gallery transitions 350ms cubic-bezier(.32,.72,.21,1); image reveal straight edge mask
-     420ms; listings 75ms stagger; reduced motion crossfade only.
-     The reveal runs through the Web Animations API so nothing can be left hidden if it never runs. */
-  .card{transition:transform 350ms cubic-bezier(.32,.72,.21,1),border-color 350ms cubic-bezier(.32,.72,.21,1)}
-  .card:hover{transform:translateY(-2px)}
-  @media (prefers-reduced-motion: reduce){
-    .card{transition:opacity 200ms linear}
-    .card:hover{transform:none}
-  }
-
   /* the photo now runs under the header, so the header carries a fading wash for contrast */
   header.nav{position:relative;z-index:6;background:#F5F3EE}
 </style>
@@ -194,29 +184,5 @@
 
 </div>
 
-<script>
-(function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hero = document.querySelector('.hero-art img');
-  var shots = [].slice.call(document.querySelectorAll('.card .shot img'));
-  function reveal(el, delay){
-    if(!el || !el.animate) return;
-    var opts = {duration: reduce ? 200 : 420, delay: reduce ? 0 : delay, easing: 'cubic-bezier(.32,.72,.21,1)', fill: 'none'};
-    var frames = reduce ? [{opacity:0},{opacity:1}] : [{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}];
-    try { var a = el.animate(frames, opts); setTimeout(function(){ if (a && a.playState !== 'finished') a.cancel(); }, 1200); } catch(e) {}
-  }
-  reveal(hero, 0);
-  if(!('IntersectionObserver' in window)){ shots.forEach(function(i,n){ reveal(i, n*75); }); return; }
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(!e.isIntersecting) return;
-      var n = shots.indexOf(e.target);
-      reveal(e.target, Math.max(0,n) * 75);
-      io.unobserve(e.target);
-    });
-  }, {rootMargin:'0px 0px -12% 0px'});
-  shots.forEach(function(i){ io.observe(i); });
-})();
-</script>
 </body>
 </html>

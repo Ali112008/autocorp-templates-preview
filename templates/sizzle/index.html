@@ -26,9 +26,7 @@
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;
     padding:0 18px;font-family:var(--ui);font-weight:700;font-size:14px;line-height:1.45;letter-spacing:0;color:var(--ink);
     background:var(--yellow);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
-    white-space:nowrap;transition:transform .08s ease,box-shadow .08s ease}
-  .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
-  .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+    white-space:nowrap;}
   .btn.paper{background:var(--cream)}
 
   /* 1 - nav 1440x86, cream */
@@ -128,10 +126,6 @@
      top edge is the band's bottom edge, which is where the frame has it */
   header.nav{position:relative;z-index:6;background:#FFF1D5}
 
-  /* motion: 55 ms ticket stagger, 280 ms overshoot cubic-bezier(.24,1.35,.4,1);
-     buttons press 4 px into their hard shadow (already on :active).
-     The stagger runs through the Web Animations API so nothing can be left hidden. */
-  @media (prefers-reduced-motion: reduce){ .btn{transition:none} }
 </style>
 </head>
 <body data-template="sizzle" data-niche="food">
@@ -207,21 +201,5 @@
   </footer>
 
 </div>
-<script>
-(function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var items = [].slice.call(document.querySelectorAll('.card'));
-  function ticket(el, delay){
-    if(!el || !el.animate) return;
-    var opts = {duration: reduce ? 140 : 280, delay: reduce ? 0 : delay, easing: 'cubic-bezier(.24,1.35,.4,1)', fill: 'none'};
-    var frames = reduce ? [{opacity:0},{opacity:1}] : [{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'none'}];
-    try { var a = el.animate(frames, opts); setTimeout(function(){ if (a && a.playState !== 'finished') a.cancel(); }, 1600); } catch(e) {}
-  }
-  if(!('IntersectionObserver' in window)){ items.forEach(function(i,n){ ticket(i, n*55); }); return; }
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ ticket(e.target, Math.max(0,items.indexOf(e.target))*55); io.unobserve(e.target); } });
-  }, {rootMargin:'0px 0px -10% 0px'});
-  items.forEach(function(i){ io.observe(i); });
-})();
-</script></body>
+</body>
 </html>

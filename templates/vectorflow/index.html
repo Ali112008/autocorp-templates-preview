@@ -118,10 +118,6 @@
     .foot .links{gap:28px}
   }
 
-  /* motion: 310 ms Smart Animate cubic-bezier(.22,.8,.24,1); 65 ms node stagger; reduced motion fade only.
-     The node stagger runs through the Web Animations API so nothing can be left hidden. */
-  .node{transition:transform 310ms cubic-bezier(.22,.8,.24,1)}
-  @media (prefers-reduced-motion: reduce){ .node{transition:none} }
 </style>
 </head>
 <body>
@@ -220,21 +216,5 @@
   </footer>
 
 </div>
-<script>
-(function(){
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var nodes = [].slice.call(document.querySelectorAll('.node'));
-  function enter(el, delay){
-    if(!el || !el.animate) return;
-    var opts = {duration: reduce ? 180 : 310, delay: reduce ? 0 : delay, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'none'};
-    var frames = reduce ? [{opacity:0},{opacity:1}] : [{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'none'}];
-    try { var a = el.animate(frames, opts); setTimeout(function(){ if (a && a.playState !== 'finished') a.cancel(); }, 1200); } catch(e) {}
-  }
-  if(!('IntersectionObserver' in window)){ nodes.forEach(function(n,i){ enter(n, i*65); }); return; }
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ enter(e.target, Math.max(0,nodes.indexOf(e.target))*65); io.unobserve(e.target); } });
-  }, {rootMargin:'0px 0px -10% 0px'});
-  nodes.forEach(function(n){ io.observe(n); });
-})();
-</script></body>
+</body>
 </html>
