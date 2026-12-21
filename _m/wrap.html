@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><title>w</title></head><body>
+<script>
+var T=['greenroot','roastline','cartpulse'], out=[], i=0;
+function next(){
+ if(i>=T.length){document.title=JSON.stringify(out);return;}
+ var t=T[i], f=document.createElement('iframe'); f.style.width='1440px'; f.style.height='1000px'; f.src='/'+t+'.html';
+ document.body.appendChild(f);
+ f.onload=function(){setTimeout(function(){
+   var d=f.contentDocument,w=f.contentWindow;
+   var bar=d.querySelector('.barrow'), stage=d.getElementById('stage'), frame=d.getElementById('frame');
+   var br=bar.getBoundingClientRect(), sr=stage.getBoundingClientRect();
+   var fd=null; try{fd=frame.contentDocument;}catch(e){}
+   var foot=fd?fd.querySelector('footer,.foot'):null;
+   var fr=foot?foot.getBoundingClientRect():null;
+   var docH=d.documentElement.scrollHeight;
+   out.push([t, 'barBottom='+Math.round(br.bottom), 'stageTop='+Math.round(sr.top), 'gap='+Math.round(sr.top-br.bottom),
+     'stageH='+Math.round(sr.height), 'docH='+docH,
+     'footBottomScaled='+(fr?Math.round(sr.top+fr.bottom*(sr.height/(frame.offsetHeight||1))):'-'),
+     'frameH='+frame.offsetHeight]);
+   f.remove(); i++; next();
+ },1200);};
+}
+next();
+</script></body></html>

@@ -19,12 +19,17 @@
   .stage{position:relative;overflow-x:hidden;overflow-y:visible;width:100%;direction:ltr;background:#fff}
   .canvas{position:relative;width:1440px;transform-origin:top left;direction:ltr;margin:0}
   .canvas iframe{display:block;width:1440px;height:1528px;border:0;background:#fff}
+
+  /* the preview bar is a row of the page, not a layer over the template */
+  .barrow{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:center;
+    padding:12px 0;background:#0D1020}
+  .barrow .ac-bar{position:static;transform:none;left:auto;top:auto;margin:0}
 </style>
 </head>
 <body>
+<div class="barrow" id="bar-host"></div>
 <div class="stage" id="stage">
   <div class="canvas" id="canvas">
-    <div id="bar-host"></div>
     <iframe id="frame" src="templates/greenroot/index.html" scrolling="no" title="GREENROOT"></iframe>
   </div>
 </div>
