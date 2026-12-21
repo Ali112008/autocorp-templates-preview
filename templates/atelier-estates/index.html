@@ -118,7 +118,7 @@
   }
 
   /* the photo now runs under the header, so the header carries a fading wash for contrast */
-  header.nav{position:relative;z-index:6;background:linear-gradient(180deg,#F5F3EE 0%,#F5F3EE 58%,rgba(245,243,238,0) 100%)}
+  header.nav{position:relative;z-index:6;background:#F5F3EE}
 </style>
 </head>
 <body data-template="atelier-estates" data-niche="realestate">
@@ -203,7 +203,7 @@
     if(!el || !el.animate) return;
     var opts = {duration: reduce ? 200 : 420, delay: reduce ? 0 : delay, easing: 'cubic-bezier(.32,.72,.21,1)', fill: 'none'};
     var frames = reduce ? [{opacity:0},{opacity:1}] : [{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0)'}];
-    try { el.animate(frames, opts); } catch(e) {}
+    try { var a = el.animate(frames, opts); setTimeout(function(){ if (a && a.playState !== 'finished') a.cancel(); }, 1200); } catch(e) {}
   }
   reveal(hero, 0);
   if(!('IntersectionObserver' in window)){ shots.forEach(function(i,n){ reveal(i, n*75); }); return; }

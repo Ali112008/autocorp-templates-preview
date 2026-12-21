@@ -124,7 +124,9 @@
   }
 
   /* header fades into the hero photo so the mark and nav keep their contrast */
-  header.nav{position:relative;z-index:6;background:linear-gradient(180deg,#FFF1D5 0%,#FFF1D5 62%,rgba(255,241,213,0) 100%)}
+  /* the header is an opaque band of the page colour: the photo runs behind it and its visible
+     top edge is the band's bottom edge, which is where the frame has it */
+  header.nav{position:relative;z-index:6;background:#FFF1D5}
 </style>
 </head>
 <body data-template="sizzle" data-niche="food">

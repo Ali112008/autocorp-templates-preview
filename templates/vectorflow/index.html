@@ -228,7 +228,7 @@
     if(!el || !el.animate) return;
     var opts = {duration: reduce ? 180 : 310, delay: reduce ? 0 : delay, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'none'};
     var frames = reduce ? [{opacity:0},{opacity:1}] : [{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'none'}];
-    try { el.animate(frames, opts); } catch(e) {}
+    try { var a = el.animate(frames, opts); setTimeout(function(){ if (a && a.playState !== 'finished') a.cancel(); }, 1200); } catch(e) {}
   }
   if(!('IntersectionObserver' in window)){ nodes.forEach(function(n,i){ enter(n, i*65); }); return; }
   var io = new IntersectionObserver(function(es){

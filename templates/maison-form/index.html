@@ -159,7 +159,7 @@
   var photos = [].slice.call(document.querySelectorAll('.shot img,.card img'));
   function fade(el, delay){
     if(!el || !el.animate) return;
-    try { el.animate([{opacity:0},{opacity:1}], {duration:480, delay:delay, easing:'cubic-bezier(.65,0,.35,0)', fill:'none'}); } catch(e) {}
+    try { var a = el.animate([{opacity:0},{opacity:1}], {duration:480, delay:delay, easing:'cubic-bezier(.65,0,.35,0)', fill:'none'}); setTimeout(function(){ if (a && a.playState !== 'finished') a.cancel(); }, 1200); } catch(e) {}
   }
   if(!('IntersectionObserver' in window)){ photos.forEach(function(p,n){ fade(p, n*90); }); return; }
   var io = new IntersectionObserver(function(es){

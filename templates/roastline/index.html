@@ -200,8 +200,8 @@
   var rows = [].slice.call(document.querySelectorAll('.card'));
   function enter(el, delay){
     if(!el || !el.animate || reduce) return;
-    try { el.animate([{opacity:0, transform:'translateY(6px)'},{opacity:1, transform:'none'}],
-      {duration:400, delay:delay, easing:'cubic-bezier(.45,.72,.18,1)', fill:'none'}); } catch(e) {}
+    try { var a = el.animate([{opacity:0, transform:'translateY(6px)'},{opacity:1, transform:'none'}],
+      {duration:400, delay:delay, easing:'cubic-bezier(.45,.72,.18,1)', fill:'none'}); setTimeout(function(){ if (a && a.playState !== 'finished') a.cancel(); }, 1200); } catch(e) {}
   }
   if(!('IntersectionObserver' in window)){ rows.forEach(function(r,n){ enter(r, n*65); }); return; }
   var io = new IntersectionObserver(function(es){
