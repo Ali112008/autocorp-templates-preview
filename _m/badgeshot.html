@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>badge shot</title>
+<style>html,body{margin:0;padding:0;background:#fff;overflow:hidden}#wrap{position:relative;overflow:hidden}iframe{display:block;border:0;position:absolute;top:0;left:0}</style>
+</head><body><div id="wrap"><iframe id="f"></iframe></div>
+<script>
+var q=new URLSearchParams(location.search);
+var tpl=q.get('tpl'), page=q.get('page'), w=parseInt(q.get('w')||'1440',10), port=q.get('port')||'8311';
+var clicks=parseInt(q.get('clicks')||'1',10);
+var f=document.getElementById('f'), wrap=document.getElementById('wrap');
+f.style.width=w+'px'; wrap.style.width=w+'px';
+f.src='http://127.0.0.1:'+port+'/templates/'+tpl+'/'+page+'.html';
+f.onload=function(){
+  setTimeout(function(){
+    var d=f.contentDocument, win=f.contentWindow;
+    try{ win.localStorage.clear(); }catch(e){}
+    var btns=d.querySelectorAll('.sh-add,.js-add');
+    if(!btns.length){ document.title='NOBTN'; return; }
+    for(var i=0;i<clicks;i++) btns[0].click();
+    setTimeout(function(){
+      var H=Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
+      f.style.height=H+'px';
+      var hdr=d.querySelector('.mnav')||d.querySelector('header');
+      var r=hdr.getBoundingClientRect();
+      var badge=d.querySelector('.cart-count');
+      var mc=d.querySelector('.mnav .mcart .mcount');
+      wrap.style.height='340px';
+      document.title='OK badge='+(badge?badge.textContent:'-')+' mnav='+(mc&&!mc.hidden?mc.textContent:'-');
+    },300);
+  },400);
+};
+</script></body></html>
