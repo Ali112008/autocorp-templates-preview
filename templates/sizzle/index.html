@@ -41,7 +41,8 @@
   .order{display:flex;align-items:center;gap:20px}
 
   /* 2 - hero 1440x636, split 662 / 778 */
-  .hero{display:grid;grid-template-columns:662px 1fr;min-height:636px;background:var(--red)}
+  /* hero photo: frame X 662, Y 0, 778 x 636, drawn behind the header */
+  .hero{display:grid;grid-template-columns:662px 1fr;min-height:636px;background:var(--red);margin-top:-86px}
   .hero-copy{padding:69px 63px 44px;display:flex;flex-direction:column;gap:23px}
   .eyebrow{font-family:var(--mono);font-weight:700;font-size:14px;line-height:1.45;letter-spacing:0;text-transform:uppercase;color:var(--yellow);margin:0}
   .hero-copy h1{font-size:101px;line-height:.88;letter-spacing:-.018em;color:var(--cream);max-width:560px}
@@ -120,6 +121,10 @@
     .companion p{text-align:left;font-size:12px}
     .foot{height:auto;padding:22px 20px;flex-direction:column;align-items:flex-start;gap:8px}
   }
+
+  /* header fades into the hero photo so the mark and nav keep their contrast */
+  .mast,.mast-wrap,nav.mast{position:relative;z-index:6}
+  nav.mast{background:linear-gradient(180deg,#FFF1D5 0%,#FFF1D5 62%,rgba(255,241,213,0) 100%)}
 </style>
 </head>
 <body data-template="sizzle" data-niche="food">

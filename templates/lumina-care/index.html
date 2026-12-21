@@ -34,7 +34,7 @@
 
   /* hero card */
   /* hero card: frame X 62, Y 25, 1316 x 542, radius 44; photo 628 x 514 radius 36, 11px above the card's top */
-  .hero{position:relative;background:var(--card);border-radius:44px;height:542px;overflow:visible;margin-top:25px}
+  .hero{position:relative;background:var(--card);border-radius:44px;height:542px;overflow:visible;margin-top:-59px}
   .hero-copy{position:relative;z-index:2;padding:64px 0 0 40px;max-width:660px;display:flex;flex-direction:column;align-items:flex-start}
   .chip{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:999px;
     height:34px;padding:0 16px;font-family:var(--ui);font-weight:600;font-size:var(--chip-size);line-height:var(--chip-lh);color:var(--ink);
@@ -119,6 +119,8 @@
     .btn,.nav a{transition:opacity 200ms linear}
     .btn:hover,.nav a:hover{transform:none}
   }
+
+  .head{position:relative;z-index:6;background:linear-gradient(180deg,#F6F9FC 0%,#F6F9FC 55%,rgba(246,249,252,0) 100%)}
 </style>
 </head>
 <body data-template="lumina-care" data-niche="clinic">
