@@ -224,8 +224,7 @@
     .cols{grid-template-columns:1fr}
   }
 </style>
-<style id="latin-digits">html[dir="rtl"] body,html[dir="rtl"] body *{font-feature-settings:"locl" 0;}.price,.amt,.step-k,.steps a,.steps span,.qty span,.wallet span,.sum .row span,.facts li span,.line .amt{white-space:nowrap;}</style>
-<style id="board">
+<style id="latin-digits">html[dir="rtl"] body,html[dir="rtl"] body *{font-feature-settings:"locl" 0;}.price,.amt,.step-k,.steps a,.steps span,.qty span,.wallet span,.sum .row span,.facts li span,.line .amt{white-space:nowrap;}</style><style id="board">
   html[dir="rtl"] body{font-family:var(--ar-font, var(--ui))}
   .board{--ink:#173D30;--line:#DCD8C6;--card:#FFFDF7;--paper:#FAF6EB;--muted-2:#567260;--soft:#DFE9D7;--accent-2:#173D30;
     max-width:1320px;margin:0 auto;padding:44px 40px 90px}
@@ -257,6 +256,11 @@
   .st .chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--ui);font-size:11px;
     border:1px dashed var(--ink);border-radius:999px;padding:6px 11px;color:var(--ink)}
   .st .err{color:#9B2C2C}
+  .st .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .st .btns .btn{margin-top:0}
+  .st .ref{font-family:var(--ui);font-size:11px;line-height:1.9;color:var(--muted-2);margin:10px 0 0}
+  .st .ltr{direction:ltr;unicode-bidi:isolate;font-weight:600}
+  .st .ui .chip{margin-top:0}
   .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
   .phone{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:12px}
   .phone .vp{border-radius:14px;background:#FAF6EB;overflow:hidden}
@@ -404,6 +408,7 @@
     border:1px solid #D6E7D6;border-radius:10px;padding:14px 18px;font-family:var(--pg-ui);font-weight:600;font-size:14px;color:var(--pg-ink)}
   .cp-method.on{background:var(--pg-ink);border-color:var(--pg-ink);color:#fff}
   .cp-method .off{font-size:12px;font-weight:600;opacity:.9}
+  .cp-ins{font-family:var(--pg-ui);font-size:12px;color:#567260;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--pg-line);display:flex;align-items:center;gap:6px}
   .cp-back{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#EAF4EA;border:1px solid #D6E7D6;
     border-radius:999px;padding:9px 16px;font-family:var(--pg-ui);font-weight:600;font-size:12px;color:var(--pg-ink);text-decoration:none}
   .cp-receiptwrap{background:#E7F3E7;padding:56px 72px 72px}
@@ -510,16 +515,6 @@
   set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
 })();
 </script>
-<script>(function(){
-  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
-  if(!b||!p) return;
-  b.addEventListener('click', function(){
-    var open = p.getAttribute('data-open')==='1';
-    p.setAttribute('data-open', open?'0':'1');
-    b.setAttribute('aria-expanded', open?'false':'true');
-  });
-  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
-})();</script>
 <nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="سلة نبض" data-en="سلة نبض">سلة نبض</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button><div class="mpanel" id="mpanel" data-open="0"><a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a><a href="product.html"><span data-ar="المنتج" data-en="Product">المنتج</span></a><a href="about.html" aria-current="page"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
 <div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
   <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>

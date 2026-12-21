@@ -224,8 +224,7 @@
     .cols{grid-template-columns:1fr}
   }
 </style>
-<style id="latin-digits">html[dir="rtl"] body,html[dir="rtl"] body *{font-feature-settings:"locl" 0;}.price,.amt,.step-k,.steps a,.steps span,.qty span,.wallet span,.sum .row span,.facts li span,.line .amt{white-space:nowrap;}</style>
-<style id="board">
+<style id="latin-digits">html[dir="rtl"] body,html[dir="rtl"] body *{font-feature-settings:"locl" 0;}.price,.amt,.step-k,.steps a,.steps span,.qty span,.wallet span,.sum .row span,.facts li span,.line .amt{white-space:nowrap;}</style><style id="board">
   html[dir="rtl"] body{font-family:var(--ar-font, var(--ui))}
   .board{--ink:#173D30;--line:#DCD8C6;--card:#FFFDF7;--paper:#FAF6EB;--muted-2:#567260;--soft:#DFE9D7;--accent-2:#173D30;
     max-width:1320px;margin:0 auto;padding:44px 40px 90px}
@@ -257,6 +256,11 @@
   .st .chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--ui);font-size:11px;
     border:1px dashed var(--ink);border-radius:999px;padding:6px 11px;color:var(--ink)}
   .st .err{color:#9B2C2C}
+  .st .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .st .btns .btn{margin-top:0}
+  .st .ref{font-family:var(--ui);font-size:11px;line-height:1.9;color:var(--muted-2);margin:10px 0 0}
+  .st .ltr{direction:ltr;unicode-bidi:isolate;font-weight:600}
+  .st .ui .chip{margin-top:0}
   .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
   .phone{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:12px}
   .phone .vp{border-radius:14px;background:#FAF6EB;overflow:hidden}
@@ -404,6 +408,7 @@
     border:1px solid #D6E7D6;border-radius:10px;padding:14px 18px;font-family:var(--pg-ui);font-weight:600;font-size:14px;color:var(--pg-ink)}
   .cp-method.on{background:var(--pg-ink);border-color:var(--pg-ink);color:#fff}
   .cp-method .off{font-size:12px;font-weight:600;opacity:.9}
+  .cp-ins{font-family:var(--pg-ui);font-size:12px;color:#567260;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--pg-line);display:flex;align-items:center;gap:6px}
   .cp-back{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#EAF4EA;border:1px solid #D6E7D6;
     border-radius:999px;padding:9px 16px;font-family:var(--pg-ui);font-weight:600;font-size:12px;color:var(--pg-ink);text-decoration:none}
   .cp-receiptwrap{background:#E7F3E7;padding:56px 72px 72px}
@@ -534,97 +539,133 @@
   </section>
   <section class="grp">
     <div class="grp-h"><span class="num">05</span><h2><span data-ar="حالات طرق الدفع" data-en="Payment method states">حالات طرق الدفع</span></h2>
-      <span class="note"><span data-ar="خمس طرق × ثلاث حالات = 15" data-en="Five methods × three states = 15">خمس طرق × ثلاث حالات = 15</span></span></div>
+      <span class="note"><span data-ar="9 إنجليزي + 9 عربي = 18 بلاطة" data-en="Nine EN + nine AR = 18 tiles">9 إنجليزي + 9 عربي = 18 بلاطة</span></span></div>
     <div class="states">
       <div class="st">
-        <p class="m"><span data-ar="فودافون كاش" data-en="Vodafone Cash">فودافون كاش</span></p>
-        <p class="s"><span data-ar="معاينة الدفع" data-en="Payment preview">معاينة الدفع</span></p>
-        <div class="ui"><span data-ar="في فودافون كاش، اختر تحويل، ثم اكتب رقم المحفظة والإجمالي، ثم أرفق إيصال التحويل." data-en="In Vodafone Cash, choose transfer, enter the wallet number and the total, then attach the transfer receipt.">في فودافون كاش، اختر تحويل، ثم اكتب رقم المحفظة والإجمالي، ثم أرفق إيصال التحويل.</span><br><span dir="ltr" style="font-weight:600">01X •••••• 61X</span></div>
-        <div class="btn"><span data-ar="نسخ الرقم" data-en="Copy number">نسخ الرقم</span></div>
+        <p class="s"><span data-ar="Payment preview" data-en="Payment preview">Payment preview</span></p>
+        <p class="m"><span data-ar="Vodafone Cash" data-en="Vodafone Cash">Vodafone Cash</span></p>
+        <div class="ui">Transfer EGP 190 to the example wallet, then attach the receipt.</div>
+        <div class="btns"><span class="btn">Pay now</span><span class="btn ghost">Choose another method</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">Copy</span> &nbsp; Reference <span class="ltr">CP-DEMO-190</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="فودافون كاش" data-en="Vodafone Cash">فودافون كاش</span></p>
-        <p class="s"><span data-ar="معاينة النسخ" data-en="Copy feedback">معاينة النسخ</span></p>
-        <div class="ui"><span dir="ltr" style="font-weight:600">01X •••••• 61X</span><br><span data-ar="تم النسخ" data-en="Copied">تم النسخ</span></div>
-        <div class="chip"><span data-ar="تم النسخ إلى الحافظة ✓" data-en="Copied to clipboard ✓">تم النسخ إلى الحافظة ✓</span></div>
+        <p class="s"><span data-ar="Copy feedback" data-en="Copy feedback">Copy feedback</span></p>
+        <p class="m"><span data-ar="Vodafone Cash" data-en="Vodafone Cash">Vodafone Cash</span></p>
+        <div class="ui">Transfer EGP 190 to the example wallet, then attach the receipt.</div>
+        <div class="btns"><span class="btn">Pay now</span><span class="btn ghost">Choose another method</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">Copied</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="فودافون كاش" data-en="Vodafone Cash">فودافون كاش</span></p>
-        <p class="s"><span data-ar="تم إرفاق الإيصال" data-en="Receipt attached">تم إرفاق الإيصال</span></p>
-        <div class="ui"><span data-ar="تم إرفاق إيصال تجريبي · 128 ك.ب" data-en="Demo receipt attached · 128 KB">تم إرفاق إيصال تجريبي · 128 ك.ب</span></div>
-        <div class="chip"><span data-ar="✓ إيصال-تجريبي.jpg" data-en="✓ receipt-demo.jpg">✓ إيصال-تجريبي.jpg</span></div>
+        <p class="s"><span data-ar="Receipt attached" data-en="Receipt attached">Receipt attached</span></p>
+        <p class="m"><span data-ar="Vodafone Cash" data-en="Vodafone Cash">Vodafone Cash</span></p>
+        <div class="ui">Transfer EGP 190 to the example wallet, then attach the receipt.</div>
+        <div class="btns"><span class="btn">Pay now</span><span class="btn ghost">Choose another method</span></div>
+        <p class="ref">Reference <span class="ltr">CP-DEMO-190</span> <span class="chip">✓ receipt-demo.jpg</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="إنستاباي" data-en="InstaPay">إنستاباي</span></p>
-        <p class="s"><span data-ar="معاينة الدفع" data-en="Payment preview">معاينة الدفع</span></p>
-        <div class="ui"><span data-ar="افتح إنستاباي واختر التحويل إلى الحساب الظاهر، ثم أرفق صورة التحويل." data-en="Open InstaPay and transfer to the account shown, then attach a picture of the transfer.">افتح إنستاباي واختر التحويل إلى الحساب الظاهر، ثم أرفق صورة التحويل.</span><br><span dir="ltr" style="font-weight:600">cartpulse@instapay</span></div>
-        <div class="btn"><span data-ar="نسخ الرقم" data-en="Copy number">نسخ الرقم</span></div>
+        <p class="s"><span data-ar="Payment preview" data-en="Payment preview">Payment preview</span></p>
+        <p class="m"><span data-ar="InstaPay" data-en="InstaPay">InstaPay</span></p>
+        <div class="ui">Transfer EGP 190 to the example account, then attach the transfer screenshot.</div>
+        <div class="btns"><span class="btn">Pay now</span><span class="btn ghost">Choose another method</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">Copy</span> &nbsp; Reference <span class="ltr">CP-DEMO-190</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="إنستاباي" data-en="InstaPay">إنستاباي</span></p>
-        <p class="s"><span data-ar="معاينة النسخ" data-en="Copy feedback">معاينة النسخ</span></p>
-        <div class="ui"><span dir="ltr" style="font-weight:600">cartpulse@instapay</span><br><span data-ar="تم النسخ" data-en="Copied">تم النسخ</span></div>
-        <div class="chip"><span data-ar="تم النسخ إلى الحافظة ✓" data-en="Copied to clipboard ✓">تم النسخ إلى الحافظة ✓</span></div>
+        <p class="s"><span data-ar="Copy feedback" data-en="Copy feedback">Copy feedback</span></p>
+        <p class="m"><span data-ar="InstaPay" data-en="InstaPay">InstaPay</span></p>
+        <div class="ui">Transfer EGP 190 to the example account, then attach the transfer screenshot.</div>
+        <div class="btns"><span class="btn">Pay now</span><span class="btn ghost">Choose another method</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">Copied</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="إنستاباي" data-en="InstaPay">إنستاباي</span></p>
-        <p class="s"><span data-ar="تم إرفاق الإيصال" data-en="Receipt attached">تم إرفاق الإيصال</span></p>
-        <div class="ui"><span data-ar="تم إرفاق إيصال تجريبي · 128 ك.ب" data-en="Demo receipt attached · 128 KB">تم إرفاق إيصال تجريبي · 128 ك.ب</span></div>
-        <div class="chip"><span data-ar="✓ إيصال-تجريبي.jpg" data-en="✓ receipt-demo.jpg">✓ إيصال-تجريبي.jpg</span></div>
+        <p class="s"><span data-ar="Receipt attached" data-en="Receipt attached">Receipt attached</span></p>
+        <p class="m"><span data-ar="InstaPay" data-en="InstaPay">InstaPay</span></p>
+        <div class="ui">Transfer EGP 190 to the example account, then attach the transfer screenshot.</div>
+        <div class="btns"><span class="btn">Pay now</span><span class="btn ghost">Choose another method</span></div>
+        <p class="ref">Reference <span class="ltr">CP-DEMO-190</span> <span class="chip">✓ receipt-demo.jpg</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="بطاقة ائتمان أو خصم" data-en="Credit or debit card">بطاقة ائتمان أو خصم</span></p>
-        <p class="s"><span data-ar="معاينة الدفع" data-en="Payment preview">معاينة الدفع</span></p>
-        <div class="ui"><span data-ar="أدخل بيانات البطاقة. لا تُخصم أي مبالغ: الدفع تجريبي." data-en="Enter the card details. Nothing is charged: the payment is simulated.">أدخل بيانات البطاقة. لا تُخصم أي مبالغ: الدفع تجريبي.</span><br><span dir="ltr" style="font-weight:600">4242 •••• •••• 4242</span></div>
-        <div class="btn"><span data-ar="نسخ الرقم" data-en="Copy number">نسخ الرقم</span></div>
+        <p class="s"><span data-ar="Payment preview" data-en="Payment preview">Payment preview</span></p>
+        <p class="m"><span data-ar="Credit / debit card" data-en="Credit / debit card">Credit / debit card</span></p>
+        <div class="ui">Visa or Mastercard. Use a test card; nothing is charged.</div>
+        <div class="btns"><span class="btn">Pay now</span><span class="btn ghost">Choose another method</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">Copy</span> &nbsp; Reference <span class="ltr">CP-DEMO-190</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="بطاقة ائتمان أو خصم" data-en="Credit or debit card">بطاقة ائتمان أو خصم</span></p>
-        <p class="s"><span data-ar="معاينة النسخ" data-en="Copy feedback">معاينة النسخ</span></p>
-        <div class="ui"><span dir="ltr" style="font-weight:600">4242 •••• •••• 4242</span><br><span data-ar="تم النسخ" data-en="Copied">تم النسخ</span></div>
-        <div class="chip"><span data-ar="تم النسخ إلى الحافظة ✓" data-en="Copied to clipboard ✓">تم النسخ إلى الحافظة ✓</span></div>
+        <p class="s"><span data-ar="Payment preview" data-en="Payment preview">Payment preview</span></p>
+        <p class="m"><span data-ar="Apple Pay / Google Pay" data-en="Apple Pay / Google Pay">Apple Pay / Google Pay</span></p>
+        <div class="ui">Review EGP 190 and confirm with your device wallet in this preview.</div>
+        <div class="btns"><span class="btn">Pay now</span><span class="btn ghost">Choose another method</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">Copy</span> &nbsp; Reference <span class="ltr">CP-DEMO-190</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="بطاقة ائتمان أو خصم" data-en="Credit or debit card">بطاقة ائتمان أو خصم</span></p>
-        <p class="s"><span data-ar="تم إرفاق الإيصال" data-en="Receipt attached">تم إرفاق الإيصال</span></p>
-        <div class="ui"><span data-ar="تم إرفاق إيصال تجريبي · 128 ك.ب" data-en="Demo receipt attached · 128 KB">تم إرفاق إيصال تجريبي · 128 ك.ب</span></div>
-        <div class="chip"><span data-ar="✓ إيصال-تجريبي.jpg" data-en="✓ receipt-demo.jpg">✓ إيصال-تجريبي.jpg</span></div>
+        <p class="s"><span data-ar="Payment preview" data-en="Payment preview">Payment preview</span></p>
+        <p class="m"><span data-ar="Cash on delivery" data-en="Cash on delivery">Cash on delivery</span></p>
+        <div class="ui">Pay the courier on delivery; nothing is charged in this preview.</div>
+        <div class="btns"><span class="btn">Pay now</span><span class="btn ghost">Choose another method</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">Copy</span> &nbsp; Reference <span class="ltr">CP-DEMO-190</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="آبل باي / جوجل باي" data-en="Apple Pay / Google Pay">آبل باي / جوجل باي</span></p>
-        <p class="s"><span data-ar="معاينة الدفع" data-en="Payment preview">معاينة الدفع</span></p>
-        <div class="ui"><span data-ar="اختر المحفظة من الجهاز، ثم أكّد العملية." data-en="Choose the wallet on your device, then confirm.">اختر المحفظة من الجهاز، ثم أكّد العملية.</span><br><span dir="ltr" style="font-weight:600">Apple Pay</span></div>
-        <div class="btn"><span data-ar="نسخ الرقم" data-en="Copy number">نسخ الرقم</span></div>
+        <p class="s"><span data-ar="معاينة الدفع" data-en="معاينة الدفع">معاينة الدفع</span></p>
+        <p class="m"><span data-ar="فودافون كاش" data-en="فودافون كاش">فودافون كاش</span></p>
+        <div class="ui">حوّل EGP 190 إلى المحفظة التجريبية ثم أرفق الإيصال.</div>
+        <div class="btns"><span class="btn">تأكيد الدفع</span><span class="btn ghost">اختر طريقة أخرى</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">نسخ</span> &nbsp; المرجع <span class="ltr">CP-DEMO-190</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="آبل باي / جوجل باي" data-en="Apple Pay / Google Pay">آبل باي / جوجل باي</span></p>
-        <p class="s"><span data-ar="معاينة النسخ" data-en="Copy feedback">معاينة النسخ</span></p>
-        <div class="ui"><span dir="ltr" style="font-weight:600">Apple Pay</span><br><span data-ar="تم النسخ" data-en="Copied">تم النسخ</span></div>
-        <div class="chip"><span data-ar="تم النسخ إلى الحافظة ✓" data-en="Copied to clipboard ✓">تم النسخ إلى الحافظة ✓</span></div>
+        <p class="s"><span data-ar="معاينة النسخ" data-en="معاينة النسخ">معاينة النسخ</span></p>
+        <p class="m"><span data-ar="فودافون كاش" data-en="فودافون كاش">فودافون كاش</span></p>
+        <div class="ui">حوّل EGP 190 إلى المحفظة التجريبية ثم أرفق الإيصال.</div>
+        <div class="btns"><span class="btn">تأكيد الدفع</span><span class="btn ghost">اختر طريقة أخرى</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">تم النسخ</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="آبل باي / جوجل باي" data-en="Apple Pay / Google Pay">آبل باي / جوجل باي</span></p>
-        <p class="s"><span data-ar="تم إرفاق الإيصال" data-en="Receipt attached">تم إرفاق الإيصال</span></p>
-        <div class="ui"><span data-ar="تم إرفاق إيصال تجريبي · 128 ك.ب" data-en="Demo receipt attached · 128 KB">تم إرفاق إيصال تجريبي · 128 ك.ب</span></div>
-        <div class="chip"><span data-ar="✓ إيصال-تجريبي.jpg" data-en="✓ receipt-demo.jpg">✓ إيصال-تجريبي.jpg</span></div>
+        <p class="s"><span data-ar="تم إرفاق الإيصال" data-en="تم إرفاق الإيصال">تم إرفاق الإيصال</span></p>
+        <p class="m"><span data-ar="فودافون كاش" data-en="فودافون كاش">فودافون كاش</span></p>
+        <div class="ui">حوّل EGP 190 إلى المحفظة التجريبية ثم أرفق الإيصال.</div>
+        <div class="btns"><span class="btn">تأكيد الدفع</span><span class="btn ghost">اختر طريقة أخرى</span></div>
+        <p class="ref">المرجع <span class="ltr">CP-DEMO-190</span> <span class="chip">✓ إيصال-تجريبي.jpg</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="الدفع عند الاستلام" data-en="Cash on delivery">الدفع عند الاستلام</span></p>
-        <p class="s"><span data-ar="معاينة الدفع" data-en="Payment preview">معاينة الدفع</span></p>
-        <div class="ui"><span data-ar="ادفع للمندوب عند التسليم. تُضاف رسوم التحصيل إلى الإجمالي." data-en="Pay the courier on delivery. A collection fee is added to the total.">ادفع للمندوب عند التسليم. تُضاف رسوم التحصيل إلى الإجمالي.</span><br><span dir="ltr" style="font-weight:600">+ 10 ج.م</span></div>
-        <div class="btn"><span data-ar="نسخ الرقم" data-en="Copy number">نسخ الرقم</span></div>
+        <p class="s"><span data-ar="معاينة الدفع" data-en="معاينة الدفع">معاينة الدفع</span></p>
+        <p class="m"><span data-ar="إنستا باي" data-en="إنستا باي">إنستا باي</span></p>
+        <div class="ui">حوّل EGP 190 إلى الحساب التجريبي ثم أرفق صورة التحويل.</div>
+        <div class="btns"><span class="btn">تأكيد الدفع</span><span class="btn ghost">اختر طريقة أخرى</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">نسخ</span> &nbsp; المرجع <span class="ltr">CP-DEMO-190</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="الدفع عند الاستلام" data-en="Cash on delivery">الدفع عند الاستلام</span></p>
-        <p class="s"><span data-ar="معاينة النسخ" data-en="Copy feedback">معاينة النسخ</span></p>
-        <div class="ui"><span dir="ltr" style="font-weight:600">+ 10 ج.م</span><br><span data-ar="تم النسخ" data-en="Copied">تم النسخ</span></div>
-        <div class="chip"><span data-ar="تم النسخ إلى الحافظة ✓" data-en="Copied to clipboard ✓">تم النسخ إلى الحافظة ✓</span></div>
+        <p class="s"><span data-ar="معاينة النسخ" data-en="معاينة النسخ">معاينة النسخ</span></p>
+        <p class="m"><span data-ar="إنستا باي" data-en="إنستا باي">إنستا باي</span></p>
+        <div class="ui">حوّل EGP 190 إلى الحساب التجريبي ثم أرفق صورة التحويل.</div>
+        <div class="btns"><span class="btn">تأكيد الدفع</span><span class="btn ghost">اختر طريقة أخرى</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">تم النسخ</span></p>
       </div>
       <div class="st">
-        <p class="m"><span data-ar="الدفع عند الاستلام" data-en="Cash on delivery">الدفع عند الاستلام</span></p>
-        <p class="s"><span data-ar="تم إرفاق الإيصال" data-en="Receipt attached">تم إرفاق الإيصال</span></p>
-        <div class="ui"><span data-ar="تم إرفاق إيصال تجريبي · 128 ك.ب" data-en="Demo receipt attached · 128 KB">تم إرفاق إيصال تجريبي · 128 ك.ب</span></div>
-        <div class="chip"><span data-ar="✓ إيصال-تجريبي.jpg" data-en="✓ receipt-demo.jpg">✓ إيصال-تجريبي.jpg</span></div>
+        <p class="s"><span data-ar="تم إرفاق الإيصال" data-en="تم إرفاق الإيصال">تم إرفاق الإيصال</span></p>
+        <p class="m"><span data-ar="إنستا باي" data-en="إنستا باي">إنستا باي</span></p>
+        <div class="ui">حوّل EGP 190 إلى الحساب التجريبي ثم أرفق صورة التحويل.</div>
+        <div class="btns"><span class="btn">تأكيد الدفع</span><span class="btn ghost">اختر طريقة أخرى</span></div>
+        <p class="ref">المرجع <span class="ltr">CP-DEMO-190</span> <span class="chip">✓ إيصال-تجريبي.jpg</span></p>
+      </div>
+      <div class="st">
+        <p class="s"><span data-ar="معاينة الدفع" data-en="معاينة الدفع">معاينة الدفع</span></p>
+        <p class="m"><span data-ar="بطاقة ائتمان أو خصم" data-en="بطاقة ائتمان أو خصم">بطاقة ائتمان أو خصم</span></p>
+        <div class="ui">ميزا أو ماستركارد. استخدم بطاقة تجريبية؛ لا تُخصم أي مبالغ.</div>
+        <div class="btns"><span class="btn">تأكيد الدفع</span><span class="btn ghost">اختر طريقة أخرى</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">نسخ</span> &nbsp; المرجع <span class="ltr">CP-DEMO-190</span></p>
+      </div>
+      <div class="st">
+        <p class="s"><span data-ar="معاينة الدفع" data-en="معاينة الدفع">معاينة الدفع</span></p>
+        <p class="m"><span data-ar="آبل باي / جوجل باي" data-en="آبل باي / جوجل باي">آبل باي / جوجل باي</span></p>
+        <div class="ui">راجع مبلغ EGP 190 وأكّد بمحفظة جهازك في هذه المعاينة.</div>
+        <div class="btns"><span class="btn">تأكيد الدفع</span><span class="btn ghost">اختر طريقة أخرى</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">نسخ</span> &nbsp; المرجع <span class="ltr">CP-DEMO-190</span></p>
+      </div>
+      <div class="st">
+        <p class="s"><span data-ar="معاينة الدفع" data-en="معاينة الدفع">معاينة الدفع</span></p>
+        <p class="m"><span data-ar="الدفع عند الاستلام" data-en="الدفع عند الاستلام">الدفع عند الاستلام</span></p>
+        <div class="ui">ادفع للمندوب عند التسليم؛ لا يُخصم شيء في هذه المعاينة.</div>
+        <div class="btns"><span class="btn">تأكيد الدفع</span><span class="btn ghost">اختر طريقة أخرى</span></div>
+        <p class="ref"><span class="ltr">Action 01X XXXX XXXX</span> <span class="chip">نسخ</span> &nbsp; المرجع <span class="ltr">CP-DEMO-190</span></p>
       </div>
     </div>
   </section>
@@ -669,16 +710,6 @@
   set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
 })();
 </script>
-<script>(function(){
-  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
-  if(!b||!p) return;
-  b.addEventListener('click', function(){
-    var open = p.getAttribute('data-open')==='1';
-    p.setAttribute('data-open', open?'0':'1');
-    b.setAttribute('aria-expanded', open?'false':'true');
-  });
-  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
-})();</script>
 <nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="سلة نبض" data-en="سلة نبض">سلة نبض</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button><div class="mpanel" id="mpanel" data-open="0"><a href="index.html" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a><a href="product.html"><span data-ar="المنتج" data-en="Product">المنتج</span></a><a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
 <div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
   <a href="index.html" aria-current="page"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
