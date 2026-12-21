@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>e</title><style>html,body{margin:0}iframe{border:0;position:absolute;left:0;top:0}</style></head><body>
+<script>
+var out=[],err=null;
+var f=document.createElement('iframe'); f.style.width='1440px'; f.style.height='1000px'; f.src='/greenroot.html?v=11';
+document.body.appendChild(f);
+f.onload=function(){ setTimeout(function(){
+  try{
+    var d=f.contentDocument, win=f.contentWindow;
+    var fr=d.getElementById('frame');
+    var inner=fr.contentDocument, ft=inner.querySelector('footer,.foot');
+    var r=ft?ft.getBoundingClientRect():null;
+    out.push({frameH:Math.round(parseFloat(fr.style.height)||0), innerSH:inner.documentElement.scrollHeight,
+      innerBodySH:inner.body.scrollHeight, footBottom:r?Math.round(r.bottom):null,
+      stageH:Math.round(parseFloat(d.getElementById('stage').style.height)||0),
+      wrapScrollH:d.documentElement.scrollHeight, innerH:win.innerHeight,
+      bars:d.querySelectorAll('.back').length});
+  }catch(e){ err=String(e); }
+  document.title=JSON.stringify({out:out,err:err});
+},2500);};
+</script></body></html>

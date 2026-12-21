@@ -9,19 +9,16 @@
    menu or the sticky footer the way a real viewport does. */
 (function(){
   if (Math.min(window.innerWidth || 9999, (window.screen && window.screen.width) || 9999) < 700) {
-    location.replace('templates/lumina-care/index.html' + (location.hash || ''));
+    location.replace('templates/lumina-care/index.html?preview=1' + (location.hash || ''));
   }
 })();
 </script>
 <link rel="stylesheet" href="templates/toolbar.css">
 <style>
   html,body{margin:0;background:#0D1020}
-  body{padding-bottom:58px}
   .stage{position:relative;overflow-x:hidden;overflow-y:visible;width:100%;direction:ltr;background:#fff}
   .canvas{position:relative;width:1440px;transform-origin:top left;direction:ltr;margin:0}
   .canvas iframe{display:block;width:1440px;height:1460px;border:0;background:#fff}
-  .back{position:fixed;left:14px;bottom:14px;z-index:50;font:500 13px/1 Inter,system-ui,sans-serif;
-    color:#F3ECDD;background:#292821;border-radius:10px;padding:10px 14px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -31,7 +28,6 @@
     <iframe id="frame" src="templates/lumina-care/index.html" scrolling="no" title="LUMINA CARE"></iframe>
   </div>
 </div>
-<a class="back" href="index.html">&larr; All templates</a>
 <script src="templates/toolbar.js"></script>
 <script>
 (function(){
@@ -39,14 +35,26 @@
       frame=document.getElementById('frame');
   if (location.hash === '#en' || location.hash === '#ar') frame.src = 'templates/lumina-care/index.html' + location.hash;
 
-  var DESIGN = 1440, busy = false, timer = null;
+  var DESIGN = 1440, busy = false, timer = null, lastScale = 1;
+
+  function syncStage(){
+    var h = frame.offsetHeight || parseFloat(frame.style.height) || 0;
+    if (!h) return;
+    stage.style.height = (h * lastScale) + 'px';
+  }
 
   /* Measure the template's own document, not a fixed number: images, fonts and a
      language switch all change the height after load. */
   function measure(){
-    var doc;
-    try { doc = frame.contentDocument; } catch(e) { return 0; }
+    var doc, win;
+    try { doc = frame.contentDocument; win = frame.contentWindow; } catch(e) { return 0; }
     if (!doc) return 0;
+    var foot = doc.querySelector('footer, .foot');
+    if (foot) {
+      var r = foot.getBoundingClientRect();
+      var y = r.bottom + (win.pageYOffset || 0);
+      if (y > 300) return Math.ceil(y);
+    }
     return Math.max(doc.documentElement ? doc.documentElement.scrollHeight : 0,
                     doc.body ? doc.body.scrollHeight : 0);
   }
@@ -71,7 +79,11 @@
       frame.style.height = h + 'px';
       canvas.style.transform = 'scale(' + s + ')';
       stage.style.width = vw + 'px';
-      stage.style.height = (h * s) + 'px';
+      lastScale = s;
+      syncStage();
+      setTimeout(syncStage, 0);
+      setTimeout(syncStage, 250);
+      setTimeout(syncStage, 900);
       var bg = null;
       try {
         var doc = frame.contentDocument;
@@ -109,7 +121,7 @@
     } catch(e) {}
   }
 
-  frame.addEventListener('load', function(){ fit(); soon(); watch(); });
+  frame.addEventListener('load', function(){ fit(); soon(); watch(); setTimeout(fit, 400); setTimeout(fit, 1200); });
   window.addEventListener('resize', soon);
   window.addEventListener('orientationchange', function(){ setTimeout(fit, 60); setTimeout(fit, 350); });
   window.addEventListener('load', fit);
@@ -117,7 +129,7 @@
     window.visualViewport.addEventListener('resize', soon);
     window.visualViewport.addEventListener('scroll', soon);
   }
-  if (window.ResizeObserver) new ResizeObserver(soon).observe(stage);
+  if (window.ResizeObserver) { new ResizeObserver(soon).observe(stage); new ResizeObserver(function(){ syncStage(); }).observe(frame); }
   if (window.AutoCorpBar) window.AutoCorpBar.mount(document.getElementById('bar-host'), {
     pages: ["Home", "Care services", "Service", "Contact"],
     onBack: function(){ location.href='index.html'; }

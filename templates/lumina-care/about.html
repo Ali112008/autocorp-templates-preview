@@ -417,5 +417,57 @@
   set(root.lang === 'en' ? 'en' : 'ar');
 })();
 </script>
+<script id="pv-bar-js">
+(function(){
+  if (!/[?&]preview=1/.test(location.search)) return;
+  var slug = (location.pathname.match(/templates\/([^\/]+)\//) || [])[1] || '';
+  var back = '../../' + slug + '.html';
+  function build(){
+    if (document.getElementById('pv-bar')) return;
+    var foot = document.querySelector('footer, .foot');
+    var bg = '#173D30';
+    if (foot) {
+      var c = getComputedStyle(foot).backgroundColor;
+      if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') bg = c;
+    }
+    var bar = document.createElement('div');
+    bar.id = 'pv-bar';
+    bar.setAttribute('style',
+      'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:' + bg + ';' +
+      'padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;' +
+      'font:500 13px/1 Inter,system-ui,sans-serif');
+    var a = document.createElement('a');
+    a.href = back;
+    a.textContent = '\u2190 All templates';
+    a.setAttribute('style','color:#F3ECDD;background:#292821;border-radius:10px;padding:10px 14px;' +
+      'text-decoration:none;display:inline-block');
+    bar.appendChild(a);
+    document.documentElement.appendChild(bar);
+
+    /* A real block spacer keeps the document as tall as the bar needs: padding on a
+       body that also carries min-height:100svh does not always extend it. */
+    var sp = document.getElementById('pv-spacer');
+    if (!sp) {
+      sp = document.createElement('div');
+      sp.id = 'pv-spacer';
+      document.body.appendChild(sp);
+    }
+    sp.setAttribute('style','display:block;height:0;background:' + bg);
+
+    function pad(){
+      var h = Math.round(bar.getBoundingClientRect().height);
+      sp.style.height = h + 'px';
+      document.body.style.paddingBottom = '0px';
+    }
+    pad();
+    window.addEventListener('resize', pad);
+    window.addEventListener('orientationchange', function(){ setTimeout(pad, 120); });
+    setTimeout(pad, 300);
+    setTimeout(pad, 1200);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
+</script>
 </body>
 </html>

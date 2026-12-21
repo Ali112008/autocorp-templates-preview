@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>x</title><style>html,body{margin:0}iframe{border:0;width:390px;height:800px}</style></head><body>
+<iframe id="f" src="/templates/greenroot/index.html?preview=1"></iframe>
+<script>setTimeout(function(){
+ var d=document.getElementById('f').contentDocument, w=document.getElementById('f').contentWindow;
+ var b=d.getElementById('pv-bar');
+ var se=d.scrollingElement||d.documentElement;
+ w.scrollTo(0,se.scrollHeight);
+ setTimeout(function(){
+   var r=b?b.getBoundingClientRect():null;
+   var cs=b?w.getComputedStyle(b):null;
+   var tr=[];
+   var el=b;
+   while(el&&el!==d.documentElement){var s=w.getComputedStyle(el); if(s.transform!=='none'||s.filter!=='none'||s.willChange!=='auto') tr.push(el.tagName+'.'+(el.className||'')); el=el.parentElement;}
+   document.title=JSON.stringify({found:!!b, rect:r?[Math.round(r.top),Math.round(r.bottom),Math.round(r.height)]:null,
+     pos:cs?cs.position:null, z:cs?cs.zIndex:null, innerH:w.innerHeight, scrollY:Math.round(w.scrollY),
+     parent:b?b.parentElement.tagName:null, tr:tr.slice(0,3)});
+ },500);
+},1500);</script></body></html>

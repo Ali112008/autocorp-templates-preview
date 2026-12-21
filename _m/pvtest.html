@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>p</title><style>html,body{margin:0}iframe{border:0;position:absolute;left:0;top:0}</style></head><body>
+<iframe id="f"></iframe><script>
+var W=[390,1440],out=[],i=0;
+function next(){ if(i>=W.length){document.title=JSON.stringify(out);return;}
+ var w=W[i++]; var f=document.createElement('iframe'); f.style.width=w+'px'; f.style.height='900px';
+ f.src='/templates/greenroot/index.html?preview=1'; document.body.appendChild(f);
+ f.onload=function(){setTimeout(function(){
+   var d=f.contentDocument,win=f.contentWindow,se=d.scrollingElement||d.documentElement;
+   win.scrollTo(0,se.scrollHeight);
+   setTimeout(function(){
+     var bar=d.getElementById('pv-bar'), foot=d.querySelector('footer,.foot');
+     var last=foot?foot.querySelector('*:last-child'):null;
+     var r=last?last.getBoundingClientRect():null, b=bar?bar.getBoundingClientRect():null;
+     out.push({w:w, barTop:b?Math.round(b.top):null, lastBottom:r?Math.round(r.bottom):null,
+       innerH:win.innerHeight, overlap: (r&&b)?Math.round(r.bottom-b.top):null,
+       pad:d.body.style.paddingBottom, scrollH:se.scrollHeight});
+     f.remove(); next();
+   },400);
+ },900);};
+}
+next();
+</script></body></html>
