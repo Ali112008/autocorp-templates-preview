@@ -438,7 +438,9 @@
   @media (max-width:900px){
     .cp-hero{padding:24px 18px 22px}
     .cp-wrap{padding:18px 18px 30px}
-    .cp-grid4,.cp-zones{grid-template-columns:1fr}
+    .cp-grid4,.cp-zones,.cp-grid3{grid-template-columns:1fr}
+    .cp-home{grid-template-columns:1fr;gap:20px}
+    .cp-strip{flex-direction:column;align-items:flex-start;padding:18px}
     .cp-detail{grid-template-columns:1fr;gap:20px;padding:18px}
     .cp-note{padding:14px 18px}
     .cp-receiptwrap{padding:24px 18px 40px}
@@ -530,6 +532,16 @@
   set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
 })();
 </script>
+<script>(function(){
+  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
+  if(!b||!p) return;
+  b.addEventListener('click', function(){
+    var open = p.getAttribute('data-open')==='1';
+    p.setAttribute('data-open', open?'0':'1');
+    b.setAttribute('aria-expanded', open?'false':'true');
+  });
+  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
+})();</script>
 <nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="سلة نبض" data-en="سلة نبض">سلة نبض</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button><div class="mpanel" id="mpanel" data-open="0"><a href="home.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a><a href="product.html" aria-current="page"><span data-ar="المنتج" data-en="Product">المنتج</span></a><a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
 <div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
   <a href="home.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>

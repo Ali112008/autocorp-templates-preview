@@ -93,7 +93,9 @@ EXTRA = """
   @media (max-width:900px){
     .cp-hero{padding:24px 18px 22px}
     .cp-wrap{padding:18px 18px 30px}
-    .cp-grid4,.cp-zones{grid-template-columns:1fr}
+    .cp-grid4,.cp-zones,.cp-grid3{grid-template-columns:1fr}
+    .cp-home{grid-template-columns:1fr;gap:20px}
+    .cp-strip{flex-direction:column;align-items:flex-start;padding:18px}
     .cp-detail{grid-template-columns:1fr;gap:20px;padding:18px}
     .cp-note{padding:14px 18px}
     .cp-receiptwrap{padding:24px 18px 40px}
