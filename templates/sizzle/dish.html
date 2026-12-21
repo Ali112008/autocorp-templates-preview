@@ -201,7 +201,34 @@
     .twocol{grid-template-columns:1fr;gap:20px}
   }
 </style>
-<style id="latin-digits">html[dir="rtl"] body,html[dir="rtl"] body *{font-feature-settings:"locl" 0;}.price,.amt,.step-k,.steps a,.steps span,.qty span,.wallet span,.sum .row span,.facts li span,.line .amt{white-space:nowrap;}</style></head><body>
+<style id="latin-digits">html[dir="rtl"] body,html[dir="rtl"] body *{font-feature-settings:"locl" 0;}.price,.amt,.step-k,.steps a,.steps span,.qty span,.wallet span,.sum .row span,.facts li span,.line .amt{white-space:nowrap;}</style><style id="mnav-css">
+  .pg-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;flex-wrap:wrap;justify-content:center;
+    gap:4px;padding:9px 12px;background:#231A17;border-top:1px solid #231A17}
+  .pg-bar a{font-family:var(--ui, system-ui);font-weight:600;font-size:12px;color:#FFF;text-decoration:none;
+    padding:8px 13px;border:1px solid transparent;border-radius:999px;line-height:1.4}
+  .pg-bar a:hover,.pg-bar a[aria-current]{border-color:#BD241C;color:#BD241C}
+  .mnav{display:none}
+  @media (max-width:1100px){
+    body{padding-top:58px !important;padding-bottom:132px !important}
+    .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;top:0;
+      inset-inline:0;z-index:90;padding:11px 16px;background:#FFF9ED;border-bottom:1px solid #E2D2AE;
+      font-family:var(--ui, system-ui);box-sizing:border-box}
+    .mnav .mbrand{font-family:var(--serif, var(--ui, system-ui));font-weight:600;font-size:15px;
+      color:#231A17;text-decoration:none;letter-spacing:.02em}
+    .mnav .mbtn{font-family:var(--ui, system-ui);font-weight:600;font-size:12px;color:#231A17;background:#FFF1D5;
+      border:1px solid #E2D2AE;border-radius:999px;padding:8px 14px;cursor:pointer}
+    .mnav .mpanel{display:none;position:fixed;top:57px;inset-inline:0;z-index:89;background:#FFF9ED;
+      border-bottom:1px solid #E2D2AE;padding:8px 10px 12px;box-shadow:0 14px 28px rgba(0,0,0,.12)}
+    .mnav .mpanel[data-open="1"]{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .mnav .mpanel a{font-family:var(--ui, system-ui);font-weight:600;font-size:13px;color:#231A17;
+      text-decoration:none;padding:11px 12px;border:1px solid #E2D2AE;border-radius:10px;background:#FFF9ED;
+      text-align:start}
+    .mnav .mpanel a[aria-current]{border-color:#BD241C;color:#BD241C}
+    .pg-bar{padding:7px 8px}
+    .pg-bar a{font-size:11px;padding:6px 9px}
+    html,body{overflow-x:hidden}
+  }
+</style></head><body>
 <header class="nav"><div class="nav-in">
     <div class="logo"><span data-ar="سيزل" data-en="SIZZLE">سيزل</span><sup>®</sup></div>
     <nav class="links">
@@ -282,5 +309,36 @@
   <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
 </div>
 <script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
+<script>(function(){
+  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
+  if(!b||!p) return;
+  b.addEventListener('click', function(){
+    var open = p.getAttribute('data-open')==='1';
+    p.setAttribute('data-open', open?'0':'1');
+    b.setAttribute('aria-expanded', open?'false':'true');
+  });
+  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
+})();</script>
+<nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="سيزل" data-en="سيزل">سيزل</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button><div class="mpanel" id="mpanel" data-open="0"><a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="menu.html"><span data-ar="المنيو" data-en="Menu">المنيو</span></a><a href="dish.html" aria-current="page"><span data-ar="الطبق" data-en="Dish">الطبق</span></a><a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
+<div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
+  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="menu.html"><span data-ar="المنيو" data-en="Menu">المنيو</span></a>
+  <a href="dish.html" aria-current="page"><span data-ar="الطبق" data-en="Dish">الطبق</span></a>
+  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
+  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
+  <a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a>
+  <a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a>
+</div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
+<script>(function(){
+  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
+  if(!b||!p) return;
+  b.addEventListener('click', function(){
+    var open = p.getAttribute('data-open')==='1';
+    p.setAttribute('data-open', open?'0':'1');
+    b.setAttribute('aria-expanded', open?'false':'true');
+  });
+  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
+})();</script>
 </body>
 </html>

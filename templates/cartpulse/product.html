@@ -271,11 +271,11 @@
   }
 </style>
 <style id="pgvars">:root{
-  --pg-ink:#173D30; --pg-bg:#FAF6EB; --pg-card:#FFFDF7; --pg-soft:#DFE9D7; --pg-line:#DCD8C6;
-  --pg-accent:#173D30; --pg-on-accent:#FFFCF5; --pg-muted:#567260;
+  --pg-ink:#173D30; --pg-bg:#FAFAFA; --pg-card:#FFFFFF; --pg-soft:#EAF4EA; --pg-line:#DDE5DD;
+  --pg-accent:#173D30; --pg-on-accent:#FFFFFF; --pg-muted:#567260;
   --pg-display:var(--serif); --pg-ui:var(--ui); --pg-weight:400;
-  --pg-radius:16px; --pg-radius-btn:999px;
-  --pg-bar:#173D30; --pg-barline:#173D30; --pg-bartext:#FFFCF5;
+  --pg-radius:14px; --pg-radius-btn:999px;
+  --pg-bar:#0E2B22; --pg-barline:#0E2B22; --pg-bartext:#FFFFFF;
 }</style>
 <style id="pgskin">
   body{padding-bottom:64px}
@@ -361,18 +361,105 @@
   }
 </style>
 <style id="pgfix">
+  html body{background:var(--pg-bg)}
   html body .foot{height:auto;min-height:96px;margin-bottom:64px;padding-block:26px}
-  html body main{padding-bottom:20px}
+  .cp-hero{background:#E7F3E7;padding:34px 72px 30px}
+  .cp-hero .pg-kicker{color:#173D30}
+  .cp-hero h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(34px,4.4vw,52px);line-height:1.08;margin:10px 0 0;color:var(--pg-ink)}
+  .cp-hero p{margin:10px 0 0;font-family:var(--pg-ui);font-size:16px;color:#3D5A4C}
+  .cp-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .cp-chip{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;border:1px solid #CBDCCB;
+    background:#fff;font-family:var(--pg-ui);font-weight:600;font-size:13px;color:var(--pg-ink);text-decoration:none}
+  .cp-chip.on{background:var(--pg-ink);border-color:var(--pg-ink);color:#fff}
+  .cp-wrap{padding:26px 72px 40px}
+  .cp-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .cp-prod{background:#fff;border:1px solid var(--pg-line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+  .cp-prod .ph{aspect-ratio:4/3;overflow:hidden;background:#EAF4EA}
+  .cp-prod .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .cp-prod .b{padding:14px 16px 18px}
+  .cp-prod .cat{font-family:var(--pg-ui);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#567260;margin:0}
+  .cp-prod h3{font-family:var(--pg-ui);font-weight:600;font-size:15px;margin:6px 0 0;color:var(--pg-ink)}
+  .cp-prod .pr{font-family:var(--pg-ui);font-weight:600;font-size:14px;color:var(--pg-ink);margin:6px 0 0}
+  .cp-prod .go{display:inline-block;margin-top:10px;font-family:var(--pg-ui);font-weight:600;font-size:12px;
+    background:var(--pg-ink);color:#fff;border-radius:999px;padding:8px 14px;text-decoration:none}
+  .cp-prod .prev{display:inline-block;margin-top:10px;font-family:var(--pg-ui);font-size:12px;color:#567260;text-decoration:none}
+  .cp-detail{display:grid;grid-template-columns:340px 1fr 320px;gap:40px;align-items:start;padding:26px 72px 40px}
+  .cp-detail .txt h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(34px,4vw,50px);line-height:1.1;margin:8px 0 0;color:var(--pg-ink)}
+  .cp-detail .txt p{font-family:var(--pg-ui);font-size:15px;line-height:1.7;color:#3D5A4C;margin:12px 0 0}
+  .cp-detail .meta{font-family:var(--pg-ui);font-size:13px;color:#567260;margin:12px 0 0}
+  .cp-detail .price{font-family:var(--pg-ui);font-weight:600;font-size:18px;color:var(--pg-ink);margin:10px 0 0}
+  .cp-detail .shot{aspect-ratio:4/3;overflow:hidden;border-radius:12px;background:#EAF4EA}
+  .cp-detail .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .cp-empty{background:#EAF4EA;border:1px solid #D6E7D6;border-radius:12px;padding:22px 24px}
+  .cp-empty h3{font-family:var(--pg-ui);font-weight:600;font-size:15px;margin:0;color:var(--pg-ink)}
+  .cp-empty p{font-family:var(--pg-ui);font-size:13px;line-height:1.6;color:#3D5A4C;margin:8px 0 0}
+  .cp-note{background:#F1F8F1;border-top:1px solid #DDE5DD;border-bottom:1px solid #DDE5DD;
+    font-family:var(--pg-ui);font-size:13px;color:#3D5A4C;padding:14px 72px;display:flex;align-items:center;gap:8px}
+  .cp-zones{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .cp-zone{background:#fff;border:1px solid var(--pg-line);border-radius:12px;padding:20px 22px}
+  .cp-zone h3{font-family:var(--pg-ui);font-weight:600;font-size:15px;margin:0;color:var(--pg-ink)}
+  .cp-zone p{font-family:var(--pg-ui);font-size:13px;line-height:1.7;color:#567260;margin:8px 0 0}
+  .cp-methods{display:grid;gap:10px;margin-top:16px}
+  .cp-method{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#EAF4EA;
+    border:1px solid #D6E7D6;border-radius:10px;padding:14px 18px;font-family:var(--pg-ui);font-weight:600;font-size:14px;color:var(--pg-ink)}
+  .cp-method.on{background:var(--pg-ink);border-color:var(--pg-ink);color:#fff}
+  .cp-method .off{font-size:12px;font-weight:600;opacity:.9}
+  .cp-back{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#EAF4EA;border:1px solid #D6E7D6;
+    border-radius:999px;padding:9px 16px;font-family:var(--pg-ui);font-weight:600;font-size:12px;color:var(--pg-ink);text-decoration:none}
+  .cp-receiptwrap{background:#E7F3E7;padding:56px 72px 72px}
+  .cp-receipt{max-width:620px;margin:0 auto;background:#fff;border:1px solid #DDE5DD;border-radius:16px;padding:34px 38px}
+  .cp-receipt h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.15;margin:0;color:var(--pg-ink)}
+  .cp-receipt .line{font-family:var(--pg-ui);font-size:13px;color:#567260;margin:14px 0 0}
+  .cp-receipt .item{font-family:var(--pg-ui);font-weight:600;font-size:15px;color:var(--pg-ink);margin:14px 0 0}
+  .cp-receipt .tot{font-family:var(--pg-ui);font-weight:600;font-size:16px;color:var(--pg-ink);margin:8px 0 0}
+  .cp-receipt .note{font-family:var(--pg-ui);font-size:13px;line-height:1.7;color:#567260;margin:12px 0 0}
+  .cp-receipt .btn{display:inline-flex;margin-top:18px;background:var(--pg-ink);color:#fff;border-radius:999px;
+    padding:12px 22px;font-family:var(--pg-ui);font-weight:600;font-size:13px;text-decoration:none}
+  @media (max-width:900px){
+    .cp-hero{padding:24px 18px 22px}
+    .cp-wrap{padding:18px 18px 30px}
+    .cp-grid4,.cp-zones{grid-template-columns:1fr}
+    .cp-detail{grid-template-columns:1fr;gap:20px;padding:18px}
+    .cp-note{padding:14px 18px}
+    .cp-receiptwrap{padding:24px 18px 40px}
+  }
+</style><style id="mnav-css">
+  .pg-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;flex-wrap:wrap;justify-content:center;
+    gap:4px;padding:9px 12px;background:#173D30;border-top:1px solid #173D30}
+  .pg-bar a{font-family:var(--ui, system-ui);font-weight:600;font-size:12px;color:#FFF;text-decoration:none;
+    padding:8px 13px;border:1px solid transparent;border-radius:999px;line-height:1.4}
+  .pg-bar a:hover,.pg-bar a[aria-current]{border-color:#173D30;color:#173D30}
+  .mnav{display:none}
+  @media (max-width:1100px){
+    body{padding-top:58px !important;padding-bottom:132px !important}
+    .mnav{display:flex;align-items:center;justify-content:space-between;gap:10px;position:fixed;top:0;
+      inset-inline:0;z-index:90;padding:11px 16px;background:#FFFDF7;border-bottom:1px solid #DCD8C6;
+      font-family:var(--ui, system-ui);box-sizing:border-box}
+    .mnav .mbrand{font-family:var(--serif, var(--ui, system-ui));font-weight:600;font-size:15px;
+      color:#173D30;text-decoration:none;letter-spacing:.02em}
+    .mnav .mbtn{font-family:var(--ui, system-ui);font-weight:600;font-size:12px;color:#173D30;background:#DFE9D7;
+      border:1px solid #DCD8C6;border-radius:999px;padding:8px 14px;cursor:pointer}
+    .mnav .mpanel{display:none;position:fixed;top:57px;inset-inline:0;z-index:89;background:#FFFDF7;
+      border-bottom:1px solid #DCD8C6;padding:8px 10px 12px;box-shadow:0 14px 28px rgba(0,0,0,.12)}
+    .mnav .mpanel[data-open="1"]{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+    .mnav .mpanel a{font-family:var(--ui, system-ui);font-weight:600;font-size:13px;color:#173D30;
+      text-decoration:none;padding:11px 12px;border:1px solid #DCD8C6;border-radius:10px;background:#FFFDF7;
+      text-align:start}
+    .mnav .mpanel a[aria-current]{border-color:#173D30;color:#173D30}
+    .pg-bar{padding:7px 8px}
+    .pg-bar a{font-size:11px;padding:6px 9px}
+    html,body{overflow-x:hidden}
+  }
 </style></head><body>
 <header class="nav"><div class="nav-in">
     <div class="logo"><span data-ar="سلة نبض" data-en="CARTPULSE">سلة نبض</span></div>
     <nav class="links">
-      <a href="index.html" ><span data-ar="البورد" data-en="Board">البورد</span></a>
+      <a href="index.html" ><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
       <a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a>
-      <a href="about.html"><span data-ar="من نحن ومناطق التوصيل" data-en="About &amp; delivery zones">من نحن ومناطق التوصيل</span></a>
+      <a href="about.html"><span data-ar="مناطق التوصيل" data-en="Delivery zones">مناطق التوصيل</span></a>
     </nav>
     <div class="nav-actions">
-      <a class="pill" href="index.html#app"><span data-ar="التطبيق" data-en="Use App">التطبيق</span></a>
+      <a class="pill" href="index.html#app"><span data-ar="استخدم التطبيق" data-en="Use App">استخدم التطبيق</span></a>
       <a class="pill" href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
       <div class="lang" role="group" aria-label="Language / اللغة">
         <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
@@ -382,45 +469,31 @@
   </div></header>
 <main>
 
-<section class="pg-sheet">
-  <p class="pg-kicker"><span data-ar="منتجات طازجة" data-en="FRESH PRODUCE">منتجات طازجة</span></p>
-  <div class="pg-detail">
-    <div class="pg-dshot"><img src="img/harvest-box.jpg" alt="A wooden box packed with the week harvest"></div>
-    <div>
-      <h2><span data-ar="صندوق خضار السوق" data-en="Market veg box">صندوق خضار السوق</span></h2>
-      <div class="pg-money"><span data-ar="165 ج.م" data-en="EGP 165">165 ج.م</span></div>
-      <p><span data-ar="ما خرج من الأرض هذا الأسبوع، يُجمَّع في صندوق واحد ويُعبَّأ صباح يوم التوصيل في تغليف معزول." data-en="Whatever came out of the ground this week, gathered into one box and packed the morning it ships in insulated packaging.">ما خرج من الأرض هذا الأسبوع، يُجمَّع في صندوق واحد ويُعبَّأ صباح يوم التوصيل في تغليف معزول.</span></p>
-      <ul class="pg-chips"><li><span data-ar="نحو 2 كجم" data-en="Approx. 2 kg">نحو 2 كجم</span></li><li><span data-ar="يكفي 3–4 أفراد" data-en="Serves 3–4">يكفي 3–4 أفراد</span></li><li><span data-ar="7–9 أصناف" data-en="7–9 kinds">7–9 أصناف</span></li></ul>
-      <ul class="pg-facts">
-        <li><span><span data-ar="الوزن" data-en="Weight">الوزن</span></span><span><span data-ar="نحو 2 كجم" data-en="Approx. 2 kg">نحو 2 كجم</span></span></li>
-        <li><span><span data-ar="التغليف" data-en="Packaging">التغليف</span></span><span><span data-ar="معزول، ويُعاد استخدامه" data-en="Insulated, and reused">معزول، ويُعاد استخدامه</span></span></li>
-        <li><span><span data-ar="التوصيل" data-en="Delivery">التوصيل</span></span><span><span data-ar="نفس اليوم داخل القاهرة" data-en="Same day across Cairo">نفس اليوم داخل القاهرة</span></span></li>
-      </ul>
-      <a class="pg-cta" href="cart.html"><span data-ar="أضف إلى السلة" data-en="Add to cart">أضف إلى السلة</span></a>
-      <a class="pg-ghost" href="aisles.html"><span data-ar="رجوع إلى الأقسام" data-en="Back to aisles">رجوع إلى الأقسام</span></a>
-    </div>
+<div class="cp-wrap" style="padding-top:10px">
+  <a class="cp-back" href="aisles.html"><span data-ar="← العودة إلى الأقسام" data-en="← Back to aisles">← العودة إلى الأقسام</span></a>
+</div>
+<div class="cp-detail">
+  <div class="shot"><img src="img/harvest-box.jpg" alt="A wooden box packed with the week vegetables"></div>
+  <div class="txt">
+    <p class="pg-kicker"><span data-ar="منتج طازج" data-en="FRESH PRODUCE">منتج طازج</span></p>
+    <h1><span data-ar="صندوق خضار السوق" data-en="Market veg box">صندوق خضار السوق</span></h1>
+    <p><span data-ar="تشكيلة موسمية من الطماطم والخضار الورقية والخيار والفلفل. تُفحص وتُعبأ في اليوم نفسه." data-en="A seasonal mix of tomatoes, leafy greens, cucumber and peppers. Hand-checked and packed the same day.">تشكيلة موسمية من الطماطم والخضار الورقية والخيار والفلفل. تُفحص وتُعبأ في اليوم نفسه.</span></p>
+    <p class="meta"><span data-ar="نحو 2 كجم · يكفي 3–4 أشخاص" data-en="Approx. 2 kg · Serves 3–4">نحو 2 كجم · يكفي 3–4 أشخاص</span></p>
+    <p class="price"><span data-ar="EGP 165" data-en="EGP 165">EGP 165</span></p>
+    <a class="pg-cta" href="cart.html" style="margin-top:16px"><span data-ar="أضف إلى السلة" data-en="Add to cart">أضف إلى السلة</span></a>
   </div>
-  <div class="pg-box" style="margin-top:44px;max-width:520px">
+  <div class="cp-empty">
     <h3><span data-ar="سلتك فارغة" data-en="Your cart is empty">سلتك فارغة</span></h3>
     <p><span data-ar="أضف صندوق خضار السوق للمتابعة إلى الدفع." data-en="Add the market veg box to continue to checkout.">أضف صندوق خضار السوق للمتابعة إلى الدفع.</span></p>
   </div>
-</section>
+</div>
+<div class="cp-note"><span aria-hidden="true">❄</span><span><span data-ar="تغليف عازل يحفظ الطزاجة أثناء التوصيل." data-en="Freshness travels in insulated packaging.">تغليف عازل يحفظ الطزاجة أثناء التوصيل.</span></span></div>
 
 </main>
-<div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
-  <a href="index.html"><span data-ar="البورد" data-en="Board">البورد</span></a>
-  <a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a>
-  <a href="product.html"><span data-ar="المنتج" data-en="Product">المنتج</span></a>
-  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
-  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
-
-</div>
-<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
-
 <footer class="foot">
-    <div class="mark"><span data-ar="سلة نبض" data-en="CARTPULSE">سلة نبض</span></div>
-    <div class="mid"><span data-ar="بقالة طازجة. تُعبَّأ بعناية." data-en="Fresh groceries. Thoughtfully packed.">بقالة طازجة. تُعبَّأ بعناية.</span></div>
-    <div class="right"><span data-ar="القاهرة · يوميًا 8 صباحًا – 11 مساءً" data-en="CAIRO · Daily 8am–11pm">القاهرة · يوميًا 8 صباحًا – 11 مساءً</span></div>
+    <div class="mark"><span data-ar="سلة نبض / القاهرة" data-en="CARTPULSE / CAIRO">سلة نبض / القاهرة</span></div>
+    <div class="mid"><span data-ar="بقالة طازجة، تعبئة بعناية" data-en="Fresh groceries. Thoughtfully packed.">بقالة طازجة، تعبئة بعناية</span></div>
+    <div class="right"><span data-ar="يوميًا، 8 ص – 11 م" data-en="Daily, 8 am–11 pm">يوميًا، 8 ص – 11 م</span></div>
   </footer>
 <script>
 (function(){
@@ -437,5 +510,36 @@
   set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
 })();
 </script>
+<script>(function(){
+  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
+  if(!b||!p) return;
+  b.addEventListener('click', function(){
+    var open = p.getAttribute('data-open')==='1';
+    p.setAttribute('data-open', open?'0':'1');
+    b.setAttribute('aria-expanded', open?'false':'true');
+  });
+  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
+})();</script>
+<nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="سلة نبض" data-en="سلة نبض">سلة نبض</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button><div class="mpanel" id="mpanel" data-open="0"><a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a><a href="product.html" aria-current="page"><span data-ar="المنتج" data-en="Product">المنتج</span></a><a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
+<div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
+  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a>
+  <a href="product.html" aria-current="page"><span data-ar="المنتج" data-en="Product">المنتج</span></a>
+  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
+  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
+  <a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a>
+  <a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a>
+</div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
+<script>(function(){
+  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
+  if(!b||!p) return;
+  b.addEventListener('click', function(){
+    var open = p.getAttribute('data-open')==='1';
+    p.setAttribute('data-open', open?'0':'1');
+    b.setAttribute('aria-expanded', open?'false':'true');
+  });
+  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
+})();</script>
 </body>
 </html>
