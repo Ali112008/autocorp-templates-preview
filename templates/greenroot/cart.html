@@ -326,27 +326,28 @@
 </style><style id="tab-fix">@media (min-width:760px) and (max-width:1100px){body>header,body>.page>header,header.mast,.mast{flex-wrap:wrap !important;row-gap:10px !important;max-width:100% !important}body>header>div,body>.page>header>div,header.mast>div,.mast>div{flex-wrap:wrap !important;row-gap:8px !important;gap:12px !important;max-width:100% !important}body>header a,body>.page>header a,header.mast a,.mast a{font-size:13px !important}body>header .lang button,body>.page>header .lang button,header.mast .lang button,.mast .lang button{font-size:11px !important;padding-inline:6px !important}body>header .btn,body>.page>header .btn,header.mast .btn,.mast .btn,body>header .pill,body>.page>header .pill,header.mast .pill,.mast .pill{font-size:12px !important;padding-inline:12px !important;height:36px !important}body>header nav,body>.page>header nav,header.mast nav,.mast nav{flex-wrap:wrap !important;gap:12px !important}}</style><style id="price-ltr">.price,.amt,.money,.line .amt,.sum .row span,.wallet span,.qty span,.card .price,.sh-price,.sh-total,.sh-line .amt{direction:ltr;unicode-bidi:isolate;white-space:nowrap}</style>
 
 <style id="tab-nav">@media (min-width:760px) and (max-width:1100px){header .links,body > header .links,body > .page > header .links,header .nav.nav,header nav.nav,body > header nav.nav,.mast .nav{display:flex !important}}</style>
-<style id="steps-row">@media (min-width:760px){header:has(> .steps),header :has(> .steps),header:has(> .pg-steps),header :has(> .pg-steps){flex-wrap:wrap;row-gap:10px}.nav-in,.nav-right,header.mast,header.head{height:auto !important}.nav-in,header.mast,header.head{padding-block:12px !important}header .steps,header .pg-steps{order:99;flex:0 0 100%;justify-content:flex-end;margin:0 !important}}</style>
+<style id="steps-band">.steps-band{position:relative;z-index:2}.steps-band-in{display:flex;justify-content:center;padding:14px 16px}.steps-band .steps,.steps-band .pg-steps{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:0}.steps-band .steps a span,.steps-band .steps>span>span,.steps-band .pg-steps a span{border:0;padding:0;background:transparent;border-radius:0;font-size:inherit;color:inherit}@media (min-width:760px){.steps-band-in{padding:18px 24px 16px}}@media (max-width:400px){.steps-band-in{padding:12px 10px}.steps-band .steps,.steps-band .pg-steps{gap:6px}.steps-band .steps>a,.steps-band .steps>span,.steps-band .pg-steps>a{padding:7px 9px;font-size:11px}}</style>
 </head><body>
 <header class="nav"><div class="nav-in">
-    <div class="logo"><span data-ar="جرينروت" data-en="Greenroot">جرينروت</span></div>
-       <nav class="links">
-       <a   href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
-<a   href="shop.html"><span data-ar="المتجر" data-en="Shop">المتجر</span></a>
-<a   href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
-<a  aria-current="page" href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
-<a   href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a></nav>
-       
-    <div class="steps"><a href="cart.html" class="on" aria-current="step"><span class="ltr">01</span> <span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span class="ltr">02</span> <span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span class="ltr">03</span> <span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div>
-    <div class="nav-actions">
-      <a class="pill" href="shop.html"><span data-ar="التطبيق" data-en="Use App">التطبيق</span></a>
-        <div class="lang" role="group" aria-label="Language / اللغة">
-      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
-  <a class="pill solid" href="shop.html"><span data-ar="تسوّق المحصول" data-en="Shop harvests →">تسوّق المحصول</span></a>
-    </div>
-  </div></header>
+ <div class="logo"><span data-ar="جرينروت" data-en="Greenroot">جرينروت</span></div>
+ <nav class="links">
+ <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+<a href="shop.html"><span data-ar="المتجر" data-en="Shop">المتجر</span></a>
+<a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
+<a aria-current="page" href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
+<a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a></nav>
+ 
+ 
+ <div class="nav-actions">
+ <a class="pill" href="shop.html"><span data-ar="التطبيق" data-en="Use App">التطبيق</span></a>
+ <div class="lang" role="group" aria-label="Language / اللغة">
+ <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+ <button type="button" data-lang="en" aria-pressed="false">EN</button>
+ </div>
+ <a class="pill solid" href="shop.html"><span data-ar="تسوّق المحصول" data-en="Shop harvests →">تسوّق المحصول</span></a>
+ </div>
+ </div></header>
+<div class="steps-band"><div class="steps-band-in"><div class="steps"><a href="cart.html" class="on" aria-current="step"><span class="ltr">01</span> <span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span class="ltr">02</span> <span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span class="ltr">03</span> <span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></div></div>
 <main>
 <section id="sh-root">
   <p class="sh-k">01 / <span data-ar="السلة" data-en="Cart">السلة</span></p>

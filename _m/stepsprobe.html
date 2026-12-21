@@ -1,0 +1,79 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>steps probe</title>
+<style>body{font:12px/1.45 monospace;margin:0;padding:8px;background:#fff}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:2px 5px;vertical-align:top}iframe{position:fixed;left:-2000px;top:0;border:0}</style>
+</head><body>
+<table id="t"><thead><tr><th>tpl</th><th>page</th><th>w</th><th>header vis</th><th>steps found</th><th>steps display</th><th>steps rect (x,y,w,h)</th><th>inside header?</th><th>mnav vis</th><th>notes</th></tr></thead><tbody></tbody></table>
+<script>
+var TPLS = ['atelier-estates','canvas-ed','greenroot','lumina-care','maison-form','pulse-lab','roastline','sizzle','vectorflow'];
+var PAGES = ['cart','payment','receipt'];
+var WIDTHS = [390, 760, 1440];
+var rows = [];
+function vis(el){ if(!el) return 'none'; var s=el.ownerDocument.defaultView.getComputedStyle(el); if(s.display==='none'||s.visibility==='hidden'||parseFloat(s.opacity)===0) return 'no'; var r=el.getBoundingClientRect(); if(r.width<1||r.height<1) return 'no'; return 'yes'; }
+function rect(el){ if(!el) return ''; var r=el.getBoundingClientRect(); return [Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)].join(','); }
+function next(){ if(!jobs.length) return done(); var j=jobs.shift(); run(j); }
+var jobs=[];
+TPLS.forEach(function(t){ PAGES.forEach(function(p){ WIDTHS.forEach(function(w){ jobs.push({t:t,p:p,w:w}); }); }); });
+function run(j){
+  var f=document.createElement('iframe');
+  f.style.width=j.w+'px'; f.style.height='900px';
+  f.src='/templates/'+j.t+'/'+j.p+'.html';
+  f.onload=function(){
+    setTimeout(function(){
+      var d=f.contentDocument, out=[j.t,j.p,j.w];
+      try{
+        var hdr=d.querySelector('header');
+        var st=d.querySelector('.steps, .pg-steps');
+        var mn=d.querySelector('.mnav');
+        var notes=[];
+        out.push(vis(hdr));
+        out.push(st?('yes .'+(st.className||'')):'no');
+        out.push(st?d.defaultView.getComputedStyle(st).display:'');
+        out.push(rect(st));
+        out.push(st?(hdr&&hdr.contains(st)?'yes':'no'):'');
+        out.push(vis(mn));
+        if(st){
+          var r=st.getBoundingClientRect();
+          var doc=d.documentElement;
+          notes.push('docW='+doc.clientWidth+' scrollW='+doc.scrollWidth);
+          // count chips
+          notes.push('chips='+st.children.length);
+          // overflow of chips row
+          if(r.width>0){
+            var over = st.scrollWidth - st.clientWidth;
+            notes.push('rowOverflow='+over);
+            // collision with header children
+            if(hdr){
+              var kids=[].slice.call(hdr.querySelectorAll('a,button,nav,div')).filter(function(k){
+                if(k.contains(st)||st.contains(k)) return false;
+                var kr=k.getBoundingClientRect(); if(kr.width<2||kr.height<2) return false;
+                var s2=d.defaultView.getComputedStyle(k); if(s2.display==='none'||s2.visibility==='hidden') return false;
+                return !(kr.right<=r.left||kr.left>=r.right||kr.bottom<=r.top||kr.top>=r.bottom);
+              });
+              notes.push('collisions='+kids.length);
+            }
+          }
+          // text clip inside chips
+          var clipped=0;
+          [].slice.call(st.children).forEach(function(c){
+            var s2=d.defaultView.getComputedStyle(c);
+            if(c.scrollWidth>c.clientWidth+1) clipped++;
+            if(parseFloat(s2.lineHeight)&&c.scrollHeight>c.clientHeight+1) clipped++;
+          });
+          notes.push('clippedChips='+clipped);
+        }
+        out.push(notes.join(' '));
+      }catch(e){ out.push('ERR '+e.message); }
+      rows.push(out);
+      f.remove(); next();
+    },350);
+  };
+  document.body.appendChild(f);
+}
+function done(){
+  var tb=document.querySelector('#t tbody');
+  rows.forEach(function(r){ var tr=document.createElement('tr'); r.forEach(function(c){ var td=document.createElement('td'); td.textContent=c; tr.appendChild(td); }); tb.appendChild(tr); });
+  document.title='DONE '+rows.length;
+}
+next();
+</script>
+</body></html>

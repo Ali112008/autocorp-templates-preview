@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>band probe</title>
+<style>body{font:12px/1.4 monospace;margin:0;padding:6px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:2px 4px}iframe{position:fixed;left:-3000px;top:0;border:0}</style>
+</head><body><table id="t"><thead><tr><th>tpl</th><th>page</th><th>w</th><th>docW</th><th>scrollW</th><th>overflow</th><th>band rect</th><th>chips</th><th>chip rows</th><th>chip clipped</th><th>notes</th></tr></thead><tbody></tbody></table>
+<script>
+var TPLS=['atelier-estates','canvas-ed','greenroot','lumina-care','maison-form','pulse-lab','roastline','sizzle','vectorflow'];
+var PAGES=['cart','payment','receipt'];
+var W=[320,390,760,1024,1440];
+var jobs=[]; TPLS.forEach(function(t){PAGES.forEach(function(p){W.forEach(function(w){jobs.push([t,p,w]);});});});
+var rows=[];
+function next(){
+  if(!jobs.length){done();return;}
+  var j=jobs.shift(), f=document.createElement('iframe');
+  f.style.width=j[2]+'px'; f.style.height='900px'; f.src='/templates/'+j[0]+'/'+j[1]+'.html';
+  f.onload=function(){ setTimeout(function(){
+    var d=f.contentDocument, win=f.contentWindow, out=[j[0],j[1],j[2]];
+    try{
+      var de=d.documentElement;
+      out.push(de.clientWidth); out.push(de.scrollWidth);
+      out.push(de.scrollWidth-de.clientWidth);
+      var band=d.querySelector('.steps-band'), inn=d.querySelector('.steps-band-in'), st=d.querySelector('.steps-band .steps,.steps-band .pg-steps');
+      if(band){
+        var r=band.getBoundingClientRect();
+        out.push([Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)].join(','));
+        var chips=st?st.children.length:0; out.push(chips);
+        // how many visual rows the chips take
+        var tops={}; var clipped=0;
+        [].slice.call(st.children).forEach(function(c){
+          var cr=c.getBoundingClientRect(); tops[Math.round(cr.top)]=1;
+          if(c.scrollWidth>c.clientWidth+1) clipped++;
+          var s=win.getComputedStyle(c);
+          if(parseFloat(s.lineHeight)&&c.scrollHeight>c.clientHeight+2) clipped++;
+        });
+        out.push(Object.keys(tops).length); out.push(clipped);
+        var notes=[];
+        if(r.left<0||r.right>de.clientWidth+0.5) notes.push('BAND OUT OF VIEWPORT');
+        if(st&&st.scrollWidth>st.clientWidth+1) notes.push('chips overflow row by '+(st.scrollWidth-st.clientWidth));
+        // any header element overlapping band?
+        var hdr=d.querySelector('header');
+        if(hdr){var hr=hdr.getBoundingClientRect(); if(hr.height>0&&hr.bottom>r.top+1) notes.push('header overlaps band ('+Math.round(hr.bottom)+'>'+Math.round(r.top)+')');}
+        var mn=d.querySelector('.mnav');
+        if(mn){var mr=mn.getBoundingClientRect(); if(mr.height>0&&mr.bottom>r.top+1) notes.push('mnav overlaps band ('+Math.round(mr.bottom)+'>'+Math.round(r.top)+')');}
+        out.push(notes.join('; '));
+      } else { out.push('NO BAND'); out.push(''); out.push(''); out.push(''); out.push(''); out.push(''); }
+    }catch(e){out.push('ERR '+e.message);}
+    rows.push(out); f.remove(); next();
+  },320); };
+  document.body.appendChild(f);
+}
+function done(){var tb=document.querySelector('#t tbody');rows.forEach(function(r){var tr=document.createElement('tr');r.forEach(function(c){var td=document.createElement('td');td.textContent=c;tr.appendChild(td);});tb.appendChild(tr);});document.title='DONE '+rows.length;}
+next();
+</script></body></html>
