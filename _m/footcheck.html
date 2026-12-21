@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>footcheck</title>
+<style>body{font:11px/1.3 monospace;margin:0;padding:6px}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:2px 4px;white-space:nowrap}iframe{position:fixed;left:-4000px;top:0;border:0}</style>
+</head><body><table id="t"><thead><tr><th>tpl</th><th>page</th><th>w</th><th>footer rect x,y,w,h</th><th>pad</th><th>content h</th><th>clipped</th><th>overflow x</th><th>parent</th></tr></thead><tbody></tbody></table>
+<script>
+var T=['atelier-estates','canvas-ed','cartpulse','greenroot','lumina-care','maison-form','pulse-lab','roastline','sizzle','vectorflow'];
+var P=['index','about','cart','payment','receipt'];
+var W=[390,760,1440];
+var jobs=[];T.forEach(function(t){P.forEach(function(p){W.forEach(function(w){jobs.push([t,p,w]);});});});
+var rows=[];
+function next(){
+  if(!jobs.length){done();return;}
+  var j=jobs.shift(), f=document.createElement('iframe');
+  f.style.width=j[2]+'px'; f.style.height='1200px'; f.src='/templates/'+j[0]+'/'+j[1]+'.html';
+  f.onload=function(){setTimeout(function(){
+    var d=f.contentDocument, win=f.contentWindow, out=[j[0],j[1],j[2]];
+    try{
+      var ft=d.querySelector('footer')||d.querySelector('.foot');
+      var cs=win.getComputedStyle(ft), r=ft.getBoundingClientRect();
+      out.push([Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)].join(','));
+      out.push(cs.paddingTop+'/'+cs.paddingRight+'/'+cs.paddingLeft);
+      out.push(Math.round(ft.scrollHeight));
+      out.push(ft.scrollHeight>Math.ceil(ft.clientHeight)+1?'YES '+(ft.scrollHeight-ft.clientHeight):'no');
+      out.push(ft.scrollWidth>Math.ceil(ft.clientWidth)+1?'YES '+(ft.scrollWidth-ft.clientWidth):'no');
+      var p=ft.parentElement;
+      out.push(p.tagName.toLowerCase()+'.'+((p.className||'')+'').trim().split(/\s+/).join('.'));
+    }catch(e){out.push('ERR '+e.message);}
+    rows.push(out);f.remove();next();
+  },300);};
+  document.body.appendChild(f);
+}
+function done(){var tb=document.querySelector('#t tbody');rows.forEach(function(r){var tr=document.createElement('tr');r.forEach(function(c){var td=document.createElement('td');td.textContent=c;tr.appendChild(td);});tb.appendChild(tr);});document.title='DONE '+rows.length;}
+next();
+</script></body></html>

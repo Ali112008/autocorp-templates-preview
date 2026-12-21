@@ -1,0 +1,2065 @@
+{
+ "atelier-estates@1440": {
+  "footer": {
+   "height": "109.812px",
+   "width": "1440px",
+   "paddingRight": "80px",
+   "paddingLeft": "80px",
+   "display": "grid",
+   "flexDirection": "row",
+   "flexWrap": "nowrap",
+   "alignItems": "center",
+   "gap": "40px",
+   "rowGap": "40px",
+   "columnGap": "40px",
+   "gridTemplateColumns": "955px 285px",
+   "backgroundColor": "rgb(39, 40, 32)",
+   "color": "rgb(245, 243, 238)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "Tajawal, system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div div.mark",
+    "st": {
+     "fontSize": "34px",
+     "lineHeight": "38.4px",
+     "fontWeight": "700",
+     "fontFamily": "Amiri, system-ui, sans-serif",
+     "color": "rgb(245, 243, 238)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div p.tag",
+    "st": {
+     "fontSize": "11px",
+     "lineHeight": "12.4px",
+     "fontWeight": "700",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(212, 203, 186)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row",
+     "margin": "10px 0px 0px",
+     "marginTop": "10px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(245, 243, 238)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right div.coord",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "14.7px",
+     "fontWeight": "700",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(245, 243, 238)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": "34.05° N &nbsp;/&nbsp; 118.2"
+   },
+   {
+    "s": ".foot div.right p.addr",
+    "st": {
+     "fontSize": "11px",
+     "lineHeight": "12.4px",
+     "fontWeight": "400",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(212, 203, 186)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row",
+     "margin": "12px 0px 0px",
+     "marginTop": "12px"
+    },
+    "text": ""
+   }
+  ],
+  "w": 1440,
+  "h": 110
+ },
+ "atelier-estates@390": {
+  "footer": {
+   "height": "196.922px",
+   "width": "375px",
+   "paddingTop": "26px",
+   "paddingRight": "20px",
+   "paddingBottom": "26px",
+   "paddingLeft": "20px",
+   "display": "grid",
+   "flexDirection": "row",
+   "flexWrap": "nowrap",
+   "alignItems": "center",
+   "gap": "18px",
+   "rowGap": "18px",
+   "columnGap": "18px",
+   "gridTemplateColumns": "335px",
+   "backgroundColor": "rgb(39, 40, 32)",
+   "color": "rgb(245, 243, 238)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "Tajawal, system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div div.mark",
+    "st": {
+     "fontSize": "34px",
+     "lineHeight": "38.4px",
+     "fontWeight": "700",
+     "fontFamily": "Amiri, system-ui, sans-serif",
+     "color": "rgb(245, 243, 238)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div p.tag",
+    "st": {
+     "fontSize": "11px",
+     "lineHeight": "12.4px",
+     "fontWeight": "700",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(212, 203, 186)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row",
+     "margin": "10px 0px 0px",
+     "marginTop": "10px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(245, 243, 238)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right div.coord",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "14.7px",
+     "fontWeight": "700",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(245, 243, 238)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": "34.05° N &nbsp;/&nbsp; 118.2"
+   },
+   {
+    "s": ".foot div.right p.addr",
+    "st": {
+     "fontSize": "11px",
+     "lineHeight": "12.4px",
+     "fontWeight": "400",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(212, 203, 186)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row",
+     "margin": "12px 0px 0px",
+     "marginTop": "12px"
+    },
+    "text": ""
+   }
+  ],
+  "w": 375,
+  "h": 197
+ },
+ "canvas-ed@1440": {
+  "footer": {
+   "height": "94.625px",
+   "width": "1440px",
+   "paddingRight": "79px",
+   "paddingLeft": "80px",
+   "display": "flex",
+   "flexDirection": "row",
+   "flexWrap": "nowrap",
+   "alignItems": "center",
+   "justifyContent": "space-between",
+   "gap": "32px",
+   "rowGap": "32px",
+   "columnGap": "32px",
+   "backgroundColor": "rgb(35, 31, 61)",
+   "color": "rgb(255, 253, 247)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot a.brand",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "800",
+     "fontFamily": "\"Baloo Bhaijaan 2\", system-ui, sans-serif",
+     "color": "rgb(255, 253, 247)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "row",
+     "gap": "12px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot a.brand span.name",
+    "st": {
+     "fontSize": "26px",
+     "lineHeight": "27px",
+     "fontWeight": "800",
+     "fontFamily": "\"Baloo Bhaijaan 2\", system-ui, sans-serif",
+     "color": "rgb(252, 249, 241)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.tag",
+    "st": {
+     "fontSize": "15px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(231, 222, 248)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.tag span",
+    "st": {
+     "fontSize": "15px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(231, 222, 248)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "دفعات صغيرة. مشاري"
+   },
+   {
+    "s": ".foot p.go",
+    "st": {
+     "fontSize": "15px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 253, 247)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.go span",
+    "st": {
+     "fontSize": "15px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 253, 247)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "تواصل معنا"
+   },
+   {
+    "s": ".foot p.go span",
+    "st": {
+     "fontSize": "15px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 253, 247)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "↗"
+   }
+  ],
+  "w": 1440,
+  "h": 95
+ },
+ "canvas-ed@390": {
+  "footer": {
+   "height": "139px",
+   "width": "375px",
+   "paddingTop": "20px",
+   "paddingRight": "20px",
+   "paddingBottom": "20px",
+   "paddingLeft": "20px",
+   "display": "flex",
+   "flexDirection": "column",
+   "flexWrap": "nowrap",
+   "alignItems": "flow-start",
+   "justifyContent": "space-between",
+   "gap": "8px",
+   "rowGap": "8px",
+   "columnGap": "8px",
+   "backgroundColor": "rgb(35, 31, 61)",
+   "color": "rgb(255, 253, 247)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot a.brand",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "800",
+     "fontFamily": "\"Baloo Bhaijaan 2\", system-ui, sans-serif",
+     "color": "rgb(255, 253, 247)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "row",
+     "gap": "12px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot a.brand span.name",
+    "st": {
+     "fontSize": "26px",
+     "lineHeight": "27px",
+     "fontWeight": "800",
+     "fontFamily": "\"Baloo Bhaijaan 2\", system-ui, sans-serif",
+     "color": "rgb(252, 249, 241)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.tag",
+    "st": {
+     "fontSize": "15px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(231, 222, 248)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.tag span",
+    "st": {
+     "fontSize": "15px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(231, 222, 248)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "دفعات صغيرة. مشاري"
+   },
+   {
+    "s": ".foot p.go",
+    "st": {
+     "fontSize": "15px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 253, 247)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.go span",
+    "st": {
+     "fontSize": "15px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 253, 247)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "تواصل معنا"
+   },
+   {
+    "s": ".foot p.go span",
+    "st": {
+     "fontSize": "15px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 253, 247)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "↗"
+   }
+  ],
+  "w": 375,
+  "h": 139
+ },
+ "cartpulse@1440": {
+  "footer": {
+   "height": "96px",
+   "minHeight": "96px",
+   "width": "1440px",
+   "paddingTop": "26px",
+   "paddingRight": "64px",
+   "paddingBottom": "26px",
+   "paddingLeft": "64px",
+   "display": "flex",
+   "flexDirection": "row",
+   "flexWrap": "nowrap",
+   "alignItems": "center",
+   "justifyContent": "space-between",
+   "gap": "24px",
+   "rowGap": "24px",
+   "columnGap": "24px",
+   "backgroundColor": "rgb(23, 61, 48)",
+   "color": "rgb(239, 234, 217)",
+   "fontSize": "16px",
+   "lineHeight": "25.6px",
+   "fontWeight": "400",
+   "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div.mark",
+    "st": {
+     "fontSize": "37px",
+     "lineHeight": "38.48px",
+     "fontWeight": "700",
+     "fontFamily": "\"El Messiri\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.mark span",
+    "st": {
+     "fontSize": "37px",
+     "lineHeight": "38.48px",
+     "fontWeight": "700",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "سلة نبض / القاهرة"
+   },
+   {
+    "s": ".foot div.mid",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.mid span",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "بقالة طازجة، تعبئة"
+   },
+   {
+    "s": ".foot div.right",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right span",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "يوميًا، 8 ص – 11 م"
+   }
+  ],
+  "w": 1440,
+  "h": 96
+ },
+ "cartpulse@390": {
+  "footer": {
+   "height": "168.406px",
+   "minHeight": "96px",
+   "width": "390px",
+   "paddingTop": "26px",
+   "paddingRight": "20px",
+   "paddingBottom": "26px",
+   "paddingLeft": "20px",
+   "display": "flex",
+   "flexDirection": "column",
+   "flexWrap": "nowrap",
+   "alignItems": "flow-start",
+   "justifyContent": "space-between",
+   "gap": "10px",
+   "rowGap": "10px",
+   "columnGap": "10px",
+   "backgroundColor": "rgb(23, 61, 48)",
+   "color": "rgb(239, 234, 217)",
+   "fontSize": "16px",
+   "lineHeight": "25.6px",
+   "fontWeight": "400",
+   "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div.mark",
+    "st": {
+     "fontSize": "37px",
+     "lineHeight": "38.48px",
+     "fontWeight": "700",
+     "fontFamily": "\"El Messiri\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.mark span",
+    "st": {
+     "fontSize": "37px",
+     "lineHeight": "38.48px",
+     "fontWeight": "700",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "سلة نبض / القاهرة"
+   },
+   {
+    "s": ".foot div.mid",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.mid span",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "بقالة طازجة، تعبئة"
+   },
+   {
+    "s": ".foot div.right",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right span",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "يوميًا، 8 ص – 11 م"
+   }
+  ],
+  "w": 390,
+  "h": 168
+ },
+ "greenroot@1440": {
+  "footer": {
+   "height": "109px",
+   "minHeight": "109px",
+   "width": "1440px",
+   "paddingRight": "64px",
+   "paddingLeft": "64px",
+   "display": "flex",
+   "flexDirection": "row",
+   "flexWrap": "nowrap",
+   "alignItems": "center",
+   "justifyContent": "space-between",
+   "gap": "24px",
+   "rowGap": "24px",
+   "columnGap": "24px",
+   "backgroundColor": "rgb(23, 61, 48)",
+   "color": "rgb(239, 234, 217)",
+   "fontSize": "16px",
+   "lineHeight": "25.6px",
+   "fontWeight": "400",
+   "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div.mark",
+    "st": {
+     "fontSize": "37px",
+     "lineHeight": "38.48px",
+     "fontWeight": "700",
+     "fontFamily": "\"El Messiri\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.mark span",
+    "st": {
+     "fontSize": "37px",
+     "lineHeight": "38.48px",
+     "fontWeight": "700",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "جرينروت"
+   },
+   {
+    "s": ".foot div.mid",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.mid span",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "مزروع بعناية / واد"
+   },
+   {
+    "s": ".foot div.right",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right span",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "© مزرعة جرينروت"
+   }
+  ],
+  "w": 1440,
+  "h": 109
+ },
+ "greenroot@390": {
+  "footer": {
+   "height": "164.406px",
+   "minHeight": "109px",
+   "width": "375px",
+   "paddingTop": "24px",
+   "paddingRight": "20px",
+   "paddingBottom": "24px",
+   "paddingLeft": "20px",
+   "display": "flex",
+   "flexDirection": "column",
+   "flexWrap": "nowrap",
+   "alignItems": "flow-start",
+   "justifyContent": "space-between",
+   "gap": "10px",
+   "rowGap": "10px",
+   "columnGap": "10px",
+   "backgroundColor": "rgb(23, 61, 48)",
+   "color": "rgb(239, 234, 217)",
+   "fontSize": "16px",
+   "lineHeight": "25.6px",
+   "fontWeight": "400",
+   "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div.mark",
+    "st": {
+     "fontSize": "37px",
+     "lineHeight": "38.48px",
+     "fontWeight": "700",
+     "fontFamily": "\"El Messiri\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.mark span",
+    "st": {
+     "fontSize": "37px",
+     "lineHeight": "38.48px",
+     "fontWeight": "700",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "جرينروت"
+   },
+   {
+    "s": ".foot div.mid",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.mid span",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "مزروع بعناية / واد"
+   },
+   {
+    "s": ".foot div.right",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right span",
+    "st": {
+     "fontSize": "12px",
+     "lineHeight": "18.48px",
+     "fontWeight": "600",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 252, 245)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "© مزرعة جرينروت"
+   }
+  ],
+  "w": 375,
+  "h": 164
+ },
+ "lumina-care@1440": {
+  "footer": {
+   "height": "140px",
+   "minHeight": "140px",
+   "width": "1440px",
+   "paddingRight": "64px",
+   "paddingLeft": "64px",
+   "display": "flex",
+   "flexDirection": "row",
+   "flexWrap": "nowrap",
+   "alignItems": "center",
+   "justifyContent": "space-between",
+   "gap": "32px",
+   "rowGap": "32px",
+   "columnGap": "32px",
+   "backgroundColor": "rgb(19, 60, 64)",
+   "color": "rgb(255, 255, 255)",
+   "fontSize": "16px",
+   "lineHeight": "25.6px",
+   "fontWeight": "400",
+   "fontFamily": "Almarai, system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div div.mark",
+    "st": {
+     "fontSize": "31px",
+     "lineHeight": "35.7px",
+     "fontWeight": "700",
+     "fontFamily": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div p.tag",
+    "st": {
+     "fontSize": "15px",
+     "lineHeight": "17.3px",
+     "fontWeight": "400",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(175, 199, 200)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row",
+     "margin": "12px 0px 0px",
+     "marginTop": "12px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right",
+    "st": {
+     "fontSize": "15px",
+     "lineHeight": "17.3px",
+     "fontWeight": "500",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(214, 228, 228)",
+     "textAlign": "end",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right p.line2",
+    "st": {
+     "fontSize": "15px",
+     "lineHeight": "17.3px",
+     "fontWeight": "500",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(175, 199, 200)",
+     "textAlign": "end",
+     "display": "block",
+     "flexDirection": "row",
+     "margin": "12px 0px 0px",
+     "marginTop": "12px"
+    },
+    "text": ""
+   }
+  ],
+  "w": 1440,
+  "h": 140
+ },
+ "lumina-care@390": {
+  "footer": {
+   "height": "201.594px",
+   "width": "375px",
+   "paddingTop": "26px",
+   "paddingRight": "20px",
+   "paddingBottom": "26px",
+   "paddingLeft": "20px",
+   "display": "flex",
+   "flexDirection": "column",
+   "flexWrap": "nowrap",
+   "alignItems": "flow-start",
+   "justifyContent": "space-between",
+   "gap": "16px",
+   "rowGap": "16px",
+   "columnGap": "16px",
+   "backgroundColor": "rgb(19, 60, 64)",
+   "color": "rgb(255, 255, 255)",
+   "fontSize": "16px",
+   "lineHeight": "25.6px",
+   "fontWeight": "400",
+   "fontFamily": "Almarai, system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div div.mark",
+    "st": {
+     "fontSize": "31px",
+     "lineHeight": "35.7px",
+     "fontWeight": "700",
+     "fontFamily": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+     "color": "rgb(255, 255, 255)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div p.tag",
+    "st": {
+     "fontSize": "15px",
+     "lineHeight": "17.3px",
+     "fontWeight": "400",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(175, 199, 200)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row",
+     "margin": "12px 0px 0px",
+     "marginTop": "12px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right",
+    "st": {
+     "fontSize": "15px",
+     "lineHeight": "17.3px",
+     "fontWeight": "500",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(214, 228, 228)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right p.line2",
+    "st": {
+     "fontSize": "15px",
+     "lineHeight": "17.3px",
+     "fontWeight": "500",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(175, 199, 200)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row",
+     "margin": "12px 0px 0px",
+     "marginTop": "12px"
+    },
+    "text": ""
+   }
+  ],
+  "w": 375,
+  "h": 202
+ },
+ "maison-form@1440": {
+  "footer": {
+   "height": "139px",
+   "width": "1440px",
+   "paddingRight": "55px",
+   "paddingLeft": "55px",
+   "display": "flex",
+   "flexDirection": "row",
+   "flexWrap": "nowrap",
+   "alignItems": "center",
+   "justifyContent": "space-between",
+   "gap": "32px",
+   "rowGap": "32px",
+   "columnGap": "32px",
+   "backgroundColor": "rgb(36, 33, 31)",
+   "color": "rgb(240, 237, 231)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "Tajawal, system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div.left",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(240, 237, 231)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "column",
+     "gap": "6px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.left a.mark",
+    "st": {
+     "fontSize": "31px",
+     "lineHeight": "32px",
+     "fontWeight": "700",
+     "fontFamily": "\"Noto Kufi Arabic\", system-ui, sans-serif",
+     "color": "rgb(240, 237, 231)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.left p.tag",
+    "st": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "400",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(205, 197, 186)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.links",
+    "st": {
+     "fontSize": "14px",
+     "lineHeight": "14px",
+     "fontWeight": "600",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(240, 237, 231)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "row",
+     "gap": "130px"
+    },
+    "text": ""
+   }
+  ],
+  "w": 1440,
+  "h": 139
+ },
+ "maison-form@390": {
+  "footer": {
+   "height": "157px",
+   "width": "375px",
+   "paddingTop": "24px",
+   "paddingRight": "20px",
+   "paddingBottom": "24px",
+   "paddingLeft": "20px",
+   "display": "flex",
+   "flexDirection": "column",
+   "flexWrap": "nowrap",
+   "alignItems": "flow-start",
+   "justifyContent": "space-between",
+   "gap": "12px",
+   "rowGap": "12px",
+   "columnGap": "12px",
+   "backgroundColor": "rgb(36, 33, 31)",
+   "color": "rgb(240, 237, 231)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "Tajawal, system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div.left",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(240, 237, 231)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "column",
+     "gap": "6px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.left a.mark",
+    "st": {
+     "fontSize": "31px",
+     "lineHeight": "32px",
+     "fontWeight": "700",
+     "fontFamily": "\"Noto Kufi Arabic\", system-ui, sans-serif",
+     "color": "rgb(240, 237, 231)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.left p.tag",
+    "st": {
+     "fontSize": "14px",
+     "lineHeight": "21px",
+     "fontWeight": "400",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(205, 197, 186)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.links",
+    "st": {
+     "fontSize": "14px",
+     "lineHeight": "14px",
+     "fontWeight": "600",
+     "fontFamily": "Tajawal, system-ui, sans-serif",
+     "color": "rgb(240, 237, 231)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "row",
+     "gap": "24px"
+    },
+    "text": ""
+   }
+  ],
+  "w": 375,
+  "h": 157
+ },
+ "pulse-lab@1440": {
+  "footer": {
+   "height": "25px",
+   "width": "1425px",
+   "paddingRight": "79px",
+   "paddingLeft": "80px",
+   "display": "flex",
+   "flexDirection": "row",
+   "flexWrap": "nowrap",
+   "alignItems": "center",
+   "justifyContent": "space-between",
+   "gap": "32px",
+   "rowGap": "32px",
+   "columnGap": "32px",
+   "backgroundColor": "rgb(16, 18, 17)",
+   "color": "rgb(243, 247, 241)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "Almarai, system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot p.mark",
+    "st": {
+     "fontSize": "27px",
+     "lineHeight": "25px",
+     "fontWeight": "800",
+     "fontFamily": "Rubik, system-ui, sans-serif",
+     "color": "rgb(243, 247, 241)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.mark span",
+    "st": {
+     "fontSize": "27px",
+     "lineHeight": "25px",
+     "fontWeight": "800",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(243, 247, 241)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "بولس لاب"
+   },
+   {
+    "s": ".foot p.addr",
+    "st": {
+     "fontSize": "14px",
+     "fontWeight": "400",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(107, 112, 108)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.addr span",
+    "st": {
+     "fontSize": "14px",
+     "fontWeight": "400",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(107, 112, 108)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "64 وايث أفينيو، بر"
+   },
+   {
+    "s": ".foot p.legal",
+    "st": {
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(107, 112, 108)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.legal span",
+    "st": {
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(107, 112, 108)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "© بولس لاب / 2026"
+   }
+  ],
+  "w": 1425,
+  "h": 25
+ },
+ "pulse-lab@390": {
+  "footer": {
+   "height": "134px",
+   "width": "375px",
+   "paddingTop": "24px",
+   "paddingRight": "20px",
+   "paddingBottom": "24px",
+   "paddingLeft": "20px",
+   "display": "flex",
+   "flexDirection": "column",
+   "flexWrap": "nowrap",
+   "alignItems": "flow-start",
+   "justifyContent": "space-between",
+   "gap": "8px",
+   "rowGap": "8px",
+   "columnGap": "8px",
+   "backgroundColor": "rgb(16, 18, 17)",
+   "color": "rgb(243, 247, 241)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "Almarai, system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot p.mark",
+    "st": {
+     "fontSize": "27px",
+     "lineHeight": "25px",
+     "fontWeight": "800",
+     "fontFamily": "Rubik, system-ui, sans-serif",
+     "color": "rgb(243, 247, 241)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.mark span",
+    "st": {
+     "fontSize": "27px",
+     "lineHeight": "25px",
+     "fontWeight": "800",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(243, 247, 241)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "بولس لاب"
+   },
+   {
+    "s": ".foot p.addr",
+    "st": {
+     "fontSize": "14px",
+     "fontWeight": "400",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(107, 112, 108)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.addr span",
+    "st": {
+     "fontSize": "14px",
+     "fontWeight": "400",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(107, 112, 108)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "64 وايث أفينيو، بر"
+   },
+   {
+    "s": ".foot p.legal",
+    "st": {
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(107, 112, 108)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot p.legal span",
+    "st": {
+     "fontSize": "13px",
+     "fontWeight": "500",
+     "fontFamily": "Almarai, system-ui, sans-serif",
+     "color": "rgb(107, 112, 108)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "© بولس لاب / 2026"
+   }
+  ],
+  "w": 375,
+  "h": 134
+ },
+ "roastline@1440": {
+  "footer": {
+   "height": "79px",
+   "width": "1440px",
+   "paddingRight": "64px",
+   "paddingLeft": "64px",
+   "display": "flex",
+   "flexDirection": "row",
+   "flexWrap": "nowrap",
+   "alignItems": "center",
+   "justifyContent": "space-between",
+   "gap": "32px",
+   "rowGap": "32px",
+   "columnGap": "32px",
+   "backgroundColor": "rgb(50, 30, 22)",
+   "color": "rgb(255, 245, 229)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div div.left",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 245, 229)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "row",
+     "gap": "14px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div p.tagline",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "15.6px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(216, 164, 112)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row",
+     "margin": "8px 0px 0px 40px",
+     "marginTop": "8px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right",
+    "st": {
+     "fontSize": "15px",
+     "lineHeight": "18px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(216, 164, 112)",
+     "textAlign": "end",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   }
+  ],
+  "w": 1440,
+  "h": 79
+ },
+ "roastline@390": {
+  "footer": {
+   "height": "193px",
+   "width": "375px",
+   "paddingTop": "24px",
+   "paddingRight": "20px",
+   "paddingBottom": "24px",
+   "paddingLeft": "20px",
+   "display": "flex",
+   "flexDirection": "column",
+   "flexWrap": "nowrap",
+   "alignItems": "flow-start",
+   "justifyContent": "space-between",
+   "gap": "12px",
+   "rowGap": "12px",
+   "columnGap": "12px",
+   "backgroundColor": "rgb(50, 30, 22)",
+   "color": "rgb(255, 245, 229)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div div.left",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 245, 229)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "row",
+     "gap": "14px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div p.tagline",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "15.6px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(216, 164, 112)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row",
+     "margin": "8px 0px 0px 40px",
+     "marginTop": "8px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.right",
+    "st": {
+     "fontSize": "15px",
+     "lineHeight": "18px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(216, 164, 112)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   }
+  ],
+  "w": 375,
+  "h": 193
+ },
+ "sizzle@1440": {
+  "footer": {
+   "height": "105px",
+   "width": "1440px",
+   "paddingRight": "64px",
+   "paddingLeft": "64px",
+   "display": "flex",
+   "flexDirection": "row",
+   "flexWrap": "nowrap",
+   "alignItems": "center",
+   "justifyContent": "space-between",
+   "gap": "24px",
+   "rowGap": "24px",
+   "columnGap": "24px",
+   "backgroundColor": "rgb(35, 26, 23)",
+   "color": "rgb(255, 241, 213)",
+   "fontSize": "13px",
+   "lineHeight": "18.85px",
+   "fontWeight": "400",
+   "fontFamily": "\"Space Mono\", \"IBM Plex Mono\", ui-monospace, \"Courier New\", monospace",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div.brand",
+    "st": {
+     "fontSize": "23px",
+     "lineHeight": "20.24px",
+     "fontWeight": "800",
+     "fontFamily": "Changa, system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.brand span",
+    "st": {
+     "fontSize": "23px",
+     "lineHeight": "20.24px",
+     "fontWeight": "800",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "سيزل"
+   },
+   {
+    "s": ".foot div.brand sup",
+    "st": {
+     "fontSize": "19.1667px",
+     "lineHeight": "16.8667px",
+     "fontWeight": "800",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "®"
+   },
+   {
+    "s": ".foot div.brand span",
+    "st": {
+     "fontSize": "23px",
+     "lineHeight": "20.24px",
+     "fontWeight": "800",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "/ بروكلين"
+   },
+   {
+    "s": ".foot div.meta.b",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "18.85px",
+     "fontWeight": "700",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.meta.b span",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "18.85px",
+     "fontWeight": "700",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "مفتوح يوميًا / ⁦11"
+   },
+   {
+    "s": ".foot div.meta",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "18.85px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.meta span",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "18.85px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "© سيزل 2025"
+   }
+  ],
+  "w": 1440,
+  "h": 105
+ },
+ "sizzle@390": {
+  "footer": {
+   "height": "138.578px",
+   "width": "375px",
+   "paddingTop": "22px",
+   "paddingRight": "20px",
+   "paddingBottom": "22px",
+   "paddingLeft": "20px",
+   "display": "flex",
+   "flexDirection": "column",
+   "flexWrap": "nowrap",
+   "alignItems": "flow-start",
+   "justifyContent": "space-between",
+   "gap": "8px",
+   "rowGap": "8px",
+   "columnGap": "8px",
+   "backgroundColor": "rgb(35, 26, 23)",
+   "color": "rgb(255, 241, 213)",
+   "fontSize": "13px",
+   "lineHeight": "18.85px",
+   "fontWeight": "400",
+   "fontFamily": "\"Space Mono\", \"IBM Plex Mono\", ui-monospace, \"Courier New\", monospace",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div.brand",
+    "st": {
+     "fontSize": "23px",
+     "lineHeight": "20.24px",
+     "fontWeight": "800",
+     "fontFamily": "Changa, system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.brand span",
+    "st": {
+     "fontSize": "23px",
+     "lineHeight": "20.24px",
+     "fontWeight": "800",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "سيزل"
+   },
+   {
+    "s": ".foot div.brand sup",
+    "st": {
+     "fontSize": "19.1667px",
+     "lineHeight": "16.8667px",
+     "fontWeight": "800",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "®"
+   },
+   {
+    "s": ".foot div.brand span",
+    "st": {
+     "fontSize": "23px",
+     "lineHeight": "20.24px",
+     "fontWeight": "800",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "/ بروكلين"
+   },
+   {
+    "s": ".foot div.meta.b",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "18.85px",
+     "fontWeight": "700",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.meta.b span",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "18.85px",
+     "fontWeight": "700",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "مفتوح يوميًا / ⁦11"
+   },
+   {
+    "s": ".foot div.meta",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "18.85px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.meta span",
+    "st": {
+     "fontSize": "13px",
+     "lineHeight": "18.85px",
+     "fontWeight": "400",
+     "fontFamily": "\"Readex Pro\", system-ui, sans-serif",
+     "color": "rgb(255, 241, 213)",
+     "textAlign": "start",
+     "display": "inline",
+     "flexDirection": "row"
+    },
+    "text": "© سيزل 2025"
+   }
+  ],
+  "w": 375,
+  "h": 139
+ },
+ "vectorflow@1440": {
+  "footer": {
+   "height": "118px",
+   "width": "1440px",
+   "paddingRight": "61px",
+   "paddingLeft": "53px",
+   "display": "flex",
+   "flexDirection": "row",
+   "flexWrap": "nowrap",
+   "alignItems": "center",
+   "justifyContent": "space-between",
+   "gap": "32px",
+   "rowGap": "32px",
+   "columnGap": "32px",
+   "backgroundColor": "rgb(13, 16, 32)",
+   "color": "rgb(241, 241, 252)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div.left",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "fontFamily": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+     "color": "rgb(241, 241, 252)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "column",
+     "gap": "10px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.left a.brand",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "700",
+     "fontFamily": "Alexandria, system-ui, sans-serif",
+     "color": "rgb(241, 241, 252)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "row",
+     "gap": "10px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.left p.tag",
+    "st": {
+     "fontSize": "10px",
+     "lineHeight": "10px",
+     "fontWeight": "500",
+     "fontFamily": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+     "color": "rgb(241, 241, 252)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.links",
+    "st": {
+     "fontSize": "14px",
+     "lineHeight": "14px",
+     "fontWeight": "500",
+     "fontFamily": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+     "color": "rgb(241, 241, 252)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "row",
+     "gap": "86px"
+    },
+    "text": ""
+   }
+  ],
+  "w": 1440,
+  "h": 118
+ },
+ "vectorflow@390": {
+  "footer": {
+   "height": "140px",
+   "width": "390px",
+   "paddingTop": "24px",
+   "paddingRight": "20px",
+   "paddingBottom": "24px",
+   "paddingLeft": "20px",
+   "display": "flex",
+   "flexDirection": "column",
+   "flexWrap": "nowrap",
+   "alignItems": "flow-start",
+   "justifyContent": "space-between",
+   "gap": "14px",
+   "rowGap": "14px",
+   "columnGap": "14px",
+   "backgroundColor": "rgb(13, 16, 32)",
+   "color": "rgb(241, 241, 252)",
+   "fontSize": "16px",
+   "fontWeight": "400",
+   "fontFamily": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+   "textAlign": "start",
+   "boxSizing": "border-box"
+  },
+  "kids": [
+   {
+    "s": ".foot div.left",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "400",
+     "fontFamily": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+     "color": "rgb(241, 241, 252)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "column",
+     "gap": "10px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.left a.brand",
+    "st": {
+     "fontSize": "16px",
+     "fontWeight": "700",
+     "fontFamily": "Alexandria, system-ui, sans-serif",
+     "color": "rgb(241, 241, 252)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "row",
+     "gap": "10px"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.left p.tag",
+    "st": {
+     "fontSize": "10px",
+     "lineHeight": "10px",
+     "fontWeight": "500",
+     "fontFamily": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+     "color": "rgb(241, 241, 252)",
+     "textAlign": "start",
+     "display": "block",
+     "flexDirection": "row"
+    },
+    "text": ""
+   },
+   {
+    "s": ".foot div.links",
+    "st": {
+     "fontSize": "14px",
+     "lineHeight": "14px",
+     "fontWeight": "500",
+     "fontFamily": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+     "color": "rgb(241, 241, 252)",
+     "textAlign": "start",
+     "display": "flex",
+     "flexDirection": "row",
+     "gap": "28px"
+    },
+    "text": ""
+   }
+  ],
+  "w": 390,
+  "h": 140
+ }
+}
