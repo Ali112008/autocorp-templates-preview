@@ -244,9 +244,8 @@
   .frame{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
   .frame .cap{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);
     font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
-  .frame .vp{position:relative;height:500px;overflow:hidden;background:#fff;direction:ltr}
-  .frame iframe{position:absolute;top:0;left:0;width:1440px;height:1208px;border:0;
-    transform:scale(.4132);transform-origin:top left}
+  .frame .vp{background:#FAF6EB}
+  .frame img{display:block;width:100%;height:auto}
   .states{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
   .st{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px}
   .st .m{font-family:var(--ui);font-weight:600;font-size:13px;color:var(--ink);margin:0}
@@ -260,16 +259,15 @@
   .st .err{color:#9B2C2C}
   .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
   .phone{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:12px}
-  .phone .vp{position:relative;height:420px;overflow:hidden;border-radius:14px;background:#fff;direction:ltr}
-  .phone iframe{position:absolute;top:0;left:0;width:390px;height:579px;border:0;transform:scale(.7256);transform-origin:top left}
+  .phone .vp{border-radius:14px;background:#FAF6EB;overflow:hidden}
+  .phone img{display:block;width:100%;height:auto}
   .phone .cap{font-family:var(--ui);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);padding:10px 4px 2px}
   .spec{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px 24px}
   .spec ul{margin:0;padding-inline-start:18px;font-family:var(--ui);font-size:13px;line-height:1.9;color:var(--muted-2)}
   .spec li b{color:var(--ink);font-weight:600}
   @media (max-width:900px){
     .frames,.states,.phones{grid-template-columns:1fr}
-    .frame .vp{height:400px}
-    .frame iframe{transform:scale(.62);height:645px}
+    .frame .vp{max-height:none}
   }
 </style>
 <style id="pgvars">:root{
@@ -436,14 +434,5 @@
   set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
 })();
 </script>
-<div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
-  <a href="index.html"><span data-ar="البورد" data-en="Board">البورد</span></a>
-  <a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a>
-  <a href="product.html"><span data-ar="المنتج" data-en="Product">المنتج</span></a>
-  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
-  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
-
-</div>
-<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
 </body>
 </html>

@@ -244,9 +244,8 @@
   .frame{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
   .frame .cap{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);
     font-family:var(--ui);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2)}
-  .frame .vp{position:relative;height:500px;overflow:hidden;background:#fff;direction:ltr}
-  .frame iframe{position:absolute;top:0;left:0;width:1440px;height:1208px;border:0;
-    transform:scale(.4132);transform-origin:top left}
+  .frame .vp{background:#FAF6EB}
+  .frame img{display:block;width:100%;height:auto}
   .states{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
   .st{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:16px 18px}
   .st .m{font-family:var(--ui);font-weight:600;font-size:13px;color:var(--ink);margin:0}
@@ -260,16 +259,15 @@
   .st .err{color:#9B2C2C}
   .phones{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
   .phone{border:1px solid var(--line);border-radius:22px;background:var(--card);padding:12px}
-  .phone .vp{position:relative;height:420px;overflow:hidden;border-radius:14px;background:#fff;direction:ltr}
-  .phone iframe{position:absolute;top:0;left:0;width:390px;height:579px;border:0;transform:scale(.7256);transform-origin:top left}
+  .phone .vp{border-radius:14px;background:#FAF6EB;overflow:hidden}
+  .phone img{display:block;width:100%;height:auto}
   .phone .cap{font-family:var(--ui);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);padding:10px 4px 2px}
   .spec{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px 24px}
   .spec ul{margin:0;padding-inline-start:18px;font-family:var(--ui);font-size:13px;line-height:1.9;color:var(--muted-2)}
   .spec li b{color:var(--ink);font-weight:600}
   @media (max-width:900px){
     .frames,.states,.phones{grid-template-columns:1fr}
-    .frame .vp{height:400px}
-    .frame iframe{transform:scale(.62);height:645px}
+    .frame .vp{max-height:none}
   }
 </style>
 <style id="pgvars">:root{
@@ -397,11 +395,11 @@
     <div class="frames">
       <figure class="frame">
         <div class="cap"><span>PRODUCT DETAILS &amp; CART · EN</span><span>تفاصيل المنتج والسلة · AR</span></div>
-        <div class="vp"><iframe src="product.html#en" scrolling="no" loading="eager" title="PRODUCT DETAILS &amp; CART · EN"></iframe></div>
+        <div class="vp"><img src="board/product-en.jpg" alt="PRODUCT DETAILS &amp; CART · EN"></div>
       </figure>
       <figure class="frame">
         <div class="cap"><span>PRODUCT DETAILS &amp; CART · AR</span><span>تفاصيل المنتج والسلة · AR</span></div>
-        <div class="vp"><iframe src="product.html#ar" scrolling="no" loading="eager" title="PRODUCT DETAILS &amp; CART · AR"></iframe></div>
+        <div class="vp"><img src="board/product-ar.jpg" alt="PRODUCT DETAILS &amp; CART · AR"></div>
       </figure>
     </div>
   </section>
@@ -411,11 +409,11 @@
     <div class="frames">
       <figure class="frame">
         <div class="cap"><span>ABOUT &amp; DELIVERY ZONES · EN</span><span>من نحن ومناطق التوصيل · AR</span></div>
-        <div class="vp"><iframe src="about.html#en" scrolling="no" loading="eager" title="ABOUT &amp; DELIVERY ZONES · EN"></iframe></div>
+        <div class="vp"><img src="board/about-en.jpg" alt="ABOUT &amp; DELIVERY ZONES · EN"></div>
       </figure>
       <figure class="frame">
         <div class="cap"><span>ABOUT &amp; DELIVERY ZONES · AR</span><span>من نحن ومناطق التوصيل · AR</span></div>
-        <div class="vp"><iframe src="about.html#ar" scrolling="no" loading="eager" title="ABOUT &amp; DELIVERY ZONES · AR"></iframe></div>
+        <div class="vp"><img src="board/about-ar.jpg" alt="ABOUT &amp; DELIVERY ZONES · AR"></div>
       </figure>
     </div>
   </section>
@@ -425,11 +423,11 @@
     <div class="frames">
       <figure class="frame">
         <div class="cap"><span>PAYMENT &amp; CHECKOUT · EN</span><span>الدفع وإتمام الطلب · AR</span></div>
-        <div class="vp"><iframe src="payment.html#en" scrolling="no" loading="eager" title="PAYMENT &amp; CHECKOUT · EN"></iframe></div>
+        <div class="vp"><img src="board/payment-en.jpg" alt="PAYMENT &amp; CHECKOUT · EN"></div>
       </figure>
       <figure class="frame">
         <div class="cap"><span>PAYMENT &amp; CHECKOUT · AR</span><span>الدفع وإتمام الطلب · AR</span></div>
-        <div class="vp"><iframe src="payment.html#ar" scrolling="no" loading="eager" title="PAYMENT &amp; CHECKOUT · AR"></iframe></div>
+        <div class="vp"><img src="board/payment-ar.jpg" alt="PAYMENT &amp; CHECKOUT · AR"></div>
       </figure>
     </div>
   </section>
@@ -439,11 +437,11 @@
     <div class="frames">
       <figure class="frame">
         <div class="cap"><span>ORDER SUCCESS &amp; RECEIPT · EN</span><span>نجاح الطلب والإيصال · AR</span></div>
-        <div class="vp"><iframe src="receipt.html#en" scrolling="no" loading="eager" title="ORDER SUCCESS &amp; RECEIPT · EN"></iframe></div>
+        <div class="vp"><img src="board/receipt-en.jpg" alt="ORDER SUCCESS &amp; RECEIPT · EN"></div>
       </figure>
       <figure class="frame">
         <div class="cap"><span>ORDER SUCCESS &amp; RECEIPT · AR</span><span>نجاح الطلب والإيصال · AR</span></div>
-        <div class="vp"><iframe src="receipt.html#ar" scrolling="no" loading="eager" title="ORDER SUCCESS &amp; RECEIPT · AR"></iframe></div>
+        <div class="vp"><img src="board/receipt-ar.jpg" alt="ORDER SUCCESS &amp; RECEIPT · AR"></div>
       </figure>
     </div>
   </section>
@@ -547,10 +545,10 @@
     <div class="grp-h"><span class="num">06</span><h2><span data-ar="معاينات التطبيق وتأكيدات السلة" data-en="App previews & cart confirmations">معاينات التطبيق وتأكيدات السلة</span></h2>
       <span class="note"><span data-ar="أربع شاشات موبايل" data-en="Four mobile screens">أربع شاشات موبايل</span></span></div>
     <div class="phones">
-      <figure class="phone"><div class="vp"><iframe src="product.html#ar" scrolling="no" title="App preview 1"></iframe></div><div class="cap">App preview 1 · AR</div></figure>
-      <figure class="phone"><div class="vp"><iframe src="cart.html#ar" scrolling="no" title="App preview 2"></iframe></div><div class="cap">App preview 2 · AR</div></figure>
-      <figure class="phone"><div class="vp"><iframe src="cart.html#en" scrolling="no" title="Cart confirmation 1"></iframe></div><div class="cap">Cart confirmation 1 · EN</div></figure>
-      <figure class="phone"><div class="vp"><iframe src="payment.html#ar" scrolling="no" title="Cart confirmation 2"></iframe></div><div class="cap">Cart confirmation 2 · AR</div></figure>
+      <figure class="phone"><div class="vp"><img src="board/m-product-ar.jpg" alt="App preview 1"></div><div class="cap">App preview 1 · AR</div></figure>
+      <figure class="phone"><div class="vp"><img src="board/m-cart-ar.jpg" alt="App preview 2"></div><div class="cap">App preview 2 · AR</div></figure>
+      <figure class="phone"><div class="vp"><img src="board/m-cart-en.jpg" alt="Cart confirmation 1"></div><div class="cap">Cart confirmation 1 · EN</div></figure>
+      <figure class="phone"><div class="vp"><img src="board/m-payment-ar.jpg" alt="Cart confirmation 2"></div><div class="cap">Cart confirmation 2 · AR</div></figure>
     </div>
   </section>
   <section class="grp">
