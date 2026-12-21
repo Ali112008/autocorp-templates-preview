@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-title-ar="جرينروت — الدفع" data-title-en="GREENROOT — Payment">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GREENROOT — Payment</title>
+<meta name="description" content="Vegetables picked with the season, gathered into a box, and delivered close to home.">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  :root{
+    --green:#173D30; --cream:#FAF6EB; --sage:#DFE9D7; --sage2:#E6EDDC;
+    --ink:#292821; --muted:#506B5F;
+    --serif:var(--font-display-serif,'Fraunces',Georgia,'Times New Roman',serif);
+    --serif-italic:var(--font-display-italic,'Fraunces',Georgia,'Times New Roman',serif);
+    --sans:var(--font-body,'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif);
+    --ui:var(--font-ui,'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--green);
+    font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block}
+  .page{max-width:1440px;margin:0 auto;overflow:hidden}
+  .serif{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.04;margin:0}
+  .eyebrow{font-family:var(--ui);font-weight:600;font-size:12px;line-height:1.54;letter-spacing:.12em;text-transform:uppercase;color:#465C42}
+  .pill{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;
+    border:1px solid var(--green);font-family:var(--ui);font-weight:600;font-size:14px;line-height:1.54;
+    letter-spacing:0;color:var(--green);white-space:nowrap}
+  .pill.solid{background:var(--green);color:#FFFCF5;border-color:var(--green)}
+
+  .announce{background:var(--green);color:#EFEAD9;height:30px;display:flex;align-items:center;
+    justify-content:center;font-family:var(--ui);font-weight:600;font-size:10px;line-height:1.54;letter-spacing:.14em;text-transform:uppercase;color:#FFFCF5}
+
+  .nav{background:var(--cream);border-bottom:1px solid #E4DFD0}
+  .nav-in{height:83px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .logo{font-family:var(--serif);font-weight:400;font-size:39px;line-height:1.04;color:var(--green);letter-spacing:-.03em}
+  .links{display:flex;gap:34px;font-family:var(--ui);font-size:15px;line-height:1.54}
+  .links a{font-weight:400;color:#567260}
+  .links a[aria-current]{font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:6px}
+  .nav-actions{display:flex;gap:12px}
+
+  .hero{padding:0 75px 152px 64px;display:grid;grid-template-columns:1fr 572px;gap:56px;align-items:center}
+  .hero-copy{display:flex;flex-direction:column;gap:22px;padding-top:6px}
+  .hero-copy h1{font-size:96px;line-height:1.04;color:var(--green);max-width:600px}
+  .hero-copy h1 em{font-family:var(--serif-italic);font-style:italic;font-size:102px;line-height:1.04;letter-spacing:-.03em;display:block}
+  .hero-copy p.body{margin:0;font-family:var(--ui);font-weight:400;font-size:21px;line-height:1.54;letter-spacing:0;color:#567260;max-width:470px}
+  .cta-row{display:flex;align-items:center;gap:24px;margin-top:8px}
+  .cta-row .link{font-family:var(--ui);font-size:15px;border-bottom:1px solid var(--green);padding-bottom:2px}
+  /* hero photo: frame X 793, Y 38, 570 x 540, drawn behind the header */
+  .hero-art{display:flex;flex-direction:column;gap:8px;width:570px;margin-top:-76px}
+  .arch{position:relative;overflow:hidden;border-radius:50% 50% 0 0/50% 50% 0 0;background:var(--sage)}
+  .arch img{width:100%;height:100%;object-fit:cover}
+  .hero-art .arch{height:580px}
+  .fig{font-family:var(--ui);font-weight:600;font-size:12px;line-height:1.54;letter-spacing:.12em;text-transform:uppercase;color:#465C42}
+
+  .ticker{background:var(--sage);min-height:63px;padding:12px 64px;display:flex;align-items:center;
+    justify-content:center;gap:56px;flex-wrap:wrap;font-family:var(--ui);font-weight:600;font-size:14px;line-height:1.54;letter-spacing:0;color:var(--green)}
+
+  .stand{padding:30px 64px 27px}
+  .stand-head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:24px}
+  .stand-head h2{font-size:48px;line-height:1.05;color:var(--green)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .card{display:flex;flex-direction:column}
+  .card .arch{height:240px}
+  .card .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:nowrap}
+  .card .name{flex:1 1 auto;min-width:0;font-family:var(--serif);font-size:30px;line-height:1.04;letter-spacing:-.03em;color:var(--green)}
+  .card .price{font-family:var(--ui);font-weight:600;font-size:15px;line-height:1.54;letter-spacing:0;color:var(--green);white-space:nowrap}
+  .card .note{margin:8px 0 0;font-family:var(--ui);font-weight:400;font-size:14px;line-height:1.54;letter-spacing:0;color:#567260}
+
+  .strip{background:var(--sage2);padding:36px 64px;margin-top:3px;display:flex;align-items:center;
+    justify-content:space-between;gap:40px}
+  .strip h2{font-size:38px;line-height:1.04;letter-spacing:-.03em;color:var(--green)}
+  .strip p{margin:0;font-family:var(--ui);font-size:14px;color:#3D4A42;max-width:560px;text-align:end}
+
+  .foot{background:var(--green);color:#EFEAD9;min-height:109px;padding:0 64px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .foot .mark{font-family:var(--serif);font-weight:400;font-size:37px;line-height:1.04;letter-spacing:-.03em;color:#FFFCF5}
+  .foot .mid,.foot .right{font-family:var(--ui);font-weight:600;font-size:12px;line-height:1.54;letter-spacing:0;color:#FFFCF5}
+
+  @media (max-width:1100px){
+    .announce{font-size:9px;letter-spacing:.1em;padding:0 12px;text-align:center}
+    .nav-in{padding:0 20px;gap:12px}.links{display:none}
+    .logo{font-size:26px}.pill{height:40px;padding:0 14px;font-size:12px}
+    .nav-actions .pill:first-child{display:none}
+    .hero{grid-template-columns:1fr;gap:28px;padding:28px 20px}
+    .hero-art{width:auto;margin-top:0}
+    .hero-art img{height:300px}
+    .hero-copy h1{font-size:48px}
+    .hero-art .arch{height:320px}
+    .hero-copy p.body{font-size:17px}
+    .ticker{padding:14px 20px;gap:14px;flex-direction:column;align-items:flex-start;font-size:12px}
+    .stand{padding:34px 20px}
+    .stand-head{flex-direction:column;align-items:flex-start;gap:14px}
+    .stand-head h2{font-size:34px}
+    .cards{grid-template-columns:1fr;gap:26px}
+    .card .arch{height:240px}
+    .strip{padding:24px 20px;flex-direction:column;align-items:flex-start;gap:12px}
+    .strip h2{font-size:28px}
+    .strip p{text-align:start}
+    .foot{padding:24px 20px;flex-direction:column;align-items:flex-start;gap:10px}
+  }
+
+  .hero-art img{height:540px}
+  header.nav{position:relative;z-index:6;background:#FAF6EB}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Readex+Pro:wght@400;600&display=swap">
+<style id="ar-en">
+  /* typography: this template's own pair — El Messiri for headings, Readex Pro for body and secondary
+     copy. Arabic is the base language; the AR/EN control swaps the copy and the page direction. */
+  :root{--ar-head:'El Messiri',system-ui,sans-serif;--ar-body:'Readex Pro',system-ui,sans-serif}
+  body,p,span,a,div,li,blockquote,button,small,b,i,strong,em,sup,td,th,label,input{font-family:var(--ar-body)!important}
+  h1,h2,h3,h4,h5,h6,h1 span,h2 span,h3 span,h4 span,h1 em,h2 em,h3 em,h1 b,h2 b,h3 b,
+  .display,.serif,.wordmark,.mark,.logo,.brand,.name,.markname,.brand-name{font-family:var(--ar-head)!important;font-weight:700!important}
+  html[dir="rtl"] body,html[dir="rtl"] p,html[dir="rtl"] span,html[dir="rtl"] a,html[dir="rtl"] div,
+  html[dir="rtl"] li,html[dir="rtl"] blockquote,html[dir="rtl"] button,html[dir="rtl"] h1,html[dir="rtl"] h2,
+  html[dir="rtl"] h3,html[dir="rtl"] h4{letter-spacing:0!important;text-transform:none!important}
+  html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3{line-height:1.35!important;white-space:normal!important;max-width:100%!important}
+  @media (min-width:701px){
+    html[dir="rtl"] h1,html[dir="rtl"] h1 em,html[dir="rtl"] h1 span{font-size:56px!important;line-height:1.32!important}
+    html[dir="rtl"] h2,html[dir="rtl"] h2 span{font-size:32px!important;line-height:1.34!important}
+  }
+  html[dir="rtl"] .card .label{height:auto!important;min-height:54px;padding-block:7px}
+  html[dir="rtl"] .card .name,html[dir="rtl"] .card h3,html[dir="rtl"] .card .title{line-height:1.4!important;
+    white-space:normal!important;overflow:visible!important;text-overflow:clip!important;padding-block:2px}
+  html[dir="rtl"] .arw,html[dir="rtl"] svg.arw,html[dir="rtl"] .arrow{transform:scaleX(-1)}
+  .lang{display:inline-flex;align-items:center;gap:2px;height:34px;padding:2px;border-radius:999px;
+    border:1px solid currentColor;font:600 12px/1 'Readex Pro',system-ui,sans-serif;flex:0 0 auto}
+  .lang button{appearance:none;background:none;border:0;font:inherit;color:inherit;padding:0 9px;height:26px;
+    border-radius:999px;cursor:pointer;opacity:.5}
+  .lang button[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 1px currentColor}
+  @media (max-width:700px){ .lang{height:28px;font-size:11px} .lang button{height:22px;padding:0 6px} }
+</style>
+<style id="pgvars">:root{
+  --pg-ink:#173D30; --pg-bg:#FAF6EB; --pg-card:#FFFDF7; --pg-soft:#DFE9D7; --pg-line:#DCD8C6;
+  --pg-accent:#173D30; --pg-on-accent:#FFFCF5; --pg-muted:#567260;
+  --pg-display:var(--serif); --pg-ui:var(--ui);
+  --pg-radius:16px; --pg-radius-btn:999px;
+  --pg-bar:#173D30; --pg-barline:#173D30; --pg-bartext:#FFFCF5;
+}</style>
+<style id="pages">
+  html{padding-bottom:58px}
+  body{padding-bottom:58px}
+  .foot{margin-bottom:58px;height:auto}
+  .sheet{max-width:1180px;margin:0 auto;padding:56px 48px 120px}
+  .kicker{font-family:var(--pg-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-accent);font-weight:600}
+  .sheet h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(38px,5.6vw,72px);line-height:1.06;margin:14px 0 0;color:var(--pg-ink)}
+  .sheet .lead{max-width:64ch;margin:18px 0 0;font-family:var(--pg-ui);font-size:17px;line-height:1.7;color:var(--pg-muted)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:44px}
+  .card{display:flex;flex-direction:column;background:var(--pg-card);border:1px solid var(--pg-line);border-radius:var(--pg-radius);overflow:hidden}
+  .card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--pg-soft)}
+  .card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .card .body{padding:18px 20px 22px}
+  .card .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .card h2{font-family:var(--pg-display);font-weight:400;font-size:26px;line-height:1.2;margin:0;color:var(--pg-ink)}
+  .card .price{font-family:var(--pg-ui);font-weight:600;font-size:15px;color:var(--pg-accent);white-space:nowrap}
+  .card p{margin:10px 0 0;font-family:var(--pg-ui);font-size:14px;line-height:1.7;color:var(--pg-muted)}
+  .card .go{margin-top:14px;display:inline-block;font-family:var(--pg-ui);font-weight:600;font-size:13px;color:var(--pg-ink);text-decoration:none;border-bottom:1px solid var(--pg-accent);padding-bottom:2px}
+  .detail{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;margin-top:40px}
+  .detail .shot{border-radius:var(--pg-radius);overflow:hidden;background:var(--pg-soft);aspect-ratio:1/1}
+  .detail .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .detail h2{font-family:var(--pg-display);font-weight:400;font-size:clamp(32px,4vw,54px);line-height:1.1;margin:0;color:var(--pg-ink)}
+  .detail .money{font-family:var(--pg-ui);font-weight:600;font-size:20px;color:var(--pg-accent);margin-top:10px}
+  .detail p{font-family:var(--pg-ui);font-size:16px;line-height:1.8;color:var(--pg-muted);margin:18px 0 0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;list-style:none;padding:0}
+  .chips li{font-family:var(--pg-ui);font-weight:600;font-size:12px;border:1px solid var(--pg-line);border-radius:999px;padding:7px 13px;background:var(--pg-soft);color:var(--pg-ink)}
+  .facts{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--pg-line)}
+  .facts li{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:13px 0;border-bottom:1px solid var(--pg-line);font-family:var(--pg-ui);font-size:14px}
+  .facts li > span:first-child{text-align:start;font-weight:600;color:var(--pg-ink)}
+  .facts li > span:last-child{text-align:end;color:var(--pg-muted)}
+  .cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;background:var(--pg-accent);color:var(--pg-on-accent);font-family:var(--pg-ui);font-weight:600;font-size:14px;padding:14px 24px;text-decoration:none;border-radius:var(--pg-radius-btn)}
+  .ghost{display:inline-flex;align-items:center;gap:8px;margin-top:26px;margin-inline-start:14px;background:transparent;color:var(--pg-ink);font-family:var(--pg-ui);font-weight:600;font-size:14px;padding:14px 24px;text-decoration:none;border:1px solid var(--pg-ink);border-radius:var(--pg-radius-btn)}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+  .box{background:var(--pg-card);border:1px solid var(--pg-line);border-radius:var(--pg-radius);padding:26px 28px}
+  .box h3{font-family:var(--pg-display);font-weight:400;font-size:24px;margin:0 0 12px;color:var(--pg-ink)}
+  .box p{margin:0;font-family:var(--pg-ui);font-size:15px;line-height:1.8;color:var(--pg-muted)}
+  /* checkout */
+  .flow{max-width:1320px;margin:0 auto;padding:34px 56px 120px}
+  .steps{display:flex;align-items:center;gap:8px;font-family:var(--pg-ui);font-weight:600;font-size:12px}
+  .steps a,.steps span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);color:var(--pg-muted);text-decoration:none;background:var(--pg-card)}
+  .steps .on{border-color:var(--pg-accent);color:var(--pg-accent);background:transparent}
+  .step-k{font-family:var(--pg-ui);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--pg-accent);margin:34px 0 0}
+  .flow h1{font-family:var(--pg-display);font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.08;margin:12px 0 0;color:var(--pg-ink)}
+  .flow .sub{margin:10px 0 0;font-family:var(--pg-ui);font-size:16px;line-height:1.7;color:var(--pg-muted)}
+  .back{display:inline-block;margin-top:18px;font-family:var(--pg-ui);font-weight:600;font-size:14px;color:var(--pg-ink);text-decoration:none;border-bottom:1px solid var(--pg-accent);padding-bottom:2px}
+  .cols{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:start;margin-top:32px}
+  .panel{background:var(--pg-card);border:1px solid var(--pg-line);border-radius:var(--pg-radius);padding:8px 24px}
+  .line{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid var(--pg-line)}
+  .line:last-child{border-bottom:0}
+  .line .ph{width:96px;height:72px;border-radius:calc(var(--pg-radius) - 2px);overflow:hidden;background:var(--pg-soft)}
+  .line .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .line h3{font-family:var(--pg-display);font-weight:400;font-size:21px;line-height:1.2;margin:0;color:var(--pg-ink)}
+  .line p{margin:4px 0 0;font-family:var(--pg-ui);font-size:13px;line-height:1.6;color:var(--pg-muted)}
+  .qty{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--pg-ui);font-weight:600;font-size:14px}
+  .qty button{width:30px;height:30px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-soft);color:var(--pg-ink);font-size:16px;cursor:pointer}
+  .line .amt{font-family:var(--pg-ui);font-weight:600;font-size:16px;color:var(--pg-ink)}
+  .sum h2{font-family:var(--pg-display);font-weight:400;font-size:26px;margin:0 0 6px;color:var(--pg-ink)}
+  .sum .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-family:var(--pg-ui);font-size:14px;color:var(--pg-muted);border-bottom:1px solid var(--pg-line)}
+  .sum .row.total{font-weight:600;font-size:16px;color:var(--pg-ink);border-bottom:0;padding-top:14px}
+  .pay-btn{display:block;text-align:center;margin-top:16px;background:var(--pg-accent);color:var(--pg-on-accent);font-family:var(--pg-ui);font-weight:600;font-size:15px;padding:15px 22px;text-decoration:none;border:0;border-radius:var(--pg-radius-btn);width:100%}
+  .demo{margin-top:26px;font-family:var(--pg-ui);font-size:12px;line-height:1.7;color:var(--pg-muted);border-top:1px solid var(--pg-line);padding-top:14px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .tabs button{font-family:var(--pg-ui);font-weight:600;font-size:13px;padding:10px 16px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-card);color:var(--pg-muted);cursor:pointer}
+  .tabs button[aria-selected="true"]{border-color:var(--pg-accent);color:var(--pg-accent)}
+  .howto{margin:16px 0 0;padding-inline-start:20px;font-family:var(--pg-ui);font-size:14px;line-height:1.9;color:var(--pg-muted)}
+  .wallet{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;border:1px dashed var(--pg-line);border-radius:var(--pg-radius);padding:14px 16px;font-family:var(--pg-ui);font-weight:600;font-size:17px;color:var(--pg-ink)}
+  .wallet button{font-family:var(--pg-ui);font-weight:600;font-size:12px;padding:8px 12px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-soft);color:var(--pg-ink);cursor:pointer}
+  .attach{margin-top:14px;display:inline-block;font-family:var(--pg-ui);font-weight:600;font-size:13px;padding:11px 16px;border:1px solid var(--pg-line);border-radius:var(--pg-radius-btn);background:var(--pg-card);color:var(--pg-ink)}
+  .note{margin-top:14px;font-family:var(--pg-ui);font-size:12px;line-height:1.7;color:var(--pg-muted)}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+  .status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--pg-ui);font-weight:600;font-size:13px;color:var(--pg-ink);border:1px solid var(--pg-line);border-radius:999px;padding:8px 14px;background:var(--pg-soft)}
+  .status i{width:9px;height:9px;border-radius:50%;background:var(--pg-accent);display:inline-block}
+  .pagebar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:flex;justify-content:center;gap:4px;padding:9px 12px;background:var(--pg-bar);border-top:1px solid var(--pg-barline)}
+  .pagebar a{font-family:var(--pg-ui);font-weight:600;font-size:12px;color:var(--pg-bartext);text-decoration:none;padding:8px 13px;border:1px solid transparent;border-radius:999px}
+  .pagebar a:hover,.pagebar a[aria-current]{border-color:var(--pg-accent);color:var(--pg-accent)}
+  @media (max-width:820px){
+    .sheet{padding:32px 18px 110px}
+    .cards{grid-template-columns:1fr;gap:20px}
+    .detail{grid-template-columns:1fr;gap:24px}
+    .twocol{grid-template-columns:1fr;gap:18px}
+    .flow{padding:24px 18px 110px}
+    .cols{grid-template-columns:1fr}
+  }
+</style>
+</head><body>
+<header class="nav"><div class="nav-in">
+    <div class="logo"><span data-ar="جرينروت" data-en="Greenroot">جرينروت</span></div>
+    <div class="steps"><a href="cart.html"><span class="ltr">01</span> <span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html" class="on" aria-current="step"><span class="ltr">02</span> <span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span class="ltr">03</span> <span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div>
+    <div class="nav-actions">
+      <a class="pill" href="shop.html"><span data-ar="التطبيق" data-en="Use App">التطبيق</span></a>
+        <div class="lang" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  <a class="pill solid" href="shop.html"><span data-ar="تسوّق المحصول" data-en="Shop harvests →">تسوّق المحصول</span></a>
+    </div>
+  </div></header>
+<main>
+
+<section class="flow">
+  <p class="step-k"><span data-ar="الخطوة 02 / 03" data-en="STEP 02 / 03">الخطوة 02 / 03</span></p>
+  <h1><span data-ar="اختر طريقة الدفع" data-en="Choose how to pay">اختر طريقة الدفع</span></h1>
+  <p class="sub"><span data-ar="الحصاد محجوز لك لحد ما تأكد الطلب." data-en="Your harvest is held until you confirm the order.">الحصاد محجوز لك لحد ما تأكد الطلب.</span></p>
+  <a class="back" href="cart.html"><span data-ar="رجوع للسلة" data-en="← Back to cart">رجوع للسلة</span></a>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true"><span data-ar="فودافون كاش" data-en="Vodafone Cash">فودافون كاش</span></button>
+    <button type="button" role="tab" aria-selected="false"><span data-ar="إنستاباي" data-en="InstaPay">إنستاباي</span></button>
+    <button type="button" role="tab" aria-selected="false"><span data-ar="بطاقة" data-en="Card">بطاقة</span></button>
+    <button type="button" role="tab" aria-selected="false">Apple / Google Pay</button>
+    <button type="button" role="tab" aria-selected="false"><span data-ar="الدفع عند الاستلام" data-en="Cash on delivery">الدفع عند الاستلام</span></button>
+  </div>
+  <div class="cols">
+    <div class="panel">
+      <ol class="howto">
+        <li><span data-ar="افتح تطبيق المحفظة واختار «تحويل إلى رقم»." data-en="Open the wallet app and choose transfer to a number.">افتح تطبيق المحفظة واختار «تحويل إلى رقم».</span></li>
+        <li><span data-ar="ابعت المبلغ على الرقم اللي تحت، وخد صورة التحويل." data-en="Send the amount to the number below and keep the transfer receipt.">ابعت المبلغ على الرقم اللي تحت، وخد صورة التحويل.</span></li>
+        <li><span data-ar="ارفع الصورة هنا، واضغط «ادفع». الطلب بيتأكد يدوي في خلال دقايق." data-en="Upload the picture here and press pay. The order is confirmed by hand within minutes.">ارفع الصورة هنا، واضغط «ادفع». الطلب بيتأكد يدوي في خلال دقايق.</span></li>
+      </ol>
+      <div class="wallet"><span class="ltr">0100 123 4567</span><button type="button"><span data-ar="نسخ الرقم" data-en="Copy number">نسخ الرقم</span></button></div>
+      <button class="attach" type="button"><span data-ar="ارفع صورة التحويل" data-en="Attach sample receipt">ارفع صورة التحويل</span></button>
+      <p class="note"><span data-ar="الدفع مش بيتأكد فوري؛ لو الصورة مش واضحة بنكلمك على رقمك." data-en="Payment is not instant; if the picture is unclear we call the number on your order.">الدفع مش بيتأكد فوري؛ لو الصورة مش واضحة بنكلمك على رقمك.</span></p>
+      <a class="pay-btn" href="receipt.html"><span data-ar="ادفع 42.00 دولارًا" data-en="Pay $42.00">ادفع 42.00 دولارًا</span></a>
+    </div>
+    <div class="panel sum">
+      <h2><span data-ar="ملخص الطلب" data-en="Order summary">ملخص الطلب</span></h2>
+      <div class="row"><span><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span></span><span>$38.00</span></div>
+      <div class="row"><span><span data-ar="التوصيل" data-en="Delivery">التوصيل</span></span><span>$4.00</span></div>
+      <div class="row total"><span><span data-ar="الإجمالي" data-en="Total due">الإجمالي</span></span><span>$42.00</span></div>
+      <p class="demo"><span data-ar="دفع تجريبي مصري — الفلوس مش بتتحرك." data-en="Egyptian checkout demo · No money moves.">دفع تجريبي مصري — الفلوس مش بتتحرك.</span><br><span data-ar="الأسعار بالدولار، والضريبة محسوبة عند الدفع." data-en="Listed prices in dollars, tax added at checkout.">الأسعار بالدولار، والضريبة محسوبة عند الدفع.</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
+  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="shop.html"><span data-ar="متجر المزرعة" data-en="Farm shop">متجر المزرعة</span></a>
+  <a href="box.html"><span data-ar="صندوق المحصول" data-en="Harvest box">صندوق المحصول</span></a>
+  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
+  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
+
+</div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
+
+<footer class="foot">
+    <div class="mark"><span data-ar="جرينروت" data-en="Greenroot">جرينروت</span></div>
+    <div class="mid"><span data-ar="مزروع بعناية / وادي هدسون، نيويورك" data-en="FARMED WITH CARE / HUDSON VALLEY, NEW YORK">مزروع بعناية / وادي هدسون، نيويورك</span></div>
+    <div class="right"><span data-ar="© مزرعة جرينروت" data-en="© GREENROOT FARM">© مزرعة جرينروت</span></div>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
+  var buttons = [].slice.call(document.querySelectorAll('.lang button'));
+  var root = document.documentElement;
+  function set(lang){
+    root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    if (root.getAttribute('data-title-' + lang)) document.title = root.getAttribute('data-title-' + lang);
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
+  set((location.hash || '').replace('#','') === 'en' ? 'en' : 'ar');
+})();
+</script>
+<div class="pagebar" role="navigation" aria-label="Pages / الصفحات">
+  <a href="index.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
+  <a href="shop.html"><span data-ar="متجر المزرعة" data-en="Farm shop">متجر المزرعة</span></a>
+  <a href="box.html"><span data-ar="صندوق المحصول" data-en="Harvest box">صندوق المحصول</span></a>
+  <a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a>
+  <a href="cart.html"><span data-ar="السلة" data-en="Cart">السلة</span></a>
+
+</div>
+<script>(function(){var h=location.hash;if(!h)return;document.querySelectorAll('a[href$=".html"],a[href*=".html#"]').forEach(function(a){var u=a.getAttribute('href').split('#')[0];a.setAttribute('href',u+h);});})();</script>
+</body>
+</html>
