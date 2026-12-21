@@ -390,6 +390,48 @@
   .cp-strip p{margin:0;display:flex;align-items:center;gap:8px}
   .cp-strip-btn{background:#FFC93C;color:#173D30;border-radius:999px;padding:11px 18px;font-weight:700;
     font-size:13px;text-decoration:none;white-space:nowrap}
+  .cp-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;margin-inline-start:6px;
+    padding:0 5px;border-radius:999px;background:var(--pg-ink);color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+  .cp-buyrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .cp-buyrow .pg-cta,.cp-buyrow .pg-ghost{margin-top:16px;cursor:pointer;font-family:var(--pg-ui)}
+  .cp-cart-host{margin-top:22px}
+  .cp-cart-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+  .cp-cart-list{background:#fff;border:1px solid var(--pg-line);border-radius:12px;padding:6px 20px}
+  .cp-row{display:grid;grid-template-columns:88px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--pg-line)}
+  .cp-row:last-child{border-bottom:0}
+  .cp-row-img{width:88px;height:72px;border-radius:8px;overflow:hidden;background:#EAF4EA}
+  .cp-row-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .cp-row-main h3{font-family:var(--pg-ui);font-weight:600;font-size:15px;margin:0;color:var(--pg-ink)}
+  .cp-row-price{font-family:var(--pg-ui);font-size:12px;color:#567260;margin:4px 0 0}
+  .cp-qty{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--pg-ui);font-weight:600;font-size:14px}
+  .cp-qty button{width:30px;height:30px;border:1px solid var(--pg-line);border-radius:999px;background:#EAF4EA;color:var(--pg-ink);font-size:16px;cursor:pointer}
+  .cp-row-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .cp-amt{font-family:var(--pg-ui);font-weight:600;font-size:15px;color:var(--pg-ink);white-space:nowrap}
+  .cp-del{background:none;border:0;color:#8A3B2E;font-family:var(--pg-ui);font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline}
+  .cp-sum2{background:#fff;border:1px solid var(--pg-line);border-radius:12px;padding:18px 22px}
+  .cp-sum2 h2{font-family:var(--pg-ui);font-weight:600;font-size:16px;margin:0 0 6px;color:var(--pg-ink)}
+  .cp-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;
+    border-bottom:1px solid var(--pg-line);font-family:var(--pg-ui);font-size:13px;color:#567260}
+  .cp-line span:last-child{white-space:nowrap}
+  .cp-line.cp-total{border-bottom:0;padding-top:14px;font-weight:700;font-size:15px;color:var(--pg-ink)}
+  .cp-money{white-space:nowrap;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .cp-go-pay{margin-top:14px}
+  .cp-empty-lg{background:#EAF4EA;border:1px solid #D6E7D6;border-radius:12px;padding:34px 28px;text-align:center}
+  .cp-empty-lg h2{font-family:var(--pg-display);font-weight:400;font-size:26px;margin:0;color:var(--pg-ink)}
+  .cp-empty-lg p{font-family:var(--pg-ui);font-size:14px;color:#3D5A4C;margin:10px 0 0}
+  .cp-empty-lg .pg-cta{margin-top:18px}
+  .cp-pay-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;margin-top:22px}
+  .cp-h2s{font-family:var(--pg-ui);font-weight:600;font-size:17px;margin:0;color:var(--pg-ink)}
+  .cp-fields{display:grid;gap:12px;margin-top:14px}
+  .cp-field{display:grid;gap:6px;font-family:var(--pg-ui);font-size:13px;font-weight:600;color:#3D5A4C}
+  .cp-field input{font-family:var(--pg-ui);font-size:14px;padding:12px 14px;border:1px solid var(--pg-line);
+    border-radius:10px;background:#fff;color:var(--pg-ink)}
+  .cp-field input:focus{outline:2px solid var(--pg-ink);outline-offset:1px}
+  .cp-method input{margin-inline-start:10px}
+  .cp-form-note{font-family:var(--pg-ui);font-size:12px;color:#8A3B2E;margin:10px 0 0;min-height:16px}
+  .cp-pay-btn{margin-top:12px;max-width:320px;cursor:pointer;border:0;width:100%}
+  .cp-pay-btn[disabled]{opacity:.45;cursor:not-allowed}
+  .cp-receipt-items{margin:14px 0 0;border-top:1px solid var(--pg-line)}
   .cp-wrap{padding:26px 72px 40px}
   .cp-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .cp-prod{background:#fff;border:1px solid var(--pg-line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
@@ -440,6 +482,9 @@
     .cp-wrap{padding:18px 18px 30px}
     .cp-grid4,.cp-zones,.cp-grid3{grid-template-columns:1fr}
     .cp-home{grid-template-columns:1fr;gap:20px}
+    .cp-cart-grid,.cp-pay-grid{grid-template-columns:1fr}
+    .cp-row{grid-template-columns:72px 1fr auto;gap:12px}
+    .cp-row-img{width:72px;height:64px}
     .cp-strip{flex-direction:column;align-items:flex-start;padding:18px}
     .cp-detail{grid-template-columns:1fr;gap:20px;padding:18px}
     .cp-note{padding:14px 18px}
@@ -492,30 +537,10 @@
 <main>
 
 <div class="cp-wrap">
-  <p class="pg-step-k"><span data-ar="1 / السلة" data-en="1 / CART">1 / السلة</span></p>
+  <p class="pg-kicker"><span data-ar="1 / السلة" data-en="1 / CART">1 / السلة</span></p>
   <h1 style="font-family:var(--pg-display);font-weight:400;font-size:clamp(30px,3.6vw,44px);margin:10px 0 0;color:var(--pg-ink)"><span data-ar="سلتك" data-en="Your cart">سلتك</span></h1>
-  <a class="cp-back" href="product.html"><span data-ar="← العودة إلى المنتج" data-en="← Back to the product">← العودة إلى المنتج</span></a>
-  <div class="pg-cols" style="display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start;margin-top:22px">
-    <div class="pg-panel" style="background:#fff;border:1px solid var(--pg-line);border-radius:12px;padding:8px 22px">
-      <div class="pg-line">
-        <div class="pg-lph"><img src="img/harvest-box.jpg" alt="Market veg box"></div>
-        <div>
-          <h3><span data-ar="صندوق خضار السوق" data-en="Market veg box">صندوق خضار السوق</span></h3>
-          <p><span data-ar="نحو 2 كجم · يكفي 3–4 أشخاص" data-en="Approx. 2 kg · Serves 3–4">نحو 2 كجم · يكفي 3–4 أشخاص</span></p>
-          <div class="pg-qty"><button type="button" aria-label="minus">−</button><span class="pg-ltr">1</span><button type="button" aria-label="plus">+</button></div>
-        </div>
-        <div class="pg-amt"><span data-ar="EGP 165" data-en="EGP 165">EGP 165</span></div>
-      </div>
-    </div>
-    <div class="pg-panel pg-sum" style="background:#fff;border:1px solid var(--pg-line);border-radius:12px;padding:8px 22px">
-      <h2><span data-ar="ملخص الطلب" data-en="Order summary">ملخص الطلب</span></h2>
-      <div class="pg-row"><span><span data-ar="المجموع الفرعي" data-en="Subtotal">المجموع الفرعي</span></span><span><span data-ar="EGP 165" data-en="EGP 165">EGP 165</span></span></div>
-      <div class="pg-row"><span><span data-ar="التوصيل" data-en="Delivery">التوصيل</span></span><span><span data-ar="EGP 25" data-en="EGP 25">EGP 25</span></span></div>
-      <div class="pg-row total"><span><span data-ar="الإجمالي" data-en="Total">الإجمالي</span></span><span><span data-ar="EGP 190" data-en="EGP 190">EGP 190</span></span></div>
-      <a class="pg-pay" href="payment.html"><span data-ar="متابعة إلى الدفع" data-en="Continue to payment">متابعة إلى الدفع</span></a>
-      <p class="pg-demo"><span data-ar="الدفع تجريبي — لا يتم تحصيل أي مبالغ أو حفظ أي بيانات شخصية." data-en="Demo checkout — no money is collected and no personal data is stored.">الدفع تجريبي — لا يتم تحصيل أي مبالغ أو حفظ أي بيانات شخصية.</span></p>
-    </div>
-  </div>
+  <a class="cp-back" href="aisles.html"><span data-ar="← العودة إلى الأقسام" data-en="← Back to the aisles">← العودة إلى الأقسام</span></a>
+  <div id="cp-cart" class="cp-cart-host"></div>
 </div>
 
 </main>
@@ -549,6 +574,26 @@
   });
   p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
 })();</script>
+<script>(function(){
+  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
+  if(!b||!p) return;
+  b.addEventListener('click', function(){
+    var open = p.getAttribute('data-open')==='1';
+    p.setAttribute('data-open', open?'0':'1');
+    b.setAttribute('aria-expanded', open?'false':'true');
+  });
+  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
+})();</script>
+<script>(function(){
+  var b=document.querySelector('.mnav .mbtn'), p=document.querySelector('.mnav .mpanel');
+  if(!b||!p) return;
+  b.addEventListener('click', function(){
+    var open = p.getAttribute('data-open')==='1';
+    p.setAttribute('data-open', open?'0':'1');
+    b.setAttribute('aria-expanded', open?'false':'true');
+  });
+  p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
+})();</script>
 <nav class="mnav" aria-label="Mobile / الموبايل"><a class="mbrand" href="index.html"><span data-ar="سلة نبض" data-en="سلة نبض">سلة نبض</span></a><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel"><span data-ar="القائمة" data-en="Menu">القائمة</span></button><div class="mpanel" id="mpanel" data-open="0"><a href="home.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a><a href="aisles.html"><span data-ar="الأقسام" data-en="Aisles">الأقسام</span></a><a href="product.html"><span data-ar="المنتج" data-en="Product">المنتج</span></a><a href="about.html"><span data-ar="من نحن" data-en="About">من نحن</span></a><a href="cart.html" aria-current="page"><span data-ar="السلة" data-en="Cart">السلة</span></a><a href="payment.html"><span data-ar="الدفع" data-en="Payment">الدفع</span></a><a href="receipt.html"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span></a></div></nav>
 <div class="pg-bar" role="navigation" aria-label="Pages / الصفحات">
   <a href="home.html"><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></a>
@@ -570,5 +615,6 @@
   });
   p.addEventListener('click', function(e){ if(e.target.tagName==='A'){ p.setAttribute('data-open','0'); b.setAttribute('aria-expanded','false'); }});
 })();</script>
+<script src="shop.js"></script>
 </body>
 </html>

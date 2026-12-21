@@ -45,6 +45,48 @@ EXTRA = """
   .cp-strip p{margin:0;display:flex;align-items:center;gap:8px}
   .cp-strip-btn{background:#FFC93C;color:#173D30;border-radius:999px;padding:11px 18px;font-weight:700;
     font-size:13px;text-decoration:none;white-space:nowrap}
+  .cp-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;margin-inline-start:6px;
+    padding:0 5px;border-radius:999px;background:var(--pg-ink);color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+  .cp-buyrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .cp-buyrow .pg-cta,.cp-buyrow .pg-ghost{margin-top:16px;cursor:pointer;font-family:var(--pg-ui)}
+  .cp-cart-host{margin-top:22px}
+  .cp-cart-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+  .cp-cart-list{background:#fff;border:1px solid var(--pg-line);border-radius:12px;padding:6px 20px}
+  .cp-row{display:grid;grid-template-columns:88px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--pg-line)}
+  .cp-row:last-child{border-bottom:0}
+  .cp-row-img{width:88px;height:72px;border-radius:8px;overflow:hidden;background:#EAF4EA}
+  .cp-row-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .cp-row-main h3{font-family:var(--pg-ui);font-weight:600;font-size:15px;margin:0;color:var(--pg-ink)}
+  .cp-row-price{font-family:var(--pg-ui);font-size:12px;color:#567260;margin:4px 0 0}
+  .cp-qty{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--pg-ui);font-weight:600;font-size:14px}
+  .cp-qty button{width:30px;height:30px;border:1px solid var(--pg-line);border-radius:999px;background:#EAF4EA;color:var(--pg-ink);font-size:16px;cursor:pointer}
+  .cp-row-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .cp-amt{font-family:var(--pg-ui);font-weight:600;font-size:15px;color:var(--pg-ink);white-space:nowrap}
+  .cp-del{background:none;border:0;color:#8A3B2E;font-family:var(--pg-ui);font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline}
+  .cp-sum2{background:#fff;border:1px solid var(--pg-line);border-radius:12px;padding:18px 22px}
+  .cp-sum2 h2{font-family:var(--pg-ui);font-weight:600;font-size:16px;margin:0 0 6px;color:var(--pg-ink)}
+  .cp-line{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;
+    border-bottom:1px solid var(--pg-line);font-family:var(--pg-ui);font-size:13px;color:#567260}
+  .cp-line span:last-child{white-space:nowrap}
+  .cp-line.cp-total{border-bottom:0;padding-top:14px;font-weight:700;font-size:15px;color:var(--pg-ink)}
+  .cp-money{white-space:nowrap;direction:ltr;unicode-bidi:isolate;display:inline-block}
+  .cp-go-pay{margin-top:14px}
+  .cp-empty-lg{background:#EAF4EA;border:1px solid #D6E7D6;border-radius:12px;padding:34px 28px;text-align:center}
+  .cp-empty-lg h2{font-family:var(--pg-display);font-weight:400;font-size:26px;margin:0;color:var(--pg-ink)}
+  .cp-empty-lg p{font-family:var(--pg-ui);font-size:14px;color:#3D5A4C;margin:10px 0 0}
+  .cp-empty-lg .pg-cta{margin-top:18px}
+  .cp-pay-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;margin-top:22px}
+  .cp-h2s{font-family:var(--pg-ui);font-weight:600;font-size:17px;margin:0;color:var(--pg-ink)}
+  .cp-fields{display:grid;gap:12px;margin-top:14px}
+  .cp-field{display:grid;gap:6px;font-family:var(--pg-ui);font-size:13px;font-weight:600;color:#3D5A4C}
+  .cp-field input{font-family:var(--pg-ui);font-size:14px;padding:12px 14px;border:1px solid var(--pg-line);
+    border-radius:10px;background:#fff;color:var(--pg-ink)}
+  .cp-field input:focus{outline:2px solid var(--pg-ink);outline-offset:1px}
+  .cp-method input{margin-inline-start:10px}
+  .cp-form-note{font-family:var(--pg-ui);font-size:12px;color:#8A3B2E;margin:10px 0 0;min-height:16px}
+  .cp-pay-btn{margin-top:12px;max-width:320px;cursor:pointer;border:0;width:100%}
+  .cp-pay-btn[disabled]{opacity:.45;cursor:not-allowed}
+  .cp-receipt-items{margin:14px 0 0;border-top:1px solid var(--pg-line)}
   .cp-wrap{padding:26px 72px 40px}
   .cp-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .cp-prod{background:#fff;border:1px solid var(--pg-line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
@@ -95,6 +137,9 @@ EXTRA = """
     .cp-wrap{padding:18px 18px 30px}
     .cp-grid4,.cp-zones,.cp-grid3{grid-template-columns:1fr}
     .cp-home{grid-template-columns:1fr;gap:20px}
+    .cp-cart-grid,.cp-pay-grid{grid-template-columns:1fr}
+    .cp-row{grid-template-columns:72px 1fr auto;gap:12px}
+    .cp-row-img{width:72px;height:64px}
     .cp-strip{flex-direction:column;align-items:flex-start;padding:18px}
     .cp-detail{grid-template-columns:1fr;gap:20px;padding:18px}
     .cp-note{padding:14px 18px}
@@ -159,7 +204,12 @@ DETAIL = """
     <p>%s</p>
     <p class="meta">%s</p>
     <p class="price">%s</p>
-    <a class="pg-cta" href="cart.html" style="margin-top:16px">%s</a>
+    <div class="cp-buyrow">
+      <button type="button" class="pg-cta js-add" style="margin-top:16px" data-id="vegbox"
+        data-ar-name="صندوق خضار السوق" data-en-name="Market veg box" data-price="165" data-img="img/harvest-box.jpg">%s</button>
+      <button type="button" class="pg-ghost js-buy" style="margin-top:16px" data-id="vegbox"
+        data-ar-name="صندوق خضار السوق" data-en-name="Market veg box" data-price="165" data-img="img/harvest-box.jpg">%s</button>
+    </div>
   </div>
   <div class="cp-empty">
     <h3>%s</h3>
@@ -176,6 +226,7 @@ DETAIL = """
     T('نحو 2 كجم · يكفي 3–4 أشخاص', 'Approx. 2 kg · Serves 3–4'),
     T('EGP 165', 'EGP 165'),
     T('أضف إلى السلة', 'Add to cart'),
+    T('اشترِ الآن', 'Buy now'),
     T('سلتك فارغة', 'Your cart is empty'),
     T('أضف صندوق خضار السوق للمتابعة إلى الدفع.', 'Add the market veg box to continue to checkout.'),
     T('تغليف عازل يحفظ الطزاجة أثناء التوصيل.', 'Freshness travels in insulated packaging.'),
@@ -214,42 +265,15 @@ ABOUT = """
 
 CART = """
 <div class="cp-wrap">
-  <p class="pg-step-k">%s</p>
+  <p class="pg-kicker">%s</p>
   <h1 style="font-family:var(--pg-display);font-weight:400;font-size:clamp(30px,3.6vw,44px);margin:10px 0 0;color:var(--pg-ink)">%s</h1>
-  <a class="cp-back" href="product.html">%s</a>
-  <div class="pg-cols" style="display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start;margin-top:22px">
-    <div class="pg-panel" style="background:#fff;border:1px solid var(--pg-line);border-radius:12px;padding:8px 22px">
-      <div class="pg-line">
-        <div class="pg-lph"><img src="img/harvest-box.jpg" alt="Market veg box"></div>
-        <div>
-          <h3>%s</h3>
-          <p>%s</p>
-          <div class="pg-qty"><button type="button" aria-label="minus">−</button><span class="pg-ltr">1</span><button type="button" aria-label="plus">+</button></div>
-        </div>
-        <div class="pg-amt">%s</div>
-      </div>
-    </div>
-    <div class="pg-panel pg-sum" style="background:#fff;border:1px solid var(--pg-line);border-radius:12px;padding:8px 22px">
-      <h2>%s</h2>
-      <div class="pg-row"><span>%s</span><span>%s</span></div>
-      <div class="pg-row"><span>%s</span><span>%s</span></div>
-      <div class="pg-row total"><span>%s</span><span>%s</span></div>
-      <a class="pg-pay" href="payment.html">%s</a>
-      <p class="pg-demo">%s</p>
-    </div>
-  </div>
+  <a class="cp-back" href="aisles.html">%s</a>
+  <div id="cp-cart" class="cp-cart-host"></div>
 </div>
 """ % (
     T('1 / السلة', '1 / CART'),
     T('سلتك', 'Your cart'),
-    T('← العودة إلى المنتج', '← Back to the product'),
-    T('صندوق خضار السوق', 'Market veg box'), T('نحو 2 كجم · يكفي 3–4 أشخاص', 'Approx. 2 kg · Serves 3–4'), T('EGP 165', 'EGP 165'),
-    T('ملخص الطلب', 'Order summary'),
-    T('المجموع الفرعي', 'Subtotal'), T('EGP 165', 'EGP 165'),
-    T('التوصيل', 'Delivery'), T('EGP 25', 'EGP 25'),
-    T('الإجمالي', 'Total'), T('EGP 190', 'EGP 190'),
-    T('متابعة إلى الدفع', 'Continue to payment'),
-    T('الدفع تجريبي — لا يتم تحصيل أي مبالغ أو حفظ أي بيانات شخصية.', 'Demo checkout — no money is collected and no personal data is stored.'),
+    T('← العودة إلى الأقسام', '← Back to the aisles'),
 )
 
 PAY = """
@@ -257,33 +281,37 @@ PAY = """
   <p class="pg-kicker">%s</p>
   <h1 style="font-family:var(--pg-display);font-weight:400;font-size:clamp(30px,3.6vw,44px);margin:10px 0 0;color:var(--pg-ink)">%s</h1>
   <a class="cp-back" href="cart.html">%s</a>
-  <div style="display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;margin-top:22px">
-    <div>
-      <h2 style="font-family:var(--pg-ui);font-weight:600;font-size:17px;margin:0;color:var(--pg-ink)">%s</h2>
-      <div class="cp-methods">
-        <div class="cp-method on"><span>%s</span><span class="off">%s</span></div>
-        <div class="cp-method"><span>%s</span></div>
-        <div class="cp-method"><span>%s</span></div>
-        <div class="cp-method"><span>%s</span></div>
-        <div class="cp-method"><span>%s</span></div>
+  <div class="cp-pay-grid">
+    <form id="cp-form" novalidate>
+      <h2 class="cp-h2s">%s</h2>
+      <div class="cp-fields">
+        <label class="cp-field"><span>%s</span><input id="cp-name" name="name" type="text" autocomplete="name" required></label>
+        <label class="cp-field"><span>%s</span><input id="cp-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" required></label>
+        <label class="cp-field"><span>%s</span><input id="cp-addr" name="address" type="text" autocomplete="street-address" required></label>
       </div>
-      <p class="pg-note" style="margin-top:14px">%s</p>
-      <a class="pg-pay" href="receipt.html" style="max-width:280px">%s</a>
-    </div>
-    <div class="pg-panel pg-sum" style="background:#fff;border:1px solid var(--pg-line);border-radius:12px;padding:8px 22px">
-      <h2>%s</h2>
-      <div class="pg-row"><span>%s</span><span>%s</span></div>
-      <div class="pg-row"><span>%s</span><span>%s</span></div>
-      <div class="pg-row"><span>%s</span><span>%s</span></div>
-      <div class="pg-row total"><span>%s</span><span>%s</span></div>
-      <p class="cp-ins"><span aria-hidden="true">❄</span> <span data-ar="تغليف عازل" data-en="Insulated packaging">تغليف عازل</span></p>
-    </div>
+      <h2 class="cp-h2s" style="margin-top:22px">%s</h2>
+      <div class="cp-methods">
+        <label class="cp-method on"><span>%s</span><span class="off">%s</span><input type="radio" name="cp-method" value="vodafone" data-ar="فودافون كاش" data-en="Vodafone Cash" checked></label>
+        <label class="cp-method"><span>%s</span><input type="radio" name="cp-method" value="instapay" data-ar="إنستا باي" data-en="InstaPay"></label>
+        <label class="cp-method"><span>%s</span><input type="radio" name="cp-method" value="card" data-ar="بطاقة ائتمان أو خصم" data-en="Credit / debit card"></label>
+        <label class="cp-method"><span>%s</span><input type="radio" name="cp-method" value="wallet" data-ar="آبل باي / جوجل باي" data-en="Apple Pay / Google Pay"></label>
+        <label class="cp-method"><span>%s</span><input type="radio" name="cp-method" value="cod" data-ar="الدفع عند الاستلام" data-en="Cash on delivery"></label>
+      </div>
+      <p class="pg-note">%s</p>
+      <p class="cp-form-note" id="cp-form-note"></p>
+      <button class="pg-pay cp-pay-btn" id="cp-pay-btn" type="submit" disabled>%s</button>
+    </form>
+    <aside class="cp-sum2" id="cp-sum"></aside>
   </div>
 </div>
 """ % (
     T('02 / طريقة الدفع', '02 / PAYMENT METHOD'),
     T('إتمام الطلب', 'Checkout'),
     T('← العودة إلى السلة', '← Back to cart'),
+    T('بيانات التوصيل', 'Delivery details'),
+    T('الاسم', 'Name'),
+    T('الموبايل', 'Mobile'),
+    T('العنوان', 'Address'),
     T('كيف تود الدفع؟', 'How would you like to pay?'),
     T('فودافون كاش', 'Vodafone Cash'), T('موصى به', 'Recommended'),
     T('إنستا باي', 'InstaPay'),
@@ -292,31 +320,13 @@ PAY = """
     T('الدفع عند الاستلام', 'Cash on delivery'),
     T('نموذج أولي فقط — لا تحويلات أو رفع ملفات أو خصم بطاقات فعلي.', 'Prototype only — No live transfers, uploads, or card charges.'),
     T('تأكيد الدفع', 'Pay now'),
-    T('ملخص الطلب', 'Order summary'),
-    T('صندوق خضار السوق × 1', 'Market veg box × 1'), T('EGP 165', 'EGP 165'),
-    T('المجموع الفرعي', 'Subtotal'), T('EGP 165', 'EGP 165'),
-    T('التوصيل', 'Delivery'), T('EGP 25', 'EGP 25'),
-    T('الإجمالي', 'Total'), T('EGP 190', 'EGP 190'),
 )
 
 RECEIPT = """
 <div class="cp-receiptwrap">
-  <div class="cp-receipt">
-    <h1>%s</h1>
-    <p class="line"><span data-ar="الإيصال" data-en="Receipt">الإيصال</span> <bdi dir="ltr" style="white-space:nowrap">CP-01024</bdi> <span data-ar="· تجريبي" data-en="· demo">· تجريبي</span></p>
-    <p class="item">%s</p>
-    <p class="tot">%s</p>
-    <p class="note">%s</p>
-    <a class="btn" href="aisles.html">%s</a>
-  </div>
+  <div id="cp-receipt"></div>
 </div>
-""" % (
-    T('✓ تم إرسال الطلب', '✓ Order submitted'),
-    T('صندوق خضار السوق × 1', 'Market veg box × 1'),
-    T('الإجمالي EGP 190', 'Total EGP 190'),
-    T('تم تجهيز الدفعة، وفي انتظار تأكيد الطلب من المتجر.', 'Wallet transfers are verified before dispatch. Cash orders are paid at delivery.'),
-    T('العودة إلى السوق', 'Back to the market'),
-)
+"""
 
 HOME = """
 <div class="cp-hero cp-home">

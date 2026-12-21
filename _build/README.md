@@ -79,3 +79,18 @@ captured inside a 390px iframe. `shoot390.py` writes the wrapper into
   capturing the live pages, then trimming).
 - Four product photos in the CARTPULSE aisles grid are still placeholders taken
   from the GREENROOT produce set; the Figma product photos are not exported yet.
+
+## CARTPULSE shop flow (`templates/cartpulse/shop.js`)
+
+The cart, checkout and receipt are live, client-side only:
+
+- `shop.js` keeps the cart in `localStorage` (`cp_cart_v1`), orders in `cp_orders_v1`
+  and the order sequence in `cp_seq_v1` (order numbers `CP-2026-0001`).
+- Product page: `js-add` / `js-buy` buttons carry `data-id`, `data-price`,
+  `data-img`; the nav cart pill shows an item count.
+- Cart page renders `#cp-cart`, payment page renders `#cp-sum` and validates the
+  form (`#cp-form`, `#cp-pay-btn` disabled until name + Egyptian mobile + address
+  + method are valid), receipt renders `#cp-receipt` from the last order.
+- `mobile_nav.py` injects the `shop.js` tag into every CARTPULSE page.
+- Demo seeding for screenshots: `?seed=cart` fills the cart, `?seed=order`
+  creates a demo order. Nothing else depends on those params.
