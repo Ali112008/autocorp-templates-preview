@@ -662,7 +662,7 @@
 (function(){
   if (!/[?&]preview=1/.test(location.search)) return;
   var slug = (location.pathname.match(/templates\/([^\/]+)\//) || [])[1] || '';
-  var back = '../../' + slug + '.html';
+  var back = '../../index.html';
   function build(){
     if (document.getElementById('pv-bar')) return;
     var foot = document.querySelector('footer, .foot');

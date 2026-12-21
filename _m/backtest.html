@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>bt</title><style>html,body{margin:0}iframe{border:0;width:390px;height:800px}</style></head><body>
+<iframe id="f"></iframe><script>
+var pages=['greenroot.html','cartpulse.html','roastline.html'], out=[], i=0;
+function next(){ if(i>=pages.length){document.title=JSON.stringify(out);return;}
+ var p=pages[i++], f=document.createElement('iframe'); f.style.width='390px'; f.style.height='800px';
+ f.src='/'+p+'?preview=1'; document.body.appendChild(f);
+ f.onload=function(){setTimeout(function(){
+   var d=f.contentDocument, w=f.contentWindow;
+   var a=d.querySelector('#pv-bar a');
+   var before=w.location.pathname;
+   if(a){ a.click(); }
+   setTimeout(function(){
+     out.push({from:p, before:before, after:f.contentWindow.location.pathname});
+     f.remove(); next();
+   },1500);
+ },2500);};
+}
+next();
+</script></body></html>
