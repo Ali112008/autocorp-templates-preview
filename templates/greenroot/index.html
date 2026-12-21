@@ -39,7 +39,7 @@
   .links a[aria-current]{font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:6px}
   .nav-actions{display:flex;gap:12px}
 
-  .hero{padding:0 75px 32px 64px;display:grid;grid-template-columns:1fr 572px;gap:56px;align-items:center}
+  .hero{padding:0 75px 152px 64px;display:grid;grid-template-columns:1fr 572px;gap:56px;align-items:center}
   .hero-copy{display:flex;flex-direction:column;gap:22px;padding-top:6px}
   .hero-copy h1{font-size:96px;line-height:1.04;color:var(--green);max-width:600px}
   .hero-copy h1 em{font-family:var(--serif-italic);font-style:italic;font-size:102px;line-height:1.04;letter-spacing:-.03em;display:block}
@@ -83,6 +83,8 @@
     .logo{font-size:26px}.pill{height:40px;padding:0 14px;font-size:12px}
     .nav-actions .pill:first-child{display:none}
     .hero{grid-template-columns:1fr;gap:28px;padding:28px 20px}
+    .hero-art{width:auto;margin-top:0}
+    .hero-art img{height:300px}
     .hero-copy h1{font-size:48px}
     .hero-art .arch{height:320px}
     .hero-copy p.body{font-size:17px}
@@ -99,8 +101,7 @@
   }
 
   .hero-art img{height:540px}
-  .mast,nav.mast{position:relative;z-index:6}
-  nav.mast{background:linear-gradient(180deg,#FAF6EB 0%,#FAF6EB 60%,rgba(250,246,235,0) 100%)}
+  header.nav{position:relative;z-index:6;background:linear-gradient(180deg,#FAF6EB 0%,#FAF6EB 60%,rgba(250,246,235,0) 100%)}
 </style>
 </head>
 <body data-template="greenroot" data-niche="vegetables">
