@@ -15,13 +15,18 @@
   function subtotal(c) { return c.reduce(function (s, i) { return s + i.price * i.qty; }, 0); }
 
   function badge() {
-    var pill = document.querySelector('.nav-actions a[href^="cart.html"]');
-    if (!pill) return;
     var n = cart().reduce(function (s, i) { return s + i.qty; }, 0);
-    var b = pill.querySelector('.cp-count');
-    if (!n) { if (b) b.parentNode.removeChild(b); return; }
-    if (!b) { b = document.createElement('span'); b.className = 'cp-count'; pill.appendChild(b); }
-    b.textContent = n;
+    var pill = document.querySelector('.nav-actions a[href^="cart.html"]');
+    if (pill) {
+      var b = pill.querySelector('.cp-count');
+      if (!n) { if (b) b.parentNode.removeChild(b); }
+      else {
+        if (!b) { b = document.createElement('span'); b.className = 'cp-count'; pill.appendChild(b); }
+        b.textContent = n;
+      }
+    }
+    var mc = document.querySelector('.mnav .mcart .mcount');
+    if (mc) { mc.hidden = !n; mc.textContent = n ? String(n) : ''; }
   }
 
   function add(item) {
@@ -205,6 +210,8 @@
     }
     var price = wrap.querySelector('.price span');
     if (price) price.textContent = 'EGP ' + pr.price;
+    var barPrice = document.querySelector('.shbuy .shbuy-price');
+    if (barPrice) barPrice.textContent = 'EGP ' + pr.price;
     var btns = wrap.querySelectorAll('.js-add,.js-buy');
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute('data-id', pr.id);
@@ -305,6 +312,7 @@
     }
   }
 
-  seed();
-  badge(); renderCart(); renderPay(); renderReceipt(); productPage(); wire();
+  function boot() { seed(); badge(); renderCart(); renderPay(); renderReceipt(); productPage(); wire(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
