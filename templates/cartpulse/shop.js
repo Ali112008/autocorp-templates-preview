@@ -9,7 +9,7 @@
   function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
   function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function cart() { return read(CART_KEY, []); }
-  function money(n) { return '<span class="cp-money">EGP ' + n + '</span>'; }
+  function money(n) { return '<span class="cp-money">' + n + ' EGP</span>'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function name(it) { return isEN() ? (it.en || it.ar) : (it.ar || it.en); }
   function subtotal(c) { return c.reduce(function (s, i) { return s + i.price * i.qty; }, 0); }
@@ -102,7 +102,7 @@
       '<p class="cp-ins"><span aria-hidden="true">❄</span> ' + L('تغليف عازل', 'Insulated packaging') + '</p>';
     var btn = document.getElementById('cp-pay-btn');
     if (btn) {
-      btn.textContent = L('تأكيد الدفع', 'Pay now') + ' · EGP ' + tot;
+      btn.textContent = L('تأكيد الدفع', 'Pay now') + ' · ' + tot + ' EGP';
       btn.disabled = !valid();
     }
     validate();
