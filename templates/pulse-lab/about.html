@@ -386,13 +386,6 @@
 (function(){
   var KEY = 'ac-lang';
   var root = document.documentElement;
-  var nodes = [].slice.call(document.querySelectorAll('[data-ar]'));
-  var buttons = [].slice.call(document.querySelectorAll('[data-lang]'));
-  var links = [].slice.call(document.querySelectorAll('a[href]'));
-  function original(a){
-    if (!a.hasAttribute('data-href0')) a.setAttribute('data-href0', a.getAttribute('href'));
-    return a.getAttribute('data-href0');
-  }
   function stamp(href, lang){
     var parts = href.split('#'), hash = parts.length > 1 ? '#' + parts.slice(1).join('#') : '';
     var path = parts[0].split('?'), qs = (path[1] || '').split('&').filter(function(kv){
@@ -401,27 +394,46 @@
     qs.push('lang=' + lang);
     return path[0] + '?' + qs.join('&') + hash;
   }
-  function set(lang){
+  /* Applies a language to the whole document, including markup that lives after
+     this script (the mobile nav) and anything added later. Deep nodes win, so a
+     wrapper that carries data-ar never wipes the copy of its own children. */
+  function apply(lang){
     root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    nodes.forEach(function(el){ var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v; });
-    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang)); });
+    [].slice.call(document.querySelectorAll('[data-ar]')).forEach(function(el){
+      if (el.querySelector && el.querySelector('[data-ar]')) return;
+      var v = el.getAttribute('data-' + lang); if (v !== null) el.textContent = v;
+    });
+    [].slice.call(document.querySelectorAll('[data-lang]')).forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
     var t = root.getAttribute('data-title-' + lang); if (t) document.title = t;
-    links.forEach(function(a){
-      var h = original(a);
+    [].slice.call(document.querySelectorAll('a[href]')).forEach(function(a){
+      if (!a.hasAttribute('data-href0')) a.setAttribute('data-href0', a.getAttribute('href'));
+      var h = a.getAttribute('data-href0');
       if (!h || /^(https?:|mailto:|tel:|javascript:|data:|#)/i.test(h)) return;
       if (!/\.html(\?|#|$)/i.test(h)) return;
       a.setAttribute('href', stamp(h, lang));
     });
   }
-  buttons.forEach(function(b){
-    b.addEventListener('click', function(){
-      var l = b.getAttribute('data-lang');
-      try { localStorage.setItem(KEY, l); } catch (e) {}
-      set(l);
-    });
-  });
-  set(root.lang === 'en' ? 'en' : 'ar');
+  /* Switching language reloads the page with ?lang= so every page - including
+     the parts a script renders - comes back in one consistent language. */
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('[data-lang]') : null;
+    if (!b) return;
+    var l = b.getAttribute('data-lang');
+    if (l !== 'ar' && l !== 'en') return;
+    e.preventDefault();
+    try { localStorage.setItem(KEY, l); } catch (err) {}
+    try {
+      var u = new URL(location.href); u.searchParams.set('lang', l); location.replace(u.toString());
+    } catch (err) {
+      location.href = stamp(location.href, l);
+    }
+  }, true);
+  function boot(){ apply(root.lang === 'en' ? 'en' : 'ar'); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
 </script>
 <script id="pv-bar-js">
 (function(){
