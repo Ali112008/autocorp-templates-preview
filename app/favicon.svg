@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#FBF7EE"/>
+  <!-- AutoCorp geometric pixel cluster -->
+  <rect x="7" y="34" width="6.5" height="6.5" rx="1.6" fill="#292821"/>
+  <rect x="11" y="21" width="6" height="6" rx="1.4" fill="#5E7B28"/>
+  <rect x="15.5" y="29" width="6.5" height="6.5" rx="1.5" fill="#5E7B28"/>
+  <rect x="20" y="37" width="5.5" height="5.5" rx="1.3" fill="#5E7B28"/>
+  <rect x="19" y="16" width="7" height="7" rx="1.6" fill="#5E7B28"/>
+  <rect x="26" y="10" width="7.5" height="7.5" rx="1.7" fill="#292821"/>
+  <rect x="26.5" y="24" width="6" height="6" rx="1.4" fill="#292821"/>
+  <!-- Stylized A apex -->
+  <path d="M29.5 46L41.5 23.5C43 20.8 46.8 20.8 48.3 23.5L59 46H51.6L44.9 32L37.4 46H29.5Z" fill="#292821"/>
+  <rect x="41.4" y="38.2" width="7.2" height="7.2" rx="1.6" fill="#5E7B28"/>
+</svg>
