@@ -380,38 +380,32 @@
 <script src="shop.js?v=20261221-213436"></script>
 
 
-<script id="mnav-js">(function(){
-  var n=document.querySelector(".mnav"), b=n&&n.querySelector(".mbtn"), p=n&&n.querySelector(".mpanel");
-  if(!n) return;
-  function set(open){ if(!b||!p) return; p.setAttribute("data-open", open?"1":"0"); b.setAttribute("aria-expanded", open?"true":"false"); }
-  if(b&&p){
-    b.addEventListener("click", function(){ set(p.getAttribute("data-open")!=="1"); });
-    p.addEventListener("click", function(e){
-      var a=e.target.closest&&e.target.closest("a"); if(!a) return;
-      if(a.getAttribute("aria-current")==="page"){ e.preventDefault(); }
-      set(false);
-    });
-    document.addEventListener("keydown", function(e){ if(e.key==="Escape") set(false); });
+<script id="mnav-js">
+(function(){
+  /* The nav lives at the end of <body>, after this script, so bind on
+     DOMContentLoaded and query it fresh instead of at parse time. */
+  function init(){
+    var n=document.querySelector(".mnav"), b=n&&n.querySelector(".mbtn"), p=n&&n.querySelector(".mpanel");
+    if(!n) return;
+    function set(open){ if(!b||!p) return; p.setAttribute("data-open", open?"1":"0"); b.setAttribute("aria-expanded", open?"true":"false"); }
+    if(b&&p){
+      b.addEventListener("click", function(){ set(p.getAttribute("data-open")!=="1"); });
+      p.addEventListener("click", function(e){
+        var a=e.target.closest&&e.target.closest("a"); if(!a) return;
+        if(a.getAttribute("aria-current")==="page"){ e.preventDefault(); }
+        set(false);
+      });
+      document.addEventListener("keydown", function(e){ if(e.key==="Escape") set(false); });
+      document.addEventListener("click", function(e){
+        if(p.getAttribute("data-open")!=="1") return;
+        if(n.contains(e.target)) return;
+        set(false);
+      });
+    }
   }
-  [].slice.call(n.querySelectorAll(".mlang button")).forEach(function(x){
-    x.addEventListener("click", function(e){
-      e.preventDefault();
-      var l = x.getAttribute("data-lang");
-      var hb = document.querySelector('header .lang button[data-lang="' + l + '"]') ||
-               document.querySelector('.lang button[data-lang="' + l + '"]');
-      if (hb && hb !== x) { hb.click(); return; }
-      var root = document.documentElement;
-      root.lang = l; root.dir = (l === "ar") ? "rtl" : "ltr";
-      [].slice.call(document.querySelectorAll("[data-ar]")).forEach(function(el){
-        var v = el.getAttribute("data-" + l); if (v !== null) el.textContent = v;
-      });
-      [].slice.call(document.querySelectorAll("[data-lang]")).forEach(function(bb){
-        bb.setAttribute("aria-pressed", String(bb.getAttribute("data-lang") === l));
-      });
-      try { localStorage.setItem("ac-lang", l); } catch (err) {}
-    });
-  });
-})();</script>
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
 
 
 <script id="lang-switch">
