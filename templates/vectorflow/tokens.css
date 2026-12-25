@@ -10,14 +10,14 @@
 
   /* palette (panel read) */
   --bg:#0D1020; --chrome:#0D1020; --panel:#101528; --chip:#25204A; --chip-line:#433775;
-  --lilac:#BAA7FF; --ink:#F1F1FC; --muted:#ADB8DB; --btn-ink:#1B1039;
+  --lilac:#BAA7FF; --lilac-deep:#8E77E6; --ink:#F1F1FC; --muted:#ADB8DB; --muted-2:#8B96BC; --btn-ink:#1B1039;
   --rule:#242B48; --card:#101528; --card-line:#25204A;
 
   /* families */
   --family-display:'Manrope',system-ui,-apple-system,sans-serif;
   --family-ui:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
   --family-mono:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
-  --display:var(--family-display); --ui:var(--family-ui); --mono:var(--family-mono);
+  --display:var(--family-display); --ui:var(--family-ui); --mono:var(--family-mono); --serif:var(--family-display);
 
   /* masthead */
   --mast-h:calc(79px * var(--vs));

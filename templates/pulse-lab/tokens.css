@@ -23,7 +23,7 @@
   --family-label:'IBM Plex Mono',ui-monospace,'Courier New',monospace;
   --label-weight:500;
   /* role aliases used by the markup */
-  --display:var(--family-display); --ui:var(--family-ui); --label:var(--family-label);
+  --display:var(--family-display); --ui:var(--family-ui); --label:var(--family-label); --serif:var(--family-display);
 
   /* masthead */
   --mast-h:73px;
