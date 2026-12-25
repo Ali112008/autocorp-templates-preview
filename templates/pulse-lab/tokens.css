@@ -12,7 +12,7 @@
 
   /* palette (sampled off the frame) */
   --bg:#151719; --bg-2:#202321; --bg-3:#101211;
-  --green:#D2FF48; --ink:#F3F7F1; --muted:#B8C0B9; --muted-2:#868C87; --muted-3:#6B706C;
+  --green:#D2FF48; --ink:#F3F7F1; --muted:#B8C0B9; --muted-2:#868C87; --muted-3:#8E958F;
   --line:#303431; --card-line:#2E332C;
 
   /* families: panel read for 06 - Barlow Condensed ExtraBold display, IBM Plex Sans text,
