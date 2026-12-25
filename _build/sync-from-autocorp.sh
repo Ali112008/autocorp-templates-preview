@@ -43,7 +43,7 @@ SRC="$TMP/ac/static/templates"
 
 echo "copying pages…"
 # index.html at the root of full/ is AutoCorp's own listing page, not a template.
-rsync -a --delete --exclude index.html "$SRC/full/" "$ROOT/templates/"
+rsync -a --delete --exclude /index.html "$SRC/full/" "$ROOT/templates/"
 [ -d "$SRC/fonts" ] && rsync -a "$SRC/fonts/" "$ROOT/templates/fonts/"
 
 cd "$ROOT"
